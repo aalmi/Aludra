@@ -13,7 +13,7 @@ Two things to know before you start:
   WPA3-only router to "WPA2/WPA3" (transition mode). The frame says so when you choose such a
   network.
 
-![The six steps: build the image, write the USB stick, add your Wi-Fi (optional), plug the stick into the tablet, wait about 6 minutes, the frame is ready](images/install.webp)
+![The six steps: build the image, write the USB stick, add your Wi-Fi (optional), plug the stick into the tablet, wait about 6 minutes, the frame is ready and you pair your phone](images/install.webp)
 
 ## What you need
 

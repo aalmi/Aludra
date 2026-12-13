@@ -96,7 +96,7 @@ diskutil list external
 sudo ./write-stick.sh disk4 install
 ```
 
-![Die sechs Schritte: Image bauen, USB-Stick schreiben, WLAN ergänzen (optional), Stick ins Tablet stecken, etwa 6 Minuten warten, der Rahmen ist fertig](docs/images/install.webp)
+![Die sechs Schritte: Image bauen, USB-Stick schreiben, WLAN ergänzen (optional), Stick ins Tablet stecken, etwa 6 Minuten warten, der Rahmen ist fertig und du koppelst dein Handy](docs/images/install.webp)
 
 **Die Installation löscht das Tablet vollständig, auch Windows.** Alle Schritte, Optionen und die
 Dateien auf der Karte: [docs/getting-started.md](docs/getting-started.md) (englisch).
