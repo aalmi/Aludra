@@ -92,6 +92,8 @@ diskutil list external
 sudo ./write-stick.sh disk4 install
 ```
 
+![The six steps: build the image, write the USB stick, add your Wi-Fi (optional), plug the stick into the tablet, wait about 6 minutes, the frame is ready](docs/images/install.webp)
+
 **Installing erases the tablet completely, Windows included.** All steps, options and the files
 on the card: [docs/getting-started.md](docs/getting-started.md).
 

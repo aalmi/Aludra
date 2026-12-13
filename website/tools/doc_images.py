@@ -34,6 +34,8 @@ PICTURES: dict[str, tuple[str, int]] = {
     "pairing.webp": ("en/settings-pairing-link-1280.webp", 960),
     "update.webp": ("en/dialog-update-1280.webp", 960),
     "home-arabic.webp": ("ar/home-poster-1280.webp", 960),
+    # drawn by hand, not a still picture of the website (website/tools/doc-sources/)
+    "install.webp": ("../../tools/doc-sources/install-steps.webp", 1280),
 }
 
 
