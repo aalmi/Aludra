@@ -130,8 +130,8 @@ die Adresse deines Internetanschlusses. Quellen und Bedingungen: [docs/data-sour
 ## Wie es entsteht
 
 Den größten Teil des Codes hat ein KI-Assistent (Claude Code) geschrieben, der Besitzer des Projekts
-gibt die Richtung vor und prüft jede Änderung an einem echten Tablet. Die Historie des Repositorys zeigt
-es offen. Aller Code läuft durch dieselben automatischen Tests und dieselben Tests am Gerät, egal wer ihn
+gibt die Richtung vor und prüft jede Änderung an einem echten Tablet. Die Entwicklungsgeschichte vor dem
+ersten Release ist nicht veröffentlicht, dieses Repository beginnt mit einem Commit. Aller Code läuft durch dieselben automatischen Tests und dieselben Tests am Gerät, egal wer ihn
 geschrieben hat.
 
 ## Lizenz

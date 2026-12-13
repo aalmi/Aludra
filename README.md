@@ -124,7 +124,8 @@ frame itself, so its site sees the address of your internet connection. Sources 
 ## How it is made
 
 Most of the code was written with an AI coding assistant (Claude Code) and directed by the project
-owner, who tests every change on a real tablet. The history of the repository shows it. All code goes
+owner, who tests every change on a real tablet. The development history before the first release is not
+published, this repository starts with one commit. All code goes
 through the same automated tests and the same manual tests on the device, whoever wrote it.
 
 ## Licence
