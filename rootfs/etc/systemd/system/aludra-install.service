@@ -1,0 +1,20 @@
+[Unit]
+Description=Aludra: install onto the internal storage (when aludra-install.txt lies on the stick)
+After=systemd-user-sessions.service local-fs.target aludra-card.service getty@tty1.service
+Wants=aludra-card.service
+Conflicts=getty@tty1.service
+# One of the two files is enough ("|"): today's name or the one of the first version.
+ConditionPathExists=|/media/card/aludra-install.txt
+ConditionPathExists=|/media/card/INSTALLIEREN.txt
+
+[Service]
+ExecStart=/usr/local/bin/aludra-install
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+
+[Install]
+WantedBy=multi-user.target

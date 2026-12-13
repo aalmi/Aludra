@@ -1,0 +1,83 @@
+[
+ {
+  "id": 5000,
+  "bezirk": {
+   "id": 703,
+   "name": "Bezirk 3",
+   "fraktionId": 3
+  },
+  "datum": "2026-12-01"
+ },
+ {
+  "id": 5001,
+  "bezirk": {
+   "id": 701,
+   "name": "Bezirk 1",
+   "fraktionId": 1
+  },
+  "datum": "2026-11-20"
+ },
+ {
+  "id": 5002,
+  "bezirk": {
+   "id": 701,
+   "name": "Bezirk 1",
+   "fraktionId": 1
+  },
+  "datum": "2026-11-26"
+ },
+ {
+  "id": 5003,
+  "bezirk": {
+   "id": 702,
+   "name": "Bezirk 2",
+   "fraktionId": 2
+  },
+  "datum": "2026-12-01"
+ },
+ {
+  "id": 5004,
+  "bezirk": {
+   "id": 702,
+   "name": "Bezirk 2",
+   "fraktionId": 2
+  },
+  "datum": "2026-11-25"
+ },
+ {
+  "id": 5005,
+  "bezirk": {
+   "id": 702,
+   "name": "Bezirk 2",
+   "fraktionId": 2
+  },
+  "datum": "2026-12-01"
+ },
+ {
+  "id": 5006,
+  "bezirk": {
+   "id": 709,
+   "name": "Bezirk 9",
+   "fraktionId": 9
+  },
+  "datum": "2026-12-10"
+ },
+ {
+  "id": 5007,
+  "bezirk": {
+   "id": 704,
+   "name": "Bezirk 4",
+   "fraktionId": 4
+  },
+  "datum": "2026-12-10"
+ },
+ {
+  "id": 5008,
+  "bezirk": {
+   "id": 701,
+   "name": "Bezirk 1",
+   "fraktionId": 1
+  },
+  "datum": "2026-12-10"
+ }
+]

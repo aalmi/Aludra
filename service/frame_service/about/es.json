@@ -1,0 +1,65 @@
+{
+  "groups": [
+    {
+      "title": "Software",
+      "rows": [
+        {
+          "title": "Aludra",
+          "text": "Software libre bajo la GNU General Public License, versión 3 o posterior, sin garantía. Puedes modificarlo y compartirlo bajo esa licencia · gnu.org/licenses/gpl-3.0.html",
+          "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+        },
+        {
+          "title": "Qt 6",
+          "text": "La pantalla de la tableta usa Qt bajo la GNU Lesser General Public License, versión 3 · gnu.org/licenses/lgpl-3.0.html",
+          "url": "https://www.gnu.org/licenses/lgpl-3.0.html"
+        },
+        {
+          "title": "SunCalc",
+          "text": "Constantes del cálculo del sol y la luna · © 2014 Vladimir Agafonkin, licencia BSD 2-Clause · github.com/mourner/suncalc",
+          "url": "https://github.com/mourner/suncalc"
+        },
+        {
+          "title": "Inter y Noto Sans Arabic",
+          "text": "Fuentes bajo la SIL Open Font License 1.1 · openfontlicense.org",
+          "url": "https://openfontlicense.org/"
+        },
+        {"bundled": true},
+        {
+          "title": "Debian GNU/Linux",
+          "text": "El sistema del dispositivo, con el núcleo Linux, Python, ffmpeg y muchos otros programas bajo licencias libres, sobre todo GPL, LGPL, BSD y MIT · debian.org",
+          "url": "https://www.debian.org/"
+        },
+        {
+          "title": "Firmware",
+          "text": "Archivos de controladores de los fabricantes, entre otros para el Wi-Fi. No son software libre."
+        }
+      ],
+      "note": "Los textos de las licencias están en el dispositivo: los de los paquetes de Debian en /usr/share/doc y /usr/share/common-licenses, los de las fuentes junto a los archivos de fuente, los de Aludra, de los datos de Unicode y de SunCalc en /usr/local/share/doc/aludra."
+    },
+    {
+      "title": "Datos del dispositivo",
+      "rows": [
+        {
+          "title": "OpenStreetMap",
+          "text": "Nombres de lugares de las fotos · © colaboradores de OpenStreetMap, Open Database License · openstreetmap.org/copyright",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "title": "GeoNames",
+          "text": "Búsqueda de lugares, a través de Open-Meteo.com · CC BY 4.0 · geonames.org",
+          "url": "https://www.geonames.org/"
+        },
+        {
+          "title": "Unicode CLDR",
+          "text": "Nombres de países e idiomas · © Unicode, Inc., Unicode License v3 · unicode.org/copyright.html",
+          "url": "https://www.unicode.org/copyright.html"
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "plugins": {
+    "title": "Datos de los widgets",
+    "note": "Cuando las condiciones de una fuente lo exigen, su nombre aparece también en la vista ampliada del widget."
+  }
+}

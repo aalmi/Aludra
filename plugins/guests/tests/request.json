@@ -1,0 +1,8 @@
+{
+  "settings": {
+    "ssid": "Gaeste-Beispiel",
+    "security": "wpa",
+    "password": "sonne-mond-sterne",
+    "hidden": false
+  }
+}

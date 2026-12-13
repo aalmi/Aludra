@@ -1,0 +1,6 @@
+{
+  "settings": {
+    "day": {"value": "christmas_eve", "label": "Heiligabend"},
+    "own": [{"name": "Omas Geburtstag", "date": "08-15"}]
+  }
+}

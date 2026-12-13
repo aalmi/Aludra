@@ -1,0 +1,59 @@
+{
+  "temperature": "{value}°",
+  "highLow": "Máx. {high} Mín. {low}",
+  "now": "Ahora",
+  "uvLabel": "Índice UV hoy",
+  "airLabel": "Calidad del aire",
+  "pollenLabel": "Polen",
+  "noPollen": "Sin polen",
+  "uv": "{value}, {level}",
+  "pollen": "{kind}: {level}",
+  "pollenMore": "{kind}: {level} +{more}",
+  "creditForecast": "Datos meteorológicos: Open-Meteo.com (CC BY 4.0)",
+  "creditAir": "Aire y polen: CAMS ENSEMBLE",
+  "creditSeparator": " · ",
+  "problems": {
+    "unavailable": "No hay datos meteorológicos actuales"
+  },
+  "conditions": {
+    "clear": "Despejado",
+    "mostlyClear": "Casi despejado",
+    "partlyCloudy": "Nubes y claros",
+    "overcast": "Cubierto",
+    "fog": "Niebla",
+    "drizzle": "Llovizna",
+    "rain": "Lluvia",
+    "snow": "Nieve",
+    "showers": "Chubascos",
+    "snowShowers": "Chubascos de nieve",
+    "thunderstorm": "Tormenta"
+  },
+  "uvLevels": {
+    "low": "bajo",
+    "moderate": "moderado",
+    "high": "alto",
+    "veryHigh": "muy alto",
+    "extreme": "extremo"
+  },
+  "airLevels": {
+    "good": "Buena",
+    "fair": "Aceptable",
+    "moderate": "Moderada",
+    "poor": "Mala",
+    "veryPoor": "Muy mala",
+    "extremelyPoor": "Pésima"
+  },
+  "pollenLevels": {
+    "low": "bajo",
+    "medium": "medio",
+    "high": "alto"
+  },
+  "pollenKinds": {
+    "alder": "Aliso",
+    "birch": "Abedul",
+    "grass": "Gramíneas",
+    "mugwort": "Artemisa",
+    "olive": "Olivo",
+    "ragweed": "Ambrosía"
+  }
+}

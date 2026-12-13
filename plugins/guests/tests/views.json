@@ -1,0 +1,24 @@
+{
+  "settings": {
+    "ssid": "Gaeste-Beispiel",
+    "security": "wpa",
+    "password": true,
+    "hidden": false,
+    "greeting": "Schön, dass ihr da seid!",
+    "show_password": false
+  },
+  "views": [
+    {"name": "card"},
+    {"name": "card-long-name", "data": "long"},
+    {"name": "large", "open": true},
+    {"name": "large-controls", "open": true, "controls": true},
+    {"name": "large-password", "data": "password", "open": true, "settings": {"show_password": true}},
+    {"name": "large-open-no-greeting", "data": "open", "open": true, "settings": {"security": "nopass", "greeting": ""}},
+    {
+      "name": "large-long-hidden-password",
+      "data": "long",
+      "open": true,
+      "settings": {"hidden": true, "show_password": true, "greeting": "Herzlich willkommen in der Ferienwohnung am Alten Hafen"}
+    }
+  ]
+}

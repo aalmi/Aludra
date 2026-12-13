@@ -1,0 +1,9 @@
+{
+  "title": "Wi-Fi invités",
+  "cardHint": "Toucher pour voir le code",
+  "instruction": "Pointer l’appareil photo du téléphone vers le code.",
+  "openNetwork": "{name} · sans mot de passe",
+  "password": "Mot de passe",
+  "tricky": "Si le téléphone n’accepte pas le code, choisir le réseau à la main dans ses réglages Wi-Fi.",
+  "noCode": "Le code ne peut pas s’afficher ici. Choisir le réseau dans les réglages Wi-Fi du téléphone."
+}

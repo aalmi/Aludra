@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<title>Aludra</title>
+<link rel="icon" type="image/svg+xml" href="/remote/@version@/icon.svg">
+<link rel="apple-touch-icon" href="/remote/@version@/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/ttf" href="/remote/@version@/fonts/Inter.ttf" crossorigin>
+<link rel="stylesheet" href="/remote/@version@/css/tokens.css">
+<link rel="stylesheet" href="/remote/@version@/css/base.css">
+<link rel="stylesheet" href="/remote/@version@/css/list.css">
+<link rel="stylesheet" href="/remote/@version@/css/controls.css">
+<link rel="stylesheet" href="/remote/@version@/css/widgets.css">
+<link rel="stylesheet" href="/remote/@version@/css/photos.css">
+<link rel="stylesheet" href="/remote/@version@/css/overlay.css">
+<script src="/remote/@version@/js/guard.js"></script>
+<script type="module" src="/remote/@version@/js/main.js"></script>
+</head>
+<body>
+<!-- The sentences that must be readable before (or without) any script, in German: the same as
+     `beforeScripts` of js/texts/de.json. Once the page has run, js/guard.js takes those of the
+     language shown last instead. Every other text of the page is in js/texts/<language>.json. -->
+<div id="app" class="app"><p id="boot" class="boot" data-outdated="Dieser Browser ist zu alt für diese Seite. Bitte ein aktuelles Handy oder einen aktuellen Computer verwenden." data-unreachable="Aludra ist gerade nicht erreichbar. Die Seite lädt neu, sobald es wieder antwortet.">Aludra wird geladen …</p></div>
+<noscript><p class="boot">Diese Seite braucht JavaScript.</p></noscript>
+</body>
+</html>

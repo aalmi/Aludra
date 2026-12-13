@@ -1,0 +1,81 @@
+{
+  "id": "every",
+  "name": {"de": "Alles", "en": "Everything"},
+  "summary": {
+    "de": "Ein Widget mit jeder Art von Einstellung.",
+    "en": "A widget with every kind of setting."
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 3600,
+  "regions": [],
+  "network": [],
+  "uses": ["place"],
+  "detail": false,
+  "settings": [
+    {
+      "key": "motto",
+      "type": "text",
+      "label": {"de": "Leitspruch", "en": "Motto"},
+      "pattern": "[A-Za-zäöüß ]{0,40}",
+      "default": "",
+      "hint": {"de": "Nur Buchstaben."}
+    },
+    {"key": "rows", "type": "number", "label": {"de": "Zeilen", "en": "Rows"}, "min": 1, "max": 5, "default": 3},
+    {"key": "compact", "type": "switch", "label": {"de": "Kompakt", "en": "Compact"}, "default": false},
+    {
+      "key": "unit",
+      "type": "choice",
+      "label": {"de": "Einheit"},
+      "options": [
+        {"value": "metric", "label": {"de": "Metrisch"}},
+        {"value": "imperial", "label": {"de": "Imperial"}}
+      ],
+      "default": "metric"
+    },
+    {"key": "colour", "type": "choice", "label": {"de": "Farbe"}, "options": ["Rot", "Gelb", "Blau", "Grün"], "default": "Rot"},
+    {
+      "key": "month",
+      "type": "choice",
+      "label": {"de": "Monat"},
+      "options": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober"],
+      "default": "Januar"
+    },
+    {"key": "home", "type": "place", "label": {"de": "Heimatort"}},
+    {"key": "street", "type": "search", "label": {"de": "Straße"}},
+    {"key": "shares", "type": "search", "label": {"de": "Meine Werte"}, "max": 3, "show_value": true},
+    {"key": "token", "type": "secret", "label": {"de": "Zugangsschlüssel"}, "pattern": "[A-Za-z0-9]{0,20}"},
+    {"key": "start", "type": "date", "label": {"de": "Beginn"}, "hint": {"de": "Ab diesem Tag wird gezählt."}},
+    {"key": "birthday", "type": "date", "year": false, "label": {"de": "Geburtstag"}},
+    {
+      "key": "events",
+      "type": "list",
+      "max": 3,
+      "label": {"de": "Anlässe"},
+      "item": "{name} · {day} · {yearly}",
+      "hint": {"de": "Höchstens drei Anlässe."},
+      "fields": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": {"de": "Name"},
+          "pattern": "[^<>]{1,30}",
+          "hint": {"de": "Bis zu 30 Zeichen."}
+        },
+        {"key": "day", "type": "date", "year": false, "label": {"de": "Datum"}},
+        {"key": "weight", "type": "number", "label": {"de": "Gewicht"}, "min": 1, "max": 5, "default": 1},
+        {"key": "yearly", "type": "switch", "label": {"de": "Jedes Jahr"}, "default": false},
+        {
+          "key": "kind",
+          "type": "choice",
+          "label": {"de": "Art"},
+          "options": [
+            {"value": "birthday", "label": {"de": "Geburtstag"}},
+            {"value": "holiday", "label": {"de": "Feiertag"}},
+            {"value": "other", "label": {"de": "Sonstiges"}}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Aludra as a USB network adapter (maintenance over a cable from a computer)
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/sbin/modprobe g_ether
+
+[Install]
+WantedBy=multi-user.target

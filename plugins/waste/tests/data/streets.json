@@ -1,0 +1,66 @@
+[
+ {
+  "id": 1001,
+  "name": "Wiesenweg"
+ },
+ {
+  "id": 1002,
+  "name": "Ahornweg"
+ },
+ {
+  "id": 1003,
+  "name": "Am Markt"
+ },
+ {
+  "id": 1004,
+  "name": "Bahnhofstraße"
+ },
+ {
+  "id": 1005,
+  "name": "Birkenweg"
+ },
+ {
+  "id": 1006,
+  "name": "Buchenweg"
+ },
+ {
+  "id": 1007,
+  "name": "Dorfstraße"
+ },
+ {
+  "id": 1008,
+  "name": "Eichenweg"
+ },
+ {
+  "id": 1009,
+  "name": "Gartenstraße"
+ },
+ {
+  "id": 1010,
+  "name": "Hauptstraße"
+ },
+ {
+  "id": 1011,
+  "name": "Kirchweg"
+ },
+ {
+  "id": 1012,
+  "name": "Lindenallee"
+ },
+ {
+  "id": 1013,
+  "name": "Marktstraße"
+ },
+ {
+  "id": 1014,
+  "name": "Musterstraße"
+ },
+ {
+  "id": 1015,
+  "name": "Schulstraße"
+ },
+ {
+  "id": 1016,
+  "name": "Alter Markt"
+ }
+]

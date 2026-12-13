@@ -1,0 +1,28 @@
+{
+  "breaking": "Dernière minute",
+  "next": "Info suivante",
+  "noItems": "Aucune info dans cette catégorie pour le moment.",
+  "categories": {
+    "headlines": "À la une",
+    "world": "Monde",
+    "business": "Économie",
+    "tech": "Tech",
+    "sports": "Sport",
+    "science": "Sciences",
+    "regional": "Région"
+  },
+  "credit": "Photo : {name}",
+  "sourceWithSite": "{source} ({site})",
+  "position": "Info {position} sur {count}",
+  "listSeparator": ", ",
+  "sourceLabel": "{source}, {section}",
+  "sourceNote": "{language}. {terms}",
+  "languages": {
+    "de": "Allemand",
+    "en": "Anglais",
+    "es": "Espagnol",
+    "it": "Italien",
+    "fr": "Français",
+    "ar": "Arabe"
+  }
+}

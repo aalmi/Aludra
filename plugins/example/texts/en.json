@@ -1,0 +1,25 @@
+{
+  "title": "Countdown",
+  "largeTitle": "Coming up",
+  "today": "Today",
+  "days": {"one": "day", "other": "days"},
+  "weeks": {"one": "week", "other": "weeks"},
+  "daysCount": {"one": "{count} day", "other": "{count} days"},
+  "weeksCount": {"one": "{count} week", "other": "{count} weeks"},
+  "until": "until {name}",
+  "yearLine": "Day {day} of {days}",
+  "units": {
+    "days": "Days",
+    "weeks": "Weeks"
+  },
+  "dayNames": {
+    "new_year": "New Year’s Day",
+    "valentine": "Valentine’s Day",
+    "easter": "Easter Sunday",
+    "may_day": "May Day",
+    "halloween": "Halloween",
+    "st_nicholas": "St Nicholas Day",
+    "christmas_eve": "Christmas Eve",
+    "new_years_eve": "New Year’s Eve"
+  }
+}

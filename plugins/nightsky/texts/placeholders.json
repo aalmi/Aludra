@@ -1,0 +1,5 @@
+{
+  "span": {"fromHour": ["from"]},
+  "bestViewSpan": {"fromHour": ["from"]},
+  "lookSpan": {"fromHour": ["from"]}
+}

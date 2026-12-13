@@ -1,0 +1,16 @@
+# The health report of the sealed system (docs/updates.md): marks the running slot good
+# once data area, service and display are healthy, and restarts the first start after an update
+# that does not get there within three minutes (/usr/local/lib/aludra/update/health.py).
+[Unit]
+Description=Aludra health report (marks the running system good)
+# Started once service and display are (both start at once, without waiting for anything of
+# their own): the three minutes of a first start count from there.
+After=local-fs.target aludra.service aludra-display.service
+
+[Service]
+# Started, not waited for: the start of the system does not wait for the health of the frame.
+Type=exec
+ExecStart=/usr/bin/python3 -I /usr/local/lib/aludra/update/health.py
+
+[Install]
+WantedBy=multi-user.target

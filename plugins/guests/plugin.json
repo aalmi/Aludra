@@ -1,0 +1,228 @@
+{
+  "id": "guests",
+  "name": {
+    "de": "Gästemodus",
+    "en": "Guest mode",
+    "es": "Modo invitados",
+    "it": "Modalità ospiti",
+    "fr": "Mode invités",
+    "ar": "وضع الضيوف"
+  },
+  "summary": {
+    "de": "Besuch scannt am Rahmen einen Code und ist im Gäste-WLAN.",
+    "en": "Visitors scan a code on the frame and join the guest Wi-Fi.",
+    "es": "Las visitas escanean un código en el marco y se conectan al Wi-Fi de invitados.",
+    "it": "Gli ospiti inquadrano un codice sulla cornice e sono subito sul Wi-Fi ospiti.",
+    "fr": "Les visiteurs scannent un code sur le cadre et rejoignent le Wi-Fi invités.",
+    "ar": "يمسح الزوار رمزًا على الإطار فيتصلون بشبكة الضيوف."
+  },
+  "icon": {
+    "path": "M4.5 4.5h5v5h-5zM14.5 4.5h5v5h-5zM4.5 14.5h5v5h-5zM14.5 14.5h2v2h-2zM19.5 14.5v.4M19.5 19.1v.4M14.5 19.5h.4",
+    "color": "#0a84ff"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "category": "home",
+  "regions": [],
+  "network": [],
+  "uses": [],
+  "detail": true,
+  "reveals": ["password"],
+  "settings": [
+    {
+      "key": "ssid",
+      "type": "text",
+      "label": {
+        "de": "Name des Gäste-WLANs",
+        "en": "Name of the guest Wi-Fi",
+        "es": "Nombre del Wi-Fi de invitados",
+        "it": "Nome del Wi-Fi ospiti",
+        "fr": "Nom du Wi-Fi invités",
+        "ar": "اسم شبكة الضيوف"
+      },
+      "pattern": ".{0,32}",
+      "default": "",
+      "hint": {
+        "de": "Genau so, wie das Netz am Router heißt, mit Groß- und Kleinschreibung. Am sichersten liest jedes Telefon einen Namen ohne Umlaute und ohne ; , : \\ \".",
+        "en": "Exactly as the network is named on the router, including upper and lower case. Phones read a name most reliably without accented letters and without ; , : \\ \".",
+        "es": "Exactamente como se llama la red en el router, con mayúsculas y minúsculas. Todos los teléfonos leen mejor un nombre sin acentos, sin ñ y sin ; , : \\ \".",
+        "it": "Esattamente come si chiama la rete sul router, con maiuscole e minuscole. Ogni telefono legge meglio un nome senza lettere accentate e senza ; , : \\ \".",
+        "fr": "Exactement comme le réseau s’appelle sur le routeur, majuscules et minuscules comprises. Tous les téléphones lisent mieux un nom sans accents et sans ; , : \\ \".",
+        "ar": "تمامًا كما يسمّيها الراوتر، مع مراعاة الأحرف الكبيرة والصغيرة. أضمن اسم تقرؤه كل الهواتف هو اسم بلا أحرف خاصة وبلا ; , : \\ \"."
+      }
+    },
+    {
+      "key": "security",
+      "type": "choice",
+      "label": {
+        "de": "Verschlüsselung",
+        "en": "Security",
+        "es": "Cifrado",
+        "it": "Sicurezza",
+        "fr": "Sécurité",
+        "ar": "الأمان"
+      },
+      "options": [
+        {
+          "value": "wpa",
+          "label": {
+            "de": "Mit Passwort",
+            "en": "With password",
+            "es": "Con contraseña",
+            "it": "Con password",
+            "fr": "Avec mot de passe",
+            "ar": "بكلمة سر"
+          }
+        },
+        {
+          "value": "nopass",
+          "label": {
+            "de": "Offen",
+            "en": "Open",
+            "es": "Abierta",
+            "it": "Aperta",
+            "fr": "Ouvert",
+            "ar": "مفتوحة"
+          }
+        }
+      ],
+      "default": "wpa",
+      "hint": {
+        "de": "„Mit Passwort“ gilt für WPA, WPA2 und WPA3. „Offen“ ist ein Netz, das kein Passwort verlangt.",
+        "en": "“With password” covers WPA, WPA2 and WPA3. “Open” is a network that asks for no password.",
+        "es": "«Con contraseña» vale para WPA, WPA2 y WPA3. «Abierta» es una red que no pide contraseña.",
+        "it": "«Con password» vale per WPA, WPA2 e WPA3. «Aperta» è una rete che non chiede password.",
+        "fr": "« Avec mot de passe » couvre WPA, WPA2 et WPA3. « Ouvert » désigne un réseau sans mot de passe.",
+        "ar": "«بكلمة سر» تشمل WPA وWPA2 وWPA3. «مفتوحة» شبكة لا تطلب كلمة سر."
+      }
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "de": "Passwort",
+        "en": "Password",
+        "es": "Contraseña",
+        "it": "Password",
+        "fr": "Mot de passe",
+        "ar": "كلمة السر"
+      },
+      "pattern": "([ -~]{8,63})?",
+      "hint": {
+        "de": "8 bis 63 Zeichen. Nur das Passwort eines Gästenetzes eintragen, nie das des eigenen Heimnetzes: Wer den Rahmen sieht, kann den Code scannen.",
+        "en": "8 to 63 characters. Only enter the password of a guest network, never that of your home network: anyone who can see the frame can scan the code.",
+        "es": "De 8 a 63 caracteres. Introduce solo la contraseña de una red de invitados, nunca la de tu red doméstica: quien vea el marco puede escanear el código.",
+        "it": "Da 8 a 63 caratteri. Inserisci solo la password di una rete per ospiti, mai quella della tua rete di casa: chi vede la cornice può inquadrare il codice.",
+        "fr": "8 à 63 caractères. Ne saisir que le mot de passe d’un réseau invités, jamais celui de votre réseau domestique : toute personne qui voit le cadre peut scanner le code.",
+        "ar": "من ٨ إلى ٦٣ حرفًا. أدخل كلمة سر شبكة ضيوف فقط، ولا تُدخل أبدًا كلمة سر شبكتك المنزلية: فكل من يرى الإطار يستطيع مسح الرمز."
+      }
+    },
+    {
+      "key": "hidden",
+      "type": "switch",
+      "label": {
+        "de": "Verstecktes Netz",
+        "en": "Hidden network",
+        "es": "Red oculta",
+        "it": "Rete nascosta",
+        "fr": "Réseau masqué",
+        "ar": "شبكة مخفية"
+      },
+      "default": false,
+      "hint": {
+        "de": "Einschalten, wenn der Router den Namen des Netzes nicht aussendet.",
+        "en": "Turn on if the router does not broadcast the network name.",
+        "es": "Actívalo si el router no emite el nombre de la red.",
+        "it": "Attiva se il router non trasmette il nome della rete.",
+        "fr": "À activer si le routeur ne diffuse pas le nom du réseau.",
+        "ar": "فعّله إذا كان الراوتر لا يبث اسم الشبكة."
+      }
+    },
+    {
+      "key": "greeting",
+      "type": "text",
+      "label": {
+        "de": "Begrüßung",
+        "en": "Greeting",
+        "es": "Bienvenida",
+        "it": "Benvenuto",
+        "fr": "Message d’accueil",
+        "ar": "الترحيب"
+      },
+      "pattern": ".{0,60}",
+      "default": "",
+      "hint": {
+        "de": "Ein Satz für die Gäste, etwa „Schön, dass ihr da seid“. Steht in der großen Ansicht beim Code.",
+        "en": "A sentence for your guests, such as “Lovely to have you here”. Shown next to the code in the large view.",
+        "es": "Una frase para los invitados, como «Bienvenidos a casa». Aparece junto al código en la vista ampliada.",
+        "it": "Una frase per gli ospiti, per esempio «Che bello avervi qui». Compare accanto al codice nella vista grande.",
+        "fr": "Une phrase pour les invités, par exemple « Bienvenue chez nous ». S’affiche à côté du code dans la grande vue.",
+        "ar": "جملة للضيوف، مثل «أهلًا وسهلًا». تظهر بجانب الرمز في العرض الكبير."
+      },
+      "display_only": true
+    },
+    {
+      "key": "show_password",
+      "type": "switch",
+      "label": {
+        "de": "Passwort anzeigen",
+        "en": "Show password",
+        "es": "Mostrar contraseña",
+        "it": "Mostra password",
+        "fr": "Afficher le mot de passe",
+        "ar": "إظهار كلمة السر"
+      },
+      "default": false,
+      "hint": {
+        "de": "Zeigt das Passwort in der großen Ansicht auch als Text: für Geräte, die keinen Code lesen, und um die Eingabe zu prüfen.",
+        "en": "Also shows the password as text in the large view: for devices that cannot read the code, and to check what was entered.",
+        "es": "Muestra también la contraseña como texto en la vista ampliada: para dispositivos que no leen códigos y para comprobar lo escrito.",
+        "it": "Mostra la password anche come testo nella vista grande: per i dispositivi che non leggono il codice e per controllare cosa hai inserito.",
+        "fr": "Affiche aussi le mot de passe en texte dans la grande vue : pour les appareils qui ne lisent pas de code, et pour vérifier la saisie.",
+        "ar": "يعرض كلمة السر نصًّا أيضًا في العرض الكبير: للأجهزة التي لا تقرأ الرمز، وللتحقق مما أُدخل."
+      }
+    }
+  ],
+  "messages": {
+    "name": {
+      "de": "Für das Gäste-WLAN in den Einstellungen den Namen des Netzes eintragen.",
+      "en": "Enter the network name for the guest Wi-Fi in Settings.",
+      "es": "Para el Wi-Fi de invitados, introduce el nombre de la red en los ajustes.",
+      "it": "Per il Wi-Fi ospiti, inserisci il nome della rete nelle impostazioni.",
+      "fr": "Saisir le nom du réseau dans les réglages du Wi-Fi invités.",
+      "ar": "لشبكة الضيوف أدخل اسم الشبكة في الإعدادات."
+    },
+    "name_length": {
+      "de": "Der Name des Gäste-WLANs ist zu lang: Ein WLAN-Name hat höchstens 32 Bytes.",
+      "en": "The name of the guest Wi-Fi is too long: a Wi-Fi name can have at most 32 bytes.",
+      "es": "El nombre del Wi-Fi de invitados es demasiado largo: un nombre de Wi-Fi tiene como máximo 32 bytes.",
+      "it": "Il nome del Wi-Fi ospiti è troppo lungo: un nome di rete Wi-Fi ha al massimo 32 byte.",
+      "fr": "Le nom du Wi-Fi invités est trop long : un nom de Wi-Fi fait au plus 32 octets.",
+      "ar": "اسم شبكة الضيوف طويل جدًا: لا يتجاوز اسم شبكة Wi-Fi ‏٣٢ بايت."
+    },
+    "password": {
+      "de": "Für das Gäste-WLAN in den Einstellungen das Passwort des Netzes eintragen.",
+      "en": "Enter the network password for the guest Wi-Fi in Settings.",
+      "es": "Para el Wi-Fi de invitados, introduce la contraseña de la red en los ajustes.",
+      "it": "Per il Wi-Fi ospiti, inserisci la password della rete nelle impostazioni.",
+      "fr": "Saisir le mot de passe du réseau dans les réglages du Wi-Fi invités.",
+      "ar": "لشبكة الضيوف أدخل كلمة سر الشبكة في الإعدادات."
+    },
+    "password_form": {
+      "de": "Das Passwort des Gäste-WLANs braucht 8 bis 63 Zeichen ohne Umlaute.",
+      "en": "The guest Wi-Fi password needs 8 to 63 characters, without accented letters.",
+      "es": "La contraseña del Wi-Fi de invitados necesita de 8 a 63 caracteres, sin acentos ni ñ.",
+      "it": "La password del Wi-Fi ospiti deve avere da 8 a 63 caratteri, senza lettere accentate.",
+      "fr": "Le mot de passe du Wi-Fi invités doit comporter 8 à 63 caractères, sans accents.",
+      "ar": "تحتاج كلمة سر شبكة الضيوف إلى ٨ حتى ٦٣ محرفًا من الأحرف والأرقام والرموز اللاتينية القياسية."
+    },
+    "too_long": {
+      "de": "Name und Passwort des Gäste-WLANs sind zusammen zu lang für einen Code.",
+      "en": "The name and password of the guest Wi-Fi are too long together for a code.",
+      "es": "El nombre y la contraseña del Wi-Fi de invitados son demasiado largos juntos para un código.",
+      "it": "Nome e password del Wi-Fi ospiti insieme sono troppo lunghi per un codice.",
+      "fr": "Le nom et le mot de passe du Wi-Fi invités sont trop longs ensemble pour un code.",
+      "ar": "اسم شبكة الضيوف وكلمة سرها معًا أطول من أن يتسع لهما رمز."
+    }
+  }
+}

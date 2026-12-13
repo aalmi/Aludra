@@ -1,0 +1,8 @@
+{
+  "closed": "cerrada",
+  "distanceClosed": "{distance} · cerrada",
+  "allStations": {
+    "one": "Una gasolinera",
+    "other": "Las {count} gasolineras"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "title": "Radar de lluvia",
+  "comingIn": {"one": "Lluvia en {count} minuto", "other": "Lluvia en {count} minutos"}
+}

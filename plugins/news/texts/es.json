@@ -1,0 +1,28 @@
+{
+  "breaking": "Última hora",
+  "next": "Siguiente noticia",
+  "noItems": "Ahora no hay noticias en esta categoría.",
+  "categories": {
+    "headlines": "Titulares",
+    "world": "Mundo",
+    "business": "Economía",
+    "tech": "Tecnología",
+    "sports": "Deportes",
+    "science": "Ciencia",
+    "regional": "Región"
+  },
+  "credit": "Foto: {name}",
+  "sourceWithSite": "{source} ({site})",
+  "position": "Noticia {position} de {count}",
+  "listSeparator": ", ",
+  "sourceLabel": "{source}, {section}",
+  "sourceNote": "{language}. {terms}",
+  "languages": {
+    "de": "Alemán",
+    "en": "Inglés",
+    "es": "Español",
+    "it": "Italiano",
+    "fr": "Francés",
+    "ar": "Árabe"
+  }
+}

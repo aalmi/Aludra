@@ -1,0 +1,7 @@
+{
+  "title": "Müllabfuhr",
+  "unnamedKind": "Abholung",
+  "loading": "Die Termine werden geladen …",
+  "noDates": "Keine Termine bekannt.",
+  "address": "{street}, {place}"
+}

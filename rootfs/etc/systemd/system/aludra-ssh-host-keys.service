@@ -1,0 +1,19 @@
+# The image holds no SSH host keys (every device would share them). They are made at the first start.
+# That works where the root is writable, on the stick. The installer makes the keys of an installed
+# copy itself, which starts write-protected (aludra-install, new_host_keys). In the sealed system
+# the keys of /etc/ssh are links into the data area, and the keys are made there.
+[Unit]
+Description=Aludra: generate the SSH host keys
+Before=ssh.service
+# Runs while one of the keys is missing or empty ("|": one is enough, "!": not "not empty"). A
+# power cut during the first start can leave a key file empty. Its existence alone says nothing.
+ConditionFileNotEmpty=|!/etc/ssh/ssh_host_ed25519_key
+ConditionFileNotEmpty=|!/etc/ssh/ssh_host_ecdsa_key
+ConditionFileNotEmpty=|!/etc/ssh/ssh_host_rsa_key
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/aludra-ssh-host-keys
+
+[Install]
+WantedBy=multi-user.target

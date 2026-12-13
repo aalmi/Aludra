@@ -1,0 +1,26 @@
+out/
+.DS_Store
+__pycache__/
+*.pyc
+# Environments and keys of a developer, images built by hand outside out/
+.venv/
+.env
+*.img
+# The Wi-Fi file of an own build holds the password (card-template/README.md)
+card-template/aludra-wifi.txt
+# The template folder of earlier versions. In an older checkout it may still hold the Wi-Fi file
+fotos-vorlage/
+# Caches of the check tools
+.ruff_cache/
+.mypy_cache/
+
+# Own SSH key for self-built images, never published
+build/authorized_keys
+
+# The copy of the template that display/tools/copied-plugin-check.sh makes and removes again
+plugins/copied_probe/
+# The copy of a broken test plugin that display/tools/warning-check.sh makes and removes again
+plugins/throwing_probe/
+
+# Tools of ./check installed with npm ci (package.json)
+node_modules/

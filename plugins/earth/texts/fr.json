@@ -1,0 +1,61 @@
+{
+  "title": "La Terre en direct",
+  "noPlace": "Choisir un lieu dans les réglages pour voir s’il fait jour ou nuit chez vous.",
+  "credit": "Images : NASA/GSFC Scientific Visualization Studio · NASA Earth Observatory",
+  "states": {
+    "day": "Jour",
+    "twilight": "Crépuscule",
+    "night": "Nuit"
+  },
+  "stateSentences": {
+    "day": "Il fait jour chez vous",
+    "twilight": "C’est le crépuscule chez vous",
+    "night": "Il fait nuit chez vous"
+  },
+  "events": {
+    "rise": "Lever",
+    "set": "Coucher"
+  },
+  "eventLines": {
+    "rise": "Lever {time}",
+    "set": "Coucher {time}"
+  },
+  "nextSentences": {
+    "rise": "Lever du soleil à {time}",
+    "set": "Coucher du soleil à {time}"
+  },
+  "noSet": "Ici, le soleil ne se couche pas en ce moment",
+  "noRise": "Ici, le soleil ne se lève pas en ce moment",
+  "sunAbove": {
+    "pacific": "Le soleil est au zénith au-dessus du Pacifique",
+    "atlantic": "Le soleil est au zénith au-dessus de l’Atlantique",
+    "indian_ocean": "Le soleil est au zénith au-dessus de l’océan Indien",
+    "central_america": "Le soleil est au zénith au-dessus de l’Amérique centrale",
+    "caribbean": "Le soleil est au zénith au-dessus des Caraïbes",
+    "south_america": "Le soleil est au zénith au-dessus de l’Amérique du Sud",
+    "africa": "Le soleil est au zénith au-dessus de l’Afrique",
+    "arabia": "Le soleil est au zénith au-dessus de la péninsule Arabique",
+    "madagascar": "Le soleil est au zénith au-dessus de Madagascar",
+    "india": "Le soleil est au zénith au-dessus de l’Inde",
+    "southeast_asia": "Le soleil est au zénith au-dessus de l’Asie du Sud-Est",
+    "indonesia": "Le soleil est au zénith au-dessus de l’Indonésie",
+    "new_guinea": "Le soleil est au zénith au-dessus de la Nouvelle-Guinée",
+    "australia": "Le soleil est au zénith au-dessus de l’Australie"
+  },
+  "sunAboveShort": {
+    "pacific": "Soleil au-dessus du Pacifique",
+    "atlantic": "Soleil au-dessus de l’Atlantique",
+    "indian_ocean": "Soleil au-dessus de l’océan Indien",
+    "central_america": "Soleil au-dessus de l’Amérique centrale",
+    "caribbean": "Soleil au-dessus des Caraïbes",
+    "south_america": "Soleil au-dessus de l’Amérique du Sud",
+    "africa": "Soleil au-dessus de l’Afrique",
+    "arabia": "Soleil au-dessus de la péninsule Arabique",
+    "madagascar": "Soleil au-dessus de Madagascar",
+    "india": "Soleil au-dessus de l’Inde",
+    "southeast_asia": "Soleil au-dessus de l’Asie du Sud-Est",
+    "indonesia": "Soleil au-dessus de l’Indonésie",
+    "new_guinea": "Soleil au-dessus de la Nouvelle-Guinée",
+    "australia": "Soleil au-dessus de l’Australie"
+  }
+}

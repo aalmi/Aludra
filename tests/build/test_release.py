@@ -1,0 +1,187 @@
+"""Pure-Python tests for release channels and security assessment."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from build import release_channels, release_security
+from build.release_channels import BetaOffer
+from build.release_security import AssessOptions
+from tests.lib.checks import CheckCase
+from tests.lib.temp import temp_dir
+
+BASE_NOW = 1_796_000_000.0
+DAY = 86400.0
+
+
+class ChannelLogicTest(CheckCase):
+    """Version parsing, Beta/Stabil channels, promotion, refresh, stop and release notes."""
+
+    def test_tag_and_version_parsing(self) -> None:
+        self.check(
+            "standard tag",
+            release_channels.parse_version("v1.3")
+            == {
+                "version": "1.3",
+                "tag": "v1.3",
+                "asset_version": "1.3",
+                "bundle_name": "aludra-1.3.raucb",
+                "install_name": "aludra-install-1.3.img.xz",
+            },
+        )
+        beta = release_channels.parse_version("refs/tags/v1.4-beta1")
+        self.check(
+            "beta tag maps -beta to ~beta in version while asset stays URL-safe",
+            beta["version"] == "1.4~beta1" and beta["bundle_name"] == "aludra-1.4-beta1.raucb",
+            beta,
+        )
+        with self.assertRaises(ValueError):
+            release_channels.parse_version("not-a-version")
+
+    def test_beta_manual_promotion_refresh_and_monotonic_guard(self) -> None:
+        channels = temp_dir(self) / "channels"
+        offer = BetaOffer(
+            "1.3",
+            "https://example.invalid/aludra-1.3.raucb",
+            notes=("update.notes.1-3",),
+            min_version="1.2",
+        )
+        ptr = release_channels.write_beta(channels, offer, now=BASE_NOW)
+        self.check(
+            "beta written with min_version",
+            ptr["version"] == "1.3" and ptr["min_version"] == "1.2",
+        )
+        with self.assertRaises(ValueError):
+            old = BetaOffer("1.2", "https://example.invalid/old.raucb")
+            release_channels.write_beta(channels, old, now=BASE_NOW)
+        promoted = release_channels.promote(channels, expected_version="1.3", now=BASE_NOW + DAY)
+        self.check(
+            "manual promotion writes stable.json",
+            promoted["promoted"] and (channels / "stable.json").is_file(),
+        )
+        before = json.loads((channels / "stable.json").read_text())["expires"]
+        refreshed = release_channels.refresh_channels(channels, now=BASE_NOW + 10 * DAY)
+        after = json.loads((channels / "stable.json").read_text())["expires"]
+        self.check(
+            "daily refresh extends expires",
+            refreshed == ["stable.json", "beta.json"] and after > before,
+        )
+
+    def test_security_auto_promotion_after_three_days_and_stop(self) -> None:
+        channels = temp_dir(self) / "channels"
+        release_channels.write_beta(
+            channels, BetaOffer("1.3", "https://example.invalid/1.3.raucb"), now=BASE_NOW
+        )
+        release_channels.promote(channels, now=BASE_NOW)
+        sec1 = BetaOffer("1.3-sec20261201", "https://example.invalid/sec.raucb", security=True)
+        release_channels.write_beta(channels, sec1, now=BASE_NOW)
+        early = release_channels.promote(channels, auto_security=True, now=BASE_NOW + 2 * DAY)
+        self.check(
+            "waits 3 full days",
+            not early["promoted"] and early["reason"] == "waiting_three_days",
+        )
+        done = release_channels.promote(channels, auto_security=True, now=BASE_NOW + 3 * DAY)
+        self.check(
+            "auto-promotes after 3 days",
+            done["promoted"] and done["version"] == "1.3-sec20261201",
+        )
+        sec2 = BetaOffer("1.3-sec20261208", "https://example.invalid/sec2.raucb", security=True)
+        release_channels.write_beta(channels, sec2, now=BASE_NOW + 8 * DAY)
+        stopped = release_channels.stop_beta(channels, now=BASE_NOW + 9 * DAY)
+        self.check("stop reverts beta to stable", stopped["reverted_to"] == "1.3-sec20261201")
+        after = release_channels.promote(channels, auto_security=True, now=BASE_NOW + 15 * DAY)
+        self.check("stopped version is not promoted", not after["promoted"])
+
+    def test_release_notes_include_licences_and_developer_option(self) -> None:
+        text = release_channels.release_notes("1.3", "v1.3", "example/aludra", security=False)
+        required = (
+            "GPL-3.0-or-later",
+            "TRADEMARKS.md",
+            "debian-sources.tar",
+            "build/update-keys.sh",
+            "## Licences and source code",
+        )
+        for token in (*required, "own-keys"):
+            self.check(f"notes mention {token}", token in text)
+
+
+class SecurityLogicTest(CheckCase):
+    """Debian security update detection, 7-day cadence, urgent CVE bypass and snapshot pin."""
+
+    def _fixtures(self) -> tuple[Path, Path, Path, Path]:
+        folder = temp_dir(self)
+        channels = folder / "channels"
+        release_channels.write_beta(
+            channels, BetaOffer("1.3", "https://example.invalid/1.3.raucb"), now=BASE_NOW
+        )
+        release_channels.promote(channels, now=BASE_NOW)
+        packages = folder / "packages.txt"
+        packages.write_text(
+            "# Debian trixie, snapshot.debian.org 20261124T000000Z\n"
+            "openssl 3.5.0-1 source openssl 3.5.0-1 built-using \n"
+            "base-files 13.8 source base-files 13.8 built-using \n"
+        )
+        index = folder / "Packages"
+        index.write_text(
+            "Package: openssl\nVersion: 3.5.0-2+deb13u1\nSource: openssl\n\n"
+            "Package: unused-pkg\nVersion: 9.9-1\n\n"
+        )
+        tracker = folder / "tracker.json"
+        tracker.write_text("{}")
+        return channels, packages, index, tracker
+
+    def test_weekly_cadence_holds_ordinary_updates(self) -> None:
+        channels, packages, index, tracker = self._fixtures()
+        opts = AssessOptions(index_paths=(index,), tracker_path=tracker, now=BASE_NOW)
+        first = release_security.assess(packages, channels, opts)
+        self.check(
+            "first security update builds immediately",
+            first["build_security"]
+            and first["version"].startswith("1.3-sec")
+            and first["updates_count"] == 1,
+            first,
+        )
+        sec = BetaOffer(first["version"], "https://example.invalid/sec.raucb", security=True)
+        release_channels.write_beta(channels, sec, now=BASE_NOW)
+        opts_soon = AssessOptions(
+            index_paths=(index,), tracker_path=tracker, now=BASE_NOW + 2 * DAY
+        )
+        within_week = release_security.assess(packages, channels, opts_soon)
+        self.check(
+            "non-urgent update waits for 7-day cadence",
+            not within_week["build_security"] and within_week["reason"] == "weekly_cadence",
+            within_week,
+        )
+
+    def test_urgent_cve_bypasses_weekly_cadence(self) -> None:
+        channels, packages, index, tracker = self._fixtures()
+        sec = BetaOffer("1.3-sec20261130", "https://example.invalid/sec.raucb", security=True)
+        release_channels.write_beta(channels, sec, now=BASE_NOW)
+        tracker_data = {
+            "openssl": {
+                "CVE-2026-9999": {
+                    "description": "Critical issue",
+                    "releases": {"trixie": {"urgency": "high", "fixed_version": "3.5.0-2+deb13u1"}},
+                }
+            }
+        }
+        tracker.write_text(json.dumps(tracker_data))
+        opts = AssessOptions(index_paths=(index,), tracker_path=tracker, now=BASE_NOW + 2 * DAY)
+        urgent = release_security.assess(packages, channels, opts)
+        self.check(
+            "high-urgency CVE bypasses 7-day cadence",
+            urgent["build_security"]
+            and urgent["reason"] == "urgent_cve"
+            and urgent["urgent_cves"] == ["CVE-2026-9999"],
+            urgent,
+        )
+
+    def test_apply_snapshot_changes_only_debian_snapshot(self) -> None:
+        pins = temp_dir(self) / "pins.env"
+        pins.write_text("DEBIAN_IMAGE=debian:trixie@sha256:abc\nDEBIAN_SNAPSHOT=20261124T000000Z\n")
+        release_security.apply_snapshot(pins, "20261201T031700Z")
+        expected = "DEBIAN_IMAGE=debian:trixie@sha256:abc\nDEBIAN_SNAPSHOT=20261201T031700Z\n"
+        self.check("only snapshot updated", pins.read_text() == expected)
+        with self.assertRaises(ValueError):
+            release_security.apply_snapshot(pins, "not-a-timestamp")

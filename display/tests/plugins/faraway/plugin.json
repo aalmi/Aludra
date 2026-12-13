@@ -1,0 +1,14 @@
+{
+  "id": "faraway",
+  "name": {"de": "Weit weg", "en": "Far away"},
+  "summary": {"de": "Ein Widget für ein Gebiet am anderen Ende der Welt.", "en": "A widget for an area at the other end of the world."},
+  "icon": {"path": "M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10zM12 9v4", "color": "#30b0c7"},
+  "version": "1.0.0",
+  "api": 1,
+  "regions": [],
+  "network": [],
+  "uses": [],
+  "detail": false,
+  "area": [-48, 165, -33, -175],
+  "settings": []
+}

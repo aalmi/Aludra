@@ -1,0 +1,401 @@
+{
+  "meta": {
+    "lang": "en",
+    "dir": "ltr",
+    "language_name": "English",
+    "language_switch": "Language",
+    "title": "Aludra: turn your old tablet into a photo frame",
+    "description": "Aludra turns an old tablet into a digital photo frame. Free of charge and open source, no cloud, no account, no subscription.",
+    "skip": "Skip to content",
+    "pause": "Pause motion",
+    "play": "Play motion",
+    "locale": "en",
+    "font": "inter-latin.woff"
+  },
+  "nav": {
+    "label": "Main menu",
+    "features": "Features",
+    "why": "Why Aludra",
+    "start": "Get started",
+    "faq": "FAQ"
+  },
+  "hero": {
+    "title": "Your old tablet, now a photo frame.",
+    "lede": "Aludra shows your photos, the time and the weather. Calm, smooth, with no cloud at all and in six languages. Free of charge and open source.",
+    "github": "View on GitHub",
+    "how": "How it works",
+    "status": "In development. The first release will run on the Odys Winpad X9.",
+    "shape_label": "Tablet orientation",
+    "landscape": "Landscape",
+    "portrait": "Portrait",
+    "alt_landscape": "Aludra in landscape: a photo on the left, captioned Berlin with its date, and on the right the time, the weather with a forecast and a news card.",
+    "alt_portrait": "Aludra in portrait: the photo on top, with the time, the weather and the news below it."
+  },
+  "caption": {
+    "title": "Every photo knows where it was taken.",
+    "text": "The slideshow fades gently from one picture to the next and adds the place and date, read from the photo itself.",
+    "alt": "Close-up of the slideshow: a sunset over hills, captioned “Berlin” with the date it was taken."
+  },
+  "show": {
+    "title": "What you want to know, right beside your photos.",
+    "text": "Widgets sit in a column next to the picture. Tap one to open its full view.",
+    "steps": [
+      {
+        "key": "weather",
+        "title": "Weather",
+        "text": "Right now, the hours ahead and the week. With air quality and pollen.",
+        "alt": "Full weather view with temperature, hourly course and forecast for Berlin."
+      },
+      {
+        "key": "earth",
+        "title": "Earth now",
+        "text": "The globe, lit just as the sun lights it right now. At night, the cities glow.",
+        "alt": "Full view of “Earth now”: the globe with the line between day and night."
+      },
+      {
+        "key": "news",
+        "title": "News",
+        "text": "Headlines with a picture, one after another. You pick the sections.",
+        "alt": "Full news view with the picture, headline and text of an example story."
+      },
+      {
+        "key": "sky",
+        "title": "Sun and moon",
+        "text": "Sunrise and sunset, and the moon in today’s phase.",
+        "alt": "Full view of “Sun and moon” with the moon, the arc of the sun and the times."
+      }
+    ],
+    "list_title": "Eleven widgets included.",
+    "list_text": "Turn on what you need. Everything else stays off.",
+    "items": [
+      {
+        "plugin": "clock",
+        "name": "Clock",
+        "about": "Time with seconds, and the date"
+      },
+      {
+        "plugin": "weather",
+        "name": "Weather",
+        "about": "Now and the days ahead"
+      },
+      {
+        "plugin": "sky",
+        "name": "Sun and moon",
+        "about": "Rise, set and the phase of the moon"
+      },
+      {
+        "plugin": "earth",
+        "name": "Earth now",
+        "about": "The globe, lit as it is right now"
+      },
+      {
+        "plugin": "rain",
+        "name": "Rain radar",
+        "about": "Will it rain in the next hour?"
+      },
+      {
+        "plugin": "nightsky",
+        "name": "Night sky",
+        "about": "Aurora and meteors, when they’re worth a look"
+      },
+      {
+        "plugin": "news",
+        "name": "News",
+        "about": "Headlines with a photo"
+      },
+      {
+        "plugin": "stocks",
+        "name": "Stocks",
+        "about": "Price and today’s change"
+      },
+      {
+        "plugin": "fuel",
+        "name": "Fuel prices",
+        "about": "The cheapest stations nearby"
+      },
+      {
+        "plugin": "countdown",
+        "name": "Day counter",
+        "about": "Days since and until your dates"
+      },
+      {
+        "plugin": "guests",
+        "name": "Guest mode",
+        "about": "Visitors scan a code and join the guest Wi-Fi"
+      }
+    ],
+    "note": "Fuel prices work in Germany only. Stocks and fuel prices need a free access key from the provider. The terms of most data sources allow private use only.",
+    "soon_title": "Planned",
+    "soon": "On this day, travel map, colour mood, ISS overhead, star map, planes over the house, departures nearby, power price lights, family pinboard, family calendar, kitchen timers and photos from guests."
+  },
+  "speed": {
+    "title": "Smooth, even on old hardware.",
+    "text": "Aludra draws straight to the display, with no browser in between. Measured on the Odys Winpad X9 with an Atom processor and 2 GB of memory.",
+    "fps": "60",
+    "fps_label": "frames per second whenever something moves",
+    "memory": "⅓",
+    "memory_label": "of the memory the earlier browser version used: about 160 instead of 550 MB",
+    "idle": "0 %",
+    "idle_label": "load when nothing moves. Then nothing is drawn."
+  },
+  "clock": {
+    "title": "The time, at a glance.",
+    "text": "A clock with seconds, above everything else. At night the screen rests, and a tap wakes it for two minutes.",
+    "alt": "Close-up of the clock: Wednesday, 24 June, 10:09 with the seconds running."
+  },
+  "phone": {
+    "title": "Set it up on the tablet. Or from your phone.",
+    "text": "Any phone or computer on your home network opens the frame’s page in a browser. Upload photos, pick widgets and tune the slideshow there. No app, no account.",
+    "alt_widgets": "Phone page: the list of widgets with clock, weather, stocks, news, bin collection and sun and moon.",
+    "alt_photos": "Phone page: the photos on the device as a grid, ready to select and delete."
+  },
+  "pairing": {
+    "title": "Pair at a glance.",
+    "text": "The frame shows a QR code in its settings. The phone’s camera scans it and the phone is paired, with no address and no code to type. The QR code is valid for five minutes and for one device. Without it, you type the six-digit pairing code the frame then shows.",
+    "alt": "Settings on the frame, the page “Pair with QR code”: a large QR code with the note below that it is valid for five minutes and one device."
+  },
+  "speaks": {
+    "title": "Speaks your language.",
+    "text": "The tablet, the phone page and every widget speak six languages. You choose at the first start and any time in the settings. In Arabic the whole layout is mirrored, and numbers, time and date use Arabic-Indic digits."
+  },
+  "updates": {
+    "title": "Updates you never have to think about.",
+    "text": "Aludra is built to keep itself up to date. The new version is written next to the running one, takes over at night and steps back again if it does not start cleanly.",
+    "alt": "The question on the frame, above the photo: Software update available, with the buttons Install tonight, Install now and Later.",
+    "items": [
+      {
+        "title": "Sealed and read-only.",
+        "text": "The system lies read-only in one of two system slots, and every block read is checked. Photos and settings live apart from it and are kept through every update."
+      },
+      {
+        "title": "Signed updates only.",
+        "text": "The frame takes only updates signed by the project and never goes back to an older version. If you build your own, you can add a certificate of your own."
+      },
+      {
+        "title": "At night, on the charger.",
+        "text": "The update is written to the free slot in the background and installed at night while the tablet is on its charger. The frame asks first: Tonight, Now or Later."
+      },
+      {
+        "title": "The way back is built in.",
+        "text": "If the new version does not start cleanly, the tablet starts the previous one by itself and says that the update failed."
+      },
+      {
+        "title": "No Wi-Fi needed.",
+        "text": "An update can be installed from an SD card or a USB stick, checked just like one from the network."
+      },
+      {
+        "title": "Debian security updates.",
+        "text": "A daily run is meant to spot holes in the Debian base and build a checked update from them. New versions of Aludra are released by hand."
+      }
+    ],
+    "note": "Where it stands: the technology is built and checked in a virtual machine, not yet on the tablet. No updates are delivered yet, and until the first release you update with a USB stick. Developers have a hidden beta channel."
+  },
+  "why": {
+    "title": "Your photos stay with you.",
+    "items": [
+      {
+        "title": "No cloud, no account.",
+        "text": "Photos and settings live on the tablet. There’s no server of ours to sign in to."
+      },
+      {
+        "title": "Free and open source.",
+        "text": "Aludra is free software under the GNU GPL, version 3 or later. Use it, read it, change it and share it. If you pass on a changed version, you share your changes too. No subscription, no ads."
+      },
+      {
+        "title": "A second life for old devices.",
+        "text": "A tablet that sat in a drawer becomes a frame you look at every day."
+      },
+      {
+        "title": "Built to survive a pulled plug.",
+        "text": "The system is read-only and does not change while it runs. The frame writes data completely or not at all. The long test with many hard power cuts is still to come."
+      }
+    ]
+  },
+  "plugins": {
+    "title": "Build your own widget.",
+    "text": "Every widget is a plugin: a folder with a description, a data part in Python and a view in QML. One command checks it and shows it on your computer, no tablet needed.",
+    "link": "Guide: your first plugin",
+    "tree_label": "Structure of a plugin"
+  },
+  "start": {
+    "title": "How Aludra gets onto your tablet.",
+    "note": "There are no ready-made images to download yet. Until the first release you build the image yourself, and the README walks you through it.",
+    "steps": [
+      {
+        "title": "Build the image",
+        "text": "From source, with Docker and git. About twenty minutes the first time, mostly waiting."
+      },
+      {
+        "title": "Write it to a USB stick",
+        "text": "With the project’s script, on a Mac for now. It writes only to a USB stick and asks first."
+      },
+      {
+        "title": "Start the tablet from the stick",
+        "text": "Aludra installs itself to the internal storage. The previous system is erased, Windows included."
+      },
+      {
+        "title": "Language and Wi-Fi",
+        "text": "At the first start you choose the language. You set up Wi-Fi on the tablet, or beforehand with a text file on the stick."
+      },
+      {
+        "title": "Upload your photos",
+        "text": "From your phone, through the frame’s page, paired once with the QR code from the settings. Or with an SD card."
+      }
+    ],
+    "guide": {
+      "label": "Guide in the README",
+      "link": "install_en"
+    }
+  },
+  "devices": {
+    "title": "One device today. More with you.",
+    "text": "Today Aludra runs on the Odys Winpad X9: Intel Atom Z3735F, 2 GB of memory, an 800 × 1280 screen. Everything specific to a device lives in a description of its own, so more tablets can join as soon as someone can test one.",
+    "join_title": "Get involved.",
+    "join": [
+      {
+        "title": "Write a widget",
+        "text": "Copy the template, follow the guide, check it on your computer.",
+        "link": "plugin_guide"
+      },
+      {
+        "title": "Support a tablet",
+        "text": "Got another device and time to try things? Get in touch.",
+        "link": "issues"
+      },
+      {
+        "title": "Report a bug",
+        "text": "Something doesn’t work? Open an issue in the project.",
+        "link": "issues"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions and answers",
+    "items": [
+      {
+        "q": "Does Aludra cost anything?",
+        "a": "No. Aludra is free of charge and open source. A few widgets use services that ask for your own free access key: stocks and fuel prices."
+      },
+      {
+        "q": "Do I need an account?",
+        "a": "No. There is no sign-in and no server of ours. For a phone to use the frame’s page, you pair it once: it scans the QR code from the frame’s settings, or you type the six-digit code the frame shows."
+      },
+      {
+        "q": "Where are my photos kept?",
+        "a": "In the tablet’s storage or on its SD card. Only to name places does the frame send the position where a photo was taken to OpenStreetMap. You can turn that off in the settings."
+      },
+      {
+        "q": "Which tablet do I need?",
+        "a": "Today, the Odys Winpad X9. More devices will follow as soon as someone can test them."
+      },
+      {
+        "q": "Does it work without internet?",
+        "a": "The slideshow, clock, sun and moon, Earth now and the day counter are calculated on the device. Weather, news, stocks and other widgets need the internet. For the phone page, your home network is enough."
+      },
+      {
+        "q": "Which languages does Aludra speak?",
+        "a": "German, English, Spanish, Italian, French and Arabic, on the tablet, on the phone page and in every widget. One language applies to the whole frame. Another language needs no code, only translations."
+      },
+      {
+        "q": "How does Aludra get updates?",
+        "a": "The frame is built to fetch signed updates by itself and install them at night on the charger. If a new version does not start cleanly, the previous one runs again. Without Wi-Fi it works with an SD card. Nothing is delivered yet, and until the first release you update with a USB stick."
+      },
+      {
+        "q": "Can I build my own widgets?",
+        "a": "Yes. A widget is a folder with Python and QML. The guide “Your first plugin” takes you from the template to the frame."
+      },
+      {
+        "q": "When is the first release?",
+        "a": "Once the widgets and the sealed system with its updates have been checked on the device. There is no date yet."
+      },
+      {
+        "q": "What licence is Aludra under?",
+        "a": "The source code is under the GNU General Public License, version 3 or later: you may use, change and share it, changed versions under the same licence. The name and the logo are not part of it: a changed version needs a name of its own. The fonts are under the SIL Open Font License. A ready-made image also contains vendor firmware that isn’t free."
+      }
+    ]
+  },
+  "footer": {
+    "licence": "Source code under the GNU GPL, version 3 or later.",
+    "credits": "Fonts Inter and Noto Sans Arabic under the SIL Open Font License. Earth and moon imagery: NASA’s Scientific Visualization Studio. Weather data: Open-Meteo.",
+    "credits_link": "Licences and sources",
+    "site": "This site sets no cookies, counts nothing and loads nothing from other servers.",
+    "github": "Aludra on GitHub"
+  },
+  "legal": {
+    "imprint_link": "Legal notice",
+    "privacy_link": "Privacy",
+    "contact": "E-mail",
+    "imprint": {
+      "title": "Legal notice",
+      "lede": "Information under section 5 of the German Digital Services Act (DDG).",
+      "who": "Provider",
+      "sections": [
+        {
+          "heading": "About the project",
+          "paragraphs": [
+            {
+              "p": "Aludra is a private, non-commercial project. It sells nothing, takes no money and shows no ads."
+            },
+            {
+              "p": "Bugs are best reported as an issue in the project on GitHub, security problems privately, as the project’s security notes describe."
+            }
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy",
+      "lede": "What happens to your data when you visit this website. This notice does not cover the frame itself: what the device sends to the internet is described in the project’s README.",
+      "who": "Responsible",
+      "sections": [
+        {
+          "heading": "The site is served by GitHub Pages",
+          "paragraphs": [
+            {
+              "p": "This website is served by GitHub Pages, a service of GitHub, Inc. in the USA. When you open it, GitHub processes what it needs to send the page and to protect it from attacks, among it your IP address, the address you asked for, the time and your browser’s identification. Data may be transferred to the USA."
+            },
+            {
+              "p": "What GitHub does with these data and how long it keeps them is described in GitHub’s privacy statement. We do not get to see them. The basis is the legitimate interest in providing the site (Art. 6(1)(f) GDPR)."
+            }
+          ]
+        },
+        {
+          "heading": "No cookies, no counting, nothing from other servers",
+          "paragraphs": [
+            {
+              "p": "The site sets no cookies, stores nothing in your browser and counts no visits. Font, pictures, recordings and the script all come with the site itself, and nothing is loaded from another server. The script plays the recordings only while they can be seen. The start address of the site picks the language from the setting of your browser, without storing it."
+            }
+          ]
+        },
+        {
+          "heading": "Links to GitHub",
+          "paragraphs": [
+            {
+              "p": "Links to the source code and to the project’s issues lead to pages of GitHub, where GitHub’s privacy statement applies."
+            }
+          ]
+        },
+        {
+          "heading": "If you write to us",
+          "paragraphs": [
+            {
+              "p": "If you write to the address above, we use your address and your message only to answer, and delete them once they are no longer needed for that."
+            }
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "paragraphs": [
+            {
+              "p": "You have the right of access, rectification, erasure and restriction of processing, to object and to data portability (Art. 15 to 21 GDPR), and you may complain to a data protection authority."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "notfound": {
+    "text": "This page doesn’t exist.",
+    "link": "Go to the home page"
+  }
+}

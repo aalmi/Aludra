@@ -1,0 +1,44 @@
+{
+  "fuels": {
+    "e5": "Super E5",
+    "e10": "Super E10",
+    "diesel": "Diesel"
+  },
+  "fuelsShort": {
+    "e5": "E5",
+    "e10": "E10",
+    "diesel": "Diesel"
+  },
+  "unnamed": "Station-service",
+  "closed": "fermée",
+  "closedShort": "fermée",
+  "noPrice": "–",
+  "distance": "{value} km",
+  "distanceClosed": "{distance} · fermée",
+  "nameAndDistance": "{name} · {distance}",
+  "separator": " · ",
+  "chartNow": "Maint.",
+  "chartHigh": "Max",
+  "chartLow": "Min",
+  "chartCaption": "{name}, 24 dernières heures",
+  "noCourse": "L’évolution des prix apparaîtra dès que des prix auront été enregistrés.",
+  "orders": {
+    "price": "par prix",
+    "distance": "par distance"
+  },
+  "credit": "Prix : Tankerkönig (MTS-K), CC BY 4.0 · tankerkoenig.de",
+  "problems": {
+    "key_rejected": "La clé d’accès n’est pas acceptée.",
+    "refused": "Tankerkönig n’accepte aucune requête pour le moment.",
+    "unavailable": "Les prix des carburants sont indisponibles pour le moment."
+  },
+  "loading": "Chargement des prix des carburants…",
+  "nothingNearby": "Aucune station-service trouvée à proximité.",
+  "cheapest": "{fuel}, le moins cher",
+  "noneOpen": "Aucune station proposant du {fuel} n’est ouverte en ce moment.",
+  "allStations": {
+    "one": "{count} station-service",
+    "other": "Les {count} stations-service"
+  },
+  "shownRange": "{first}–{last} sur {count}"
+}

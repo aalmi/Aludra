@@ -1,0 +1,15 @@
+{
+  "name": "aludra-check-tools",
+  "private": true,
+  "description": "Tools for ./check only (eslint). Nothing of this reaches the device or the pages.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.14.0",
+    "globals": "17.14.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "day": {"value": "christmas_eve", "label": "Heiligabend"},
+    "own": [{"name": "Omas Geburtstag", "date": "08-15"}, {"name": "Hochzeitstag", "date": "02-29"}]
+  },
+  "views": [
+    {"name": "card"},
+    {"name": "card-weeks-own-heading", "settings": {"unit": "weeks", "title": "Ferien in", "weekday": false}},
+    {"name": "card-today", "data": "today"},
+    {"name": "large", "open": true},
+    {"name": "large-controls", "open": true, "controls": true},
+    {"name": "large-today-weeks", "data": "today", "open": true, "settings": {"unit": "weeks"}}
+  ]
+}

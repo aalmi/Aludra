@@ -1,0 +1,38 @@
+{
+  "today": "2026-11-25",
+  "entries": [
+    {"name": "Rauchfrei", "state": "since", "days": 100, "date": "2026-08-17", "span": {"years": 0, "months": 3, "days": 8, "weeks": 14}, "anniversary": {"years": 1, "date": "2027-08-17", "in_days": 265}, "mark": {"unit": "days", "value": 100}, "next": {"unit": "years", "value": 1, "date": "2027-08-17", "in_days": 265}, "soon": false},
+    {"name": "Abschlussprüfung", "state": "until", "days": 100, "date": "2027-03-05", "span": null, "anniversary": null, "mark": null, "next": null, "soon": false},
+    {"name": "Mia", "state": "since", "days": 999, "date": "2024-03-01", "span": {"years": 2, "months": 8, "days": 24, "weeks": 142}, "anniversary": {"years": 3, "date": "2027-03-01", "in_days": 96}, "mark": null, "next": {"unit": "days", "value": 1000, "date": "2026-11-26", "in_days": 1}, "soon": true},
+    {"name": "Omas Geburtstag", "state": "until", "days": 7, "date": "2026-12-02", "span": null, "anniversary": null, "mark": null, "next": null, "soon": true},
+    {"name": "Erstes Auto", "state": "since", "days": 9990, "date": "1999-07-20", "span": {"years": 27, "months": 4, "days": 5, "weeks": 1427}, "anniversary": {"years": 28, "date": "2027-07-20", "in_days": 237}, "mark": null, "next": {"unit": "days", "value": 10000, "date": "2026-12-05", "in_days": 10}, "soon": true},
+    {"name": "Weihnachten", "state": "until", "days": 29, "date": "2026-12-24", "span": null, "anniversary": null, "mark": null, "next": null, "soon": false},
+    {"name": "Silvester", "state": "until", "days": 36, "date": "2026-12-31", "span": null, "anniversary": null, "mark": null, "next": null, "soon": false},
+    {"name": "Sommerurlaub", "state": "until", "days": 227, "date": "2027-07-10", "span": null, "anniversary": null, "mark": null, "next": null, "soon": false},
+    {"name": "Erster Schultag von Jonas", "state": "until", "days": 649, "date": "2028-09-04", "span": null, "anniversary": null, "mark": null, "next": null, "soon": false},
+    {"name": "Schulanfang", "state": "until", "days": 1370, "date": "2030-08-26", "span": null, "anniversary": null, "mark": null, "next": null, "soon": false},
+    {"name": "Ruhestand", "state": "until", "days": 5151, "date": "2041-01-01", "span": null, "anniversary": null, "mark": null, "next": null, "soon": false},
+    {"name": "Einzug", "state": "since", "days": 2673, "date": "2019-08-01", "span": {"years": 7, "months": 3, "days": 24, "weeks": 381}, "anniversary": {"years": 8, "date": "2027-08-01", "in_days": 249}, "mark": null, "next": {"unit": "days", "value": 3000, "date": "2027-10-18", "in_days": 327}, "soon": false},
+    {"name": "Hochzeit", "state": "since", "days": 4183, "date": "2015-06-13", "span": {"years": 11, "months": 5, "days": 12, "weeks": 597}, "anniversary": {"years": 12, "date": "2027-06-13", "in_days": 200}, "mark": null, "next": {"unit": "years", "value": 12, "date": "2027-06-13", "in_days": 200}, "soon": false},
+    {"name": "Jonas", "state": "since", "days": 1895, "date": "2021-09-17", "span": {"years": 5, "months": 2, "days": 8, "weeks": 270}, "anniversary": {"years": 6, "date": "2027-09-17", "in_days": 296}, "mark": null, "next": {"unit": "days", "value": 2000, "date": "2027-03-10", "in_days": 105}, "soon": false},
+    {"name": "Kater Momo", "state": "since", "days": 1668, "date": "2022-05-02", "span": {"years": 4, "months": 6, "days": 23, "weeks": 238}, "anniversary": {"years": 5, "date": "2027-05-02", "in_days": 158}, "mark": null, "next": {"unit": "years", "value": 5, "date": "2027-05-02", "in_days": 158}, "soon": false},
+    {"name": "Umzug nach Musterstadt", "state": "since", "days": 5351, "date": "2012-04-01", "span": {"years": 14, "months": 7, "days": 24, "weeks": 764}, "anniversary": {"years": 15, "date": "2027-04-01", "in_days": 127}, "mark": null, "next": {"unit": "years", "value": 15, "date": "2027-04-01", "in_days": 127}, "soon": false},
+    {"name": "Garten gepachtet", "state": "since", "days": 1, "date": "2026-11-24", "span": {"years": 0, "months": 0, "days": 1, "weeks": 0}, "anniversary": {"years": 1, "date": "2027-11-24", "in_days": 364}, "mark": null, "next": {"unit": "days", "value": 100, "date": "2027-03-04", "in_days": 99}, "soon": false},
+    {"name": "Opa Karl", "state": "since", "days": 28759, "date": "1948-02-29", "span": {"years": 78, "months": 8, "days": 27, "weeks": 4108}, "anniversary": {"years": 79, "date": "2027-03-01", "in_days": 96}, "mark": null, "next": {"unit": "years", "value": 79, "date": "2027-03-01", "in_days": 96}, "soon": false},
+    {"name": "Laternenumzug", "state": "past", "days": 1, "date": "2026-11-24", "span": null, "anniversary": null, "mark": null, "next": null, "soon": false},
+    {"name": "Konzert", "state": "past", "days": 53, "date": "2026-10-03", "span": null, "anniversary": null, "mark": null, "next": null, "soon": false}
+  ],
+  "marks": [
+    {"name": "Mia", "unit": "days", "value": 1000, "date": "2026-11-26", "in_days": 1},
+    {"name": "Erstes Auto", "unit": "days", "value": 10000, "date": "2026-12-05", "in_days": 10},
+    {"name": "Mia", "unit": "years", "value": 3, "date": "2027-03-01", "in_days": 96},
+    {"name": "Opa Karl", "unit": "years", "value": 79, "date": "2027-03-01", "in_days": 96},
+    {"name": "Garten gepachtet", "unit": "days", "value": 100, "date": "2027-03-04", "in_days": 99},
+    {"name": "Jonas", "unit": "days", "value": 2000, "date": "2027-03-10", "in_days": 105},
+    {"name": "Umzug nach Musterstadt", "unit": "years", "value": 15, "date": "2027-04-01", "in_days": 127},
+    {"name": "Kater Momo", "unit": "years", "value": 5, "date": "2027-05-02", "in_days": 158},
+    {"name": "Hochzeit", "unit": "years", "value": 12, "date": "2027-06-13", "in_days": 200},
+    {"name": "Opa Karl", "unit": "days", "value": 29000, "date": "2027-07-24", "in_days": 241},
+    {"name": "Rauchfrei", "unit": "years", "value": 1, "date": "2027-08-17", "in_days": 265}
+  ]
+}

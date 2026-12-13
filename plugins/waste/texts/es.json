@@ -1,0 +1,7 @@
+{
+  "title": "Recogida de basura",
+  "unnamedKind": "Recogida",
+  "loading": "Cargando fechas…",
+  "noDates": "No hay fechas conocidas.",
+  "address": "{street}, {place}"
+}

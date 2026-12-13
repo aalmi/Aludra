@@ -1,0 +1,4 @@
+{
+  "meta": {"direction": "ltr", "numbering": "latn", "plural": "one_below_two", "clock": "country"},
+  "photoCount": {"one": "{count} photo", "other": "{count} photos"}
+}

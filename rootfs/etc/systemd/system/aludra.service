@@ -1,0 +1,51 @@
+[Unit]
+Description=Aludra service (photos, plugins, settings, API for the display and the remote page)
+After=local-fs.target
+
+[Service]
+ExecStart=/usr/bin/python3 -m frame_service
+WorkingDirectory=/usr/local/lib/aludra/service
+# The system is write-protected: Python cannot store compiled files. The image build did that.
+Environment=PYTHONDONTWRITEBYTECODE=1
+Restart=always
+RestartSec=5
+# A service that keeps failing at its start waits longer each time, up to a minute: every start
+# opens the root for a moment (boot_record.py), and a crash loop would do so every 5 s. The
+# counter is reset only by a start by hand, so a later single crash may also wait up to a minute.
+RestartSteps=4
+RestartMaxDelaySec=60
+# The service tells systemd every minute that a round through it worked: state put together,
+# web server answered (frame_service/system/watchdog.py). Three minutes without that, and
+# systemd restarts it: a service that hangs is not seen by the restart of a crashed one. The
+# period is long because the first start of an old device imports its data before anything.
+WatchdogSec=180
+NotifyAccess=main
+# Data parts and the image converter run in scopes of their own (aludra-plugins.slice,
+# aludra-convert.slice), which do not end with the service: after a crash one that sleeps would
+# stay for good, and nobody is left to end it at its time limit. So whenever the service has
+# ended, however it ended, both slices are stopped and every scope in them with them. The next
+# run starts them again. Done before a restart begins, so no run of the new service is met.
+ExecStopPost=-/usr/bin/systemctl stop aludra-plugins.slice aludra-convert.slice
+# The service runs as root (write protection, brightness, power button, Wi-Fi, restart) and therefore
+# never needs more rights through setuid programs, neither itself nor the image converter it starts.
+NoNewPrivileges=yes
+# Further limits that hold for everything it starts as well (data parts, image converter, the
+# scripts it calls) and take nothing it uses. Nothing that gives the service a mount namespace
+# of its own (ProtectSystem, ProtectHome, PrivateTmp, ProtectKernel*, PrivateDevices): its
+# "mount -o remount,rw|ro /" (write_window.py) has to open and close the root of the whole system.
+# Sockets: Unix (wpa_supplicant, systemd, the data parts), IPv4/IPv6, netlink (addresses, Wi-Fi).
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+# System calls nothing of it makes (Python, ffmpeg, mount, hwclock, the Wi-Fi tools): emulating
+# old processors, debugging other processes, swap, and the obsolete ones. Refused with an error
+# rather than ending the process, should one be made after all. Not limited further: a list of
+# what is allowed (@system-service) would need the mounts, namespaces and clock calls of the
+# write window, the confinement of the data parts and the clock, and only the device shows all.
+SystemCallFilter=~@cpu-emulation @debug @obsolete @swap
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

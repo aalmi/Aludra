@@ -1,0 +1,76 @@
+{
+  "title": "Contador de días",
+  "marksTitle": "Próximas cifras redondas",
+  "today": "Hoy",
+  "tomorrow": "Mañana",
+  "yesterday": "Ayer",
+  "leadUntil": "Faltan",
+  "leadSince": "Desde hace",
+  "leadAgo": "Hace",
+  "units": {
+    "days": {
+      "one": "día",
+      "other": "días"
+    },
+    "weeks": {
+      "one": "semana",
+      "other": "semanas"
+    },
+    "months": {
+      "one": "mes",
+      "other": "meses"
+    },
+    "years": {
+      "one": "año",
+      "other": "años"
+    }
+  },
+  "daysAfterLead": {
+    "one": "día",
+    "other": "días"
+  },
+  "amounts": {
+    "days": {
+      "one": "{count} día",
+      "other": "{count} días"
+    },
+    "weeks": {
+      "one": "{count} semana",
+      "other": "{count} semanas"
+    },
+    "months": {
+      "one": "{count} mes",
+      "other": "{count} meses"
+    },
+    "years": {
+      "one": "{count} año",
+      "other": "{count} años"
+    }
+  },
+  "inDays": {
+    "one": "en {count} día",
+    "other": "en {count} días"
+  },
+  "inDaysLead": {
+    "one": "En {count} día",
+    "other": "En {count} días"
+  },
+  "daysAgo": {
+    "one": "hace {count} día",
+    "other": "hace {count} días"
+  },
+  "marks": {
+    "days": {
+      "one": "{count} día de {name}",
+      "other": "{count} días de {name}"
+    },
+    "years": {
+      "one": "{count} año de {name}",
+      "other": "{count} años de {name}"
+    }
+  },
+  "weekdayAndDate": "{weekday}, {date}",
+  "shownRange": "{first}–{last} de {count}",
+  "separator": " · ",
+  "listSeparator": ", "
+}

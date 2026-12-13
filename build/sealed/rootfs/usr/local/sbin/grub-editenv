@@ -1,0 +1,5 @@
+#!/bin/sh
+# The grub-editenv that RAUC (its GRUB backend), update/post-install and update/health.py call.
+# The sealed system carries no tools of GRUB: update/grubenv.py reads and changes grubenv on the
+# EFI partition and mounts that partition only for it (docs/updates.md).
+exec /usr/bin/python3 -I /usr/local/lib/aludra/update/grubenv.py "$@"

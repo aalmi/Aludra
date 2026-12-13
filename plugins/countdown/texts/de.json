@@ -1,0 +1,34 @@
+{
+  "title": "Wachstumskalender",
+  "marksTitle": "Als Nächstes rund",
+  "today": "Heute",
+  "tomorrow": "Morgen",
+  "yesterday": "Gestern",
+  "leadUntil": "Noch",
+  "leadSince": "Seit",
+  "leadAgo": "Vor",
+  "units": {
+    "days": {"one": "Tag", "other": "Tage"},
+    "weeks": {"one": "Woche", "other": "Wochen"},
+    "months": {"one": "Monat", "other": "Monate"},
+    "years": {"one": "Jahr", "other": "Jahre"}
+  },
+  "daysAfterLead": {"one": "Tag", "other": "Tagen"},
+  "amounts": {
+    "days": {"one": "{count} Tag", "other": "{count} Tage"},
+    "weeks": {"one": "{count} Woche", "other": "{count} Wochen"},
+    "months": {"one": "{count} Monat", "other": "{count} Monate"},
+    "years": {"one": "{count} Jahr", "other": "{count} Jahre"}
+  },
+  "inDays": {"one": "in {count} Tag", "other": "in {count} Tagen"},
+  "inDaysLead": {"one": "In {count} Tag", "other": "In {count} Tagen"},
+  "daysAgo": {"one": "vor {count} Tag", "other": "vor {count} Tagen"},
+  "marks": {
+    "days": {"one": "{count} Tag {name}", "other": "{count} Tage {name}"},
+    "years": {"one": "{count} Jahr {name}", "other": "{count} Jahre {name}"}
+  },
+  "weekdayAndDate": "{weekday}, {date}",
+  "shownRange": "{first}–{last} von {count}",
+  "separator": " · ",
+  "listSeparator": ", "
+}

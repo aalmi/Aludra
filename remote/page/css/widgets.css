@@ -1,0 +1,253 @@
+/* The section "Widgets" in the style of an app store and the top of the page of a plugin:
+   chips, widget rows with tag and pill, the folding group
+   "Andere Länder", the large tile and the block "Wo es läuft". */
+
+.field[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/* The chips wrap onto a second line where they do not fit (French and Spanish on a phone of
+   390 points): a row that scrolls sideways would hide the last chip without a sign of it. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--chips-top);
+}
+
+.chip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--hit-size);
+  margin-inline-end: var(--chip-gap);
+}
+
+.chip:last-child {
+  margin-inline-end: 0;
+}
+
+.chip-face {
+  padding: var(--chip-padding-vertical) var(--chip-padding-horizontal);
+  border-radius: var(--radius-pill);
+  background: var(--color-control-fill);
+  font-size: var(--font-size-chip);
+}
+
+.chip[aria-pressed="true"] .chip-face {
+  background: var(--color-chip-chosen);
+  color: var(--color-chip-chosen-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chip:active .chip-face,
+.pill:active .pill-face {
+  opacity: var(--opacity-text-button-pressed);
+}
+
+/* A widget row: the link of the row and its pill beside it. The line between two rows starts
+   behind the tile, as in every list with tiles. */
+.widget-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.widget-row > .row {
+  flex: 1;
+  min-width: 0;
+}
+
+.widget-row + .widget-row::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--separator-inset-with-tile);
+  height: var(--hairline);
+  background: var(--color-separator);
+  content: "";
+}
+
+/* Right to left the line starts at the right (no logical offsets in the lower bound). */
+[dir="rtl"] .widget-row + .widget-row::before {
+  right: var(--separator-inset-with-tile);
+  left: 0;
+}
+
+.widget-tag {
+  display: table;
+  margin-top: var(--widget-tag-top);
+  padding: var(--widget-tag-padding-vertical) var(--widget-tag-padding-horizontal);
+  border-radius: var(--radius-tag);
+  background: var(--color-control-fill);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-tag);
+}
+
+/* "Andere Länder": quiet, but still a row that leads to its page. */
+.widget-row.is-elsewhere .tile {
+  opacity: var(--opacity-elsewhere-tile);
+}
+
+.widget-row.is-elsewhere .row-name > bdi:first-child {
+  color: var(--color-text-secondary);
+}
+
+.pill {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--hit-size);
+  padding-inline-end: var(--row-padding-horizontal);
+}
+
+.pill-face {
+  padding: var(--pill-padding-vertical) var(--pill-padding-horizontal);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.pill-face.is-add {
+  background: var(--color-pill-add);
+  color: var(--color-accent);
+}
+
+.pill-face.is-active {
+  background: var(--color-control-fill);
+  color: var(--color-text-secondary);
+}
+
+/* "Nicht hier" is no button: plain quiet text. */
+.pill-face.is-elsewhere {
+  padding-inline-end: 0;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-regular);
+}
+
+.pill-face.is-setup {
+  background: var(--color-pill-setup);
+  color: var(--color-pill-setup-text);
+}
+
+.pill-face.is-faulty {
+  background: var(--color-pill-faulty);
+  color: var(--color-destructive);
+}
+
+/* The heading of "Andere Länder" is the button that opens it. */
+.heading.has-fold {
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.fold {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--hit-size);
+  padding: 0 var(--row-padding-horizontal);
+  color: var(--color-text-secondary);
+  text-align: start;
+}
+
+.fold-title {
+  flex: 1;
+}
+
+.fold-count {
+  margin-inline-end: var(--row-spacing);
+}
+
+.fold.is-open .chevron {
+  transform: rotate(90deg);
+}
+
+.fold-body > .group {
+  margin-top: 0;
+}
+
+.status-action {
+  display: flex;
+  justify-content: center;
+}
+
+/* The top of the page of a plugin. */
+.widget-head {
+  display: flex;
+  align-items: center;
+  margin-top: var(--widget-head-top);
+}
+
+.widget-head .tile {
+  width: var(--tile-size-large);
+  height: var(--tile-size-large);
+  border-radius: var(--radius-tile-large);
+}
+
+.widget-head .tile svg {
+  width: var(--tile-icon-size-large);
+  height: var(--tile-icon-size-large);
+}
+
+.widget-head-text {
+  flex: 1;
+  min-width: 0;
+  margin-inline-start: var(--row-spacing);
+}
+
+.widget-head-name {
+  font-size: var(--font-size-widget-name);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: break-word;
+}
+
+.widget-head-category {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.primary.is-quiet {
+  background: var(--color-control-fill);
+  color: var(--color-destructive);
+}
+
+.primary.is-quiet:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+/* In place of the main button where the plugin does not run here: it does nothing. */
+.resting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--primary-button-height);
+  margin-top: var(--group-spacing);
+  padding: 0 var(--row-padding-horizontal);
+  border-radius: var(--radius-group);
+  background: var(--color-control-fill);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-status);
+  text-align: center;
+}
+
+.widget-summary {
+  margin-top: var(--group-spacing);
+  padding: 0 var(--row-padding-horizontal);
+  line-height: var(--line-height-status);
+}
+
+/* The values of "Wo es läuft" are sentences and lists: they break instead of being cut. */
+.widget-where .row-value {
+  white-space: normal;
+}
+
+.widget-where .row.is-misfit .row-value {
+  color: var(--color-destructive);
+}
+
+/* The sentence that the settings could not be loaded takes the focus from "Jetzt einrichten"
+   only to be read out: no ring, it cannot be pressed. */
+#widget-not-described:focus {
+  outline: 0;
+}

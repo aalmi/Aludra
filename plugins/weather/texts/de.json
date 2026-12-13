@@ -1,0 +1,59 @@
+{
+  "temperature": "{value}°",
+  "highLow": "H: {high} T: {low}",
+  "now": "Jetzt",
+  "uvLabel": "UV-Index heute",
+  "airLabel": "Luftqualität",
+  "pollenLabel": "Pollen",
+  "noPollen": "Keine Belastung",
+  "uv": "{value}, {level}",
+  "pollen": "{kind} {level}",
+  "pollenMore": "{kind} {level} +{more}",
+  "creditForecast": "Wetterdaten: Open-Meteo.com (CC BY 4.0)",
+  "creditAir": "Luft und Pollen: CAMS ENSEMBLE",
+  "creditSeparator": " · ",
+  "problems": {
+    "unavailable": "Keine aktuellen Wetterdaten"
+  },
+  "conditions": {
+    "clear": "Klar",
+    "mostlyClear": "Meist klar",
+    "partlyCloudy": "Teils bewölkt",
+    "overcast": "Bedeckt",
+    "fog": "Nebel",
+    "drizzle": "Nieselregen",
+    "rain": "Regen",
+    "snow": "Schnee",
+    "showers": "Schauer",
+    "snowShowers": "Schneeschauer",
+    "thunderstorm": "Gewitter"
+  },
+  "uvLevels": {
+    "low": "niedrig",
+    "moderate": "mäßig",
+    "high": "hoch",
+    "veryHigh": "sehr hoch",
+    "extreme": "extrem"
+  },
+  "airLevels": {
+    "good": "Gut",
+    "fair": "Ordentlich",
+    "moderate": "Mäßig",
+    "poor": "Schlecht",
+    "veryPoor": "Sehr schlecht",
+    "extremelyPoor": "Extrem schlecht"
+  },
+  "pollenLevels": {
+    "low": "gering",
+    "medium": "mittel",
+    "high": "hoch"
+  },
+  "pollenKinds": {
+    "alder": "Erle",
+    "birch": "Birke",
+    "grass": "Gräser",
+    "mugwort": "Beifuß",
+    "olive": "Olive",
+    "ragweed": "Ambrosia"
+  }
+}

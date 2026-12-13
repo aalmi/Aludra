@@ -1,0 +1,10 @@
+{
+  "settings": {
+    "events": [
+      {"name": "Mia", "date": "2024-03-01", "kind": "since", "yearly": true},
+      {"name": "Sommerurlaub", "date": "2027-07-10", "kind": "until", "yearly": false},
+      {"name": "Einzug", "date": "2019-08-01", "kind": "since", "yearly": false}
+    ],
+    "milestones": true
+  }
+}

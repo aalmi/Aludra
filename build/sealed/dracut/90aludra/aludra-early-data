@@ -1,0 +1,63 @@
+#!/bin/sh
+# Runs in the start image of the sealed system (aludra-early-data.service), after the system is
+# mounted at /sysroot and before the switch to it.
+#
+# 1. Checks the data area (the partition data, which GRUB names as aludra.data=PARTUUID=...)
+#    and mounts it at /sysroot/srv/aludra, without programs on it (nosuid, nodev, noexec).
+#    Mounted here it is there from the first moment of the system: the time zone, the SSH host
+#    keys and the clock stamp lie on it.
+# 2. The machine ID of the device lies on the data area too: the sealed system cannot keep one
+#    (docs/updates.md), and a reset of the data area gives the device a new one, as a
+#    new device has. A data area without one gets a new random one. systemd of the system reads
+#    /etc/machine-id (empty in the image) and then takes /run/machine-id, which this script
+#    sets. The ID stays out of the journal: it is private to the device.
+#
+# Nothing here stops the start: without a data area the system starts with a machine ID of its
+# own for this run, and the service reports the missing data area.
+NEW_ROOT=${NEW_ROOT:-/sysroot}
+DATA=$NEW_ROOT/srv/aludra
+ID_SHAPE='^[0-9a-f]\{32\}$'
+
+say() {
+    echo "aludra-early-data: $*"
+}
+
+# The device of the data area, once udev made it (up to 30 s, the drive is the one of the system).
+data_device() {
+    uuid=$(sed -n 's/.*aludra\.data=PARTUUID=\([0-9A-Fa-f-]*\).*/\1/p' /proc/cmdline)
+    [ -n "$uuid" ] || return 1
+    device=/dev/disk/by-partuuid/$(echo "$uuid" | sed 'y/ABCDEF/abcdef/')
+    tries=0
+    while [ ! -b "$device" ]; do
+        [ "$tries" -lt 120 ] || return 1
+        sleep 0.25
+        tries=$((tries + 1))
+    done
+    echo "$device"
+}
+
+# Repairs what a power cut left (e2fsck -p, status below 4), mounts it otherwise not.
+mount_data() {
+    e2fsck -p "$1"
+    checked=$?
+    [ "$checked" -lt 4 ] || { say "the data area has errors e2fsck cannot repair (status $checked)"; return 1; }
+    mount -t ext4 -o nosuid,nodev,noexec,noatime "$1" "$DATA"
+}
+
+# The machine ID of the data area, made once. Written beside it and renamed, both on the drive.
+machine_id() {
+    kept=$DATA/machine-id
+    if ! grep -q "$ID_SHAPE" "$kept" 2>/dev/null; then
+        sed 's/-//g' /proc/sys/kernel/random/uuid > "$kept.new" &&
+            grep -q "$ID_SHAPE" "$kept.new" &&
+            chmod 444 "$kept.new" && sync "$kept.new" && mv "$kept.new" "$kept" && sync "$DATA" ||
+            return 1
+        say "new machine ID on the data area"
+    fi
+    cat "$kept" > /run/machine-id.new && mv /run/machine-id.new /run/machine-id
+}
+
+device=$(data_device) || { say "no data area found"; exit 0; }
+mount_data "$device" || exit 0
+machine_id || say "the machine ID of the data area could not be read or made"
+exit 0

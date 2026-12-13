@@ -1,0 +1,20 @@
+{
+  "views": [
+    {
+      "name": "card"
+    },
+    {
+      "name": "card-no-place",
+      "data": "no-place"
+    },
+    {
+      "name": "large",
+      "open": true
+    },
+    {
+      "name": "large-controls",
+      "open": true,
+      "controls": true
+    }
+  ]
+}

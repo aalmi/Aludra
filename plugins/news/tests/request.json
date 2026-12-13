@@ -1,0 +1,10 @@
+{
+  "settings": {
+    "sources": [
+      {"value": "tagesschau-headlines", "label": "tagesschau, Schlagzeilen"},
+      {"value": "heise-tech", "label": "heise online, Tech"},
+      {"value": "bbc-arabic", "label": "BBC Arabic, Schlagzeilen"},
+      {"value": "france24-arabic", "label": "France 24, Schlagzeilen"}
+    ]
+  }
+}

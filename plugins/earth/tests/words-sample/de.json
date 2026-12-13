@@ -1,0 +1,61 @@
+{
+  "title": "Erde jetzt",
+  "noPlace": "Für Tag und Nacht bei dir in den Einstellungen einen Ort wählen.",
+  "credit": "Bilder: NASA/GSFC Scientific Visualization Studio · NASA Earth Observatory",
+  "states": {
+    "day": "Tag",
+    "twilight": "Dämmerung",
+    "night": "Nacht"
+  },
+  "stateSentences": {
+    "day": "Bei dir ist Tag",
+    "twilight": "Bei dir dämmert es",
+    "night": "Bei dir ist Nacht"
+  },
+  "events": {
+    "rise": "Aufgang",
+    "set": "Untergang"
+  },
+  "eventLines": {
+    "rise": "Aufgang {time}",
+    "set": "Untergang {time}"
+  },
+  "nextSentences": {
+    "rise": "Sonnenaufgang um {time}",
+    "set": "Sonnenuntergang um {time}"
+  },
+  "noSet": "Die Sonne geht hier gerade nicht unter",
+  "noRise": "Die Sonne geht hier gerade nicht auf",
+  "sunAbove": {
+    "pacific": "Die Sonne steht gerade über dem Pazifik",
+    "atlantic": "Die Sonne steht gerade über dem Atlantik",
+    "indian_ocean": "Die Sonne steht gerade über dem Indischen Ozean",
+    "central_america": "Die Sonne steht gerade über Mittelamerika",
+    "caribbean": "Die Sonne steht gerade über der Karibik",
+    "south_america": "Die Sonne steht gerade über Südamerika",
+    "africa": "Die Sonne steht gerade über Afrika",
+    "arabia": "Die Sonne steht gerade über der Arabischen Halbinsel",
+    "madagascar": "Die Sonne steht gerade über Madagaskar",
+    "india": "Die Sonne steht gerade über Indien",
+    "southeast_asia": "Die Sonne steht gerade über Südostasien",
+    "indonesia": "Die Sonne steht gerade über Indonesien",
+    "new_guinea": "Die Sonne steht gerade über Neuguinea",
+    "australia": "Die Sonne steht gerade über Australien"
+  },
+  "sunAboveShort": {
+    "pacific": "Sonne über dem Pazifik",
+    "atlantic": "Sonne über dem Atlantik",
+    "indian_ocean": "Sonne über dem Indischen Ozean",
+    "central_america": "Sonne über Mittelamerika",
+    "caribbean": "Sonne über der Karibik",
+    "south_america": "Sonne über Südamerika",
+    "africa": "Sonne über Afrika",
+    "arabia": "Sonne über der Arabischen Halbinsel",
+    "madagascar": "Sonne über Madagaskar",
+    "india": "Sonne über Indien",
+    "southeast_asia": "Sonne über Südostasien",
+    "indonesia": "Sonne über Indonesien",
+    "new_guinea": "Sonne über Neuguinea",
+    "australia": "Sonne über Australien"
+  }
+}

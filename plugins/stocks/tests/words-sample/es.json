@@ -1,0 +1,5 @@
+{
+  "title": "Acciones",
+  "prices": {"USD": "{value} US$"},
+  "dayHigh": "Máximo {value}"
+}

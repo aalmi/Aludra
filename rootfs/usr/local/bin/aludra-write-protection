@@ -1,0 +1,93 @@
+#!/bin/sh
+# Switches the write protection of the system on or off (takes effect at the next restart).
+#   aludra-write-protection on       system read-only, /tmp and /var in memory. Settings, uploaded
+#                                      photos and the image cache are kept: the Aludra service opens
+#                                      the system only for as long as it writes.
+#   aludra-write-protection off      system writable (for maintenance, e.g. installing packages).
+#   aludra-write-protection status
+# Optional second argument: the root directory of another system (used by the installer).
+# Only the lines for /, /tmp and /var are written anew. Every other line of the table stays. The
+# running system stays as it was: a root that was read-only is closed again afterwards (until the
+# restart the service closes it after every write anyway).
+TARGET=${2:-}
+FSTAB="$TARGET/etc/fstab"
+
+case "${1:-status}" in
+status)
+    awk '$2 == "/" && $1 !~ /^#/ { print ($4 ~ /(^|,)ro(,|$)/) ? "on" : "off" }' "$FSTAB"
+    exit 0 ;;
+on|off) ;;
+*) echo "Usage: $0 on|off|status"; exit 1 ;;
+esac
+
+# The lines of the table that are not about /, /tmp or /var, comments included.
+other_lines() {
+    awk '$1 ~ /^#/ || !($2 == "/" || $2 == "/tmp" || $2 == "/var")' "$FSTAB"
+}
+
+# The new table for "on" or "off" on standard output.
+new_table() {
+    if [ "$1" = on ]; then
+        echo "$DEVICE  /     ext4   ro,noatime,errors=remount-ro  0 1"
+        other_lines || return 1
+        echo "tmpfs  /tmp  tmpfs  nosuid,nodev,size=128m  0 0"
+        echo "tmpfs  /var  tmpfs  mode=0755,nosuid,nodev,size=96m  0 0"
+    else
+        echo "$DEVICE  /     ext4   noatime,errors=remount-ro  0 1"
+        other_lines || return 1
+        echo "tmpfs  /tmp  tmpfs  nosuid,nodev,size=128m  0 0"
+    fi
+}
+
+root_read_only() {
+    [ -z "$TARGET" ] && findmnt -no OPTIONS / | grep -Eq '(^|,)ro(,|$)'
+}
+
+# The service of the frame opens and closes the running root for its own writes
+# (write_window.py) and knows nothing of this script. Opening it here is safe: the service sees
+# that the root is open and closes it again after its own writes. Closing it here while the
+# service writes fails (busy), and the service closes it later. Opened here, a root the service
+# has closed meanwhile is opened again before the table is written (write_table).
+open_root() {
+    root_read_only || return 0
+    mount -o remount,rw / || return 1
+    REOPENED=yes
+}
+
+close_root() {
+    for _ in 1 2 3 4 5; do
+        mount -o remount,ro / && return 0
+        sleep 2
+    done
+    echo "The system could not be closed again"
+}
+
+# Not under "set -e" (it runs as a condition): every step says itself when it failed.
+write_table() {
+    open_root || return 1
+    new_table "$1" > "$FSTAB.new" || return 1
+    # On the disk before the rename, and the rename after it: a power cut leaves the old table
+    # or the whole new one, never an empty file under the name of the table.
+    sync "$FSTAB.new" || return 1
+    mv "$FSTAB.new" "$FSTAB" || return 1
+    sync "$(dirname "$FSTAB")"
+}
+
+DEVICE=$(awk '$2 == "/" && $1 !~ /^#/ { print $1; exit }' "$FSTAB") || DEVICE=""
+[ -n "$DEVICE" ] || { echo "No entry for / found in $FSTAB"; exit 1; }
+REOPENED=""
+trap '[ -z "$REOPENED" ] || close_root' EXIT
+# A table that could not be written must not read as switched. Tried again only when the
+# service closed the root in between.
+tries=1
+until write_table "$1"; do
+    root_read_only && [ "$tries" -lt 3 ] || exit 1
+    tries=$((tries + 1))
+done
+# From here on every failing step ends the script with its error, before the line that reports
+# success.
+set -e
+mkdir -p "$TARGET/srv/aludra/photos" "$TARGET/srv/aludra/thumbs" "$TARGET/srv/aludra/cache"
+sync
+echo "Write protection: $1 (from the next restart on)"
+[ -z "$REOPENED" ] || echo "The running system stays read-only until then."

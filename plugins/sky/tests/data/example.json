@@ -1,0 +1,21 @@
+{
+  "place": {
+    "lat": 52.52,
+    "lon": 13.405
+  },
+  "date": "2026-06-24",
+  "sun": {
+    "rise": 1782269040,
+    "set": 1782329580
+  },
+  "polar": null,
+  "moon": {
+    "phase_deg": 118.4,
+    "illuminated_percent": 74,
+    "next_full": 1782777420,
+    "next_new": 1784022180,
+    "rise": 1782308520,
+    "set": 1782256680
+  },
+  "computed": 1782288516
+}

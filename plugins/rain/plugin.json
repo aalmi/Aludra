@@ -1,0 +1,173 @@
+{
+  "id": "rain",
+  "name": {
+    "de": "Regenradar",
+    "en": "Rain radar",
+    "es": "Radar de lluvia",
+    "it": "Radar pioggia",
+    "fr": "Radar de pluie",
+    "ar": "رادار المطر"
+  },
+  "summary": {
+    "de": "Ob es in der nächsten Stunde regnet, wann es beginnt und wann es aufhört.",
+    "en": "Whether it will rain in the next hour, when it starts and when it stops.",
+    "es": "Si va a llover en la próxima hora, cuándo empieza y cuándo para.",
+    "it": "Se pioverà nella prossima ora, quando inizia e quando smette.",
+    "fr": "S’il va pleuvoir dans l’heure, quand la pluie commence et quand elle s’arrête.",
+    "ar": "هل ستمطر في الساعة القادمة، ومتى يبدأ المطر ومتى يتوقف."
+  },
+  "icon": {
+    "path": "M7.2 14.5h9.6a3.6 3.6 0 0 0 .5-7.2A5.4 5.4 0 0 0 6.9 6.7a3.9 3.9 0 0 0 .3 7.8zM8.5 17.5l-1 2.5M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5",
+    "color": "#0a84ff"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 300,
+  "min_gap_s": 120,
+  "category": "time_weather",
+  "regions": [],
+  "network": ["api.brightsky.dev", "api.open-meteo.com"],
+  "uses": ["place", "attention"],
+  "detail": true,
+  "credits": [
+    {
+      "what": {
+        "de": "Niederschlagsradar (Deutschland und Grenzgebiete)",
+        "en": "Precipitation radar (Germany and border areas)",
+        "es": "Radar de precipitación (Alemania y zonas fronterizas)",
+        "it": "Radar delle precipitazioni (Germania e zone di confine)",
+        "fr": "Radar de précipitations (Allemagne et régions frontalières)",
+        "ar": "رادار الهطول (ألمانيا والمناطق الحدودية)"
+      },
+      "source": "Deutscher Wetterdienst, über Bright Sky",
+      "licence": "CC BY 4.0",
+      "url": "https://www.dwd.de/"
+    },
+    {
+      "what": {
+        "de": "Niederschlagsvorhersage außerhalb des Radars",
+        "en": "Precipitation forecast outside the radar",
+        "es": "Previsión de precipitación fuera del radar",
+        "it": "Previsione delle precipitazioni fuori dal radar",
+        "fr": "Prévision de précipitations hors de la zone radar",
+        "ar": "توقعات الهطول خارج نطاق الرادار"
+      },
+      "source": "Open-Meteo.com",
+      "licence": "CC BY 4.0",
+      "url": "https://open-meteo.com/"
+    }
+  ],
+  "settings": [
+    {
+      "key": "only_rain",
+      "type": "switch",
+      "label": {
+        "de": "Nur zeigen, wenn Regen kommt",
+        "en": "Show only when rain is coming",
+        "es": "Mostrar solo si va a llover",
+        "it": "Mostra solo se arriva pioggia",
+        "fr": "Afficher seulement s’il va pleuvoir",
+        "ar": "الإظهار فقط عند قدوم المطر"
+      },
+      "default": true,
+      "hint": {
+        "de": "Ohne Regen in der nächsten Stunde fehlt die Karte dann.",
+        "en": "If no rain is due in the next hour, the card is hidden.",
+        "es": "Si no llueve en la próxima hora, la tarjeta no aparece.",
+        "it": "Se nella prossima ora non piove, la scheda non compare.",
+        "fr": "Sans pluie dans l’heure, la carte n’apparaît alors pas.",
+        "ar": "إذا لم يكن هناك مطر في الساعة القادمة فلن تظهر البطاقة."
+      },
+      "display_only": true
+    },
+    {
+      "key": "alert_min",
+      "type": "choice",
+      "label": {
+        "de": "Melden, wenn Regen beginnt in",
+        "en": "Alert when rain starts within",
+        "es": "Avisar si empieza a llover en",
+        "it": "Avvisa se la pioggia inizia entro",
+        "fr": "Signaler si la pluie arrive dans",
+        "ar": "التنبيه إذا بدأ المطر خلال"
+      },
+      "options": [
+        {
+          "value": "5",
+          "label": {
+            "de": "5 Minuten",
+            "en": "5 minutes",
+            "es": "5 minutos",
+            "it": "5 minuti",
+            "fr": "5 minutes",
+            "ar": "٥ دقائق"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "de": "10 Minuten",
+            "en": "10 minutes",
+            "es": "10 minutos",
+            "it": "10 minuti",
+            "fr": "10 minutes",
+            "ar": "١٠ دقائق"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "de": "15 Minuten",
+            "en": "15 minutes",
+            "es": "15 minutos",
+            "it": "15 minuti",
+            "fr": "15 minutes",
+            "ar": "١٥ دقيقة"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "de": "30 Minuten",
+            "en": "30 minutes",
+            "es": "30 minutos",
+            "it": "30 minuti",
+            "fr": "30 minutes",
+            "ar": "٣٠ دقيقة"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "de": "60 Minuten",
+            "en": "60 minutes",
+            "es": "60 minutos",
+            "it": "60 minuti",
+            "fr": "60 minutes",
+            "ar": "٦٠ دقيقة"
+          }
+        }
+      ],
+      "default": "15",
+      "hint": {
+        "de": "Beginnt der Regen innerhalb dieser Frist, kommt die Karte einmal nach vorn.",
+        "en": "If rain starts within this time, the card comes to the front once.",
+        "es": "Si la lluvia empieza dentro de ese plazo, la tarjeta pasa una vez al frente.",
+        "it": "Se la pioggia inizia entro questo tempo, la scheda passa una volta in primo piano.",
+        "fr": "Si la pluie commence dans ce délai, la carte passe une fois au premier plan.",
+        "ar": "إذا بدأ المطر خلال هذه المدة، تنتقل البطاقة إلى الواجهة مرة واحدة."
+      },
+      "display_only": true
+    }
+  ],
+  "messages": {
+    "place": {
+      "de": "Für das Regenradar in den Einstellungen einen Ort wählen.",
+      "en": "Choose a place for the rain radar in Settings.",
+      "es": "Para el radar de lluvia, elige una ubicación en los ajustes.",
+      "it": "Per il radar pioggia, scegli un luogo nelle impostazioni.",
+      "fr": "Choisir un lieu dans les réglages du radar de pluie.",
+      "ar": "لرادار المطر اختر مكانًا في الإعدادات."
+    }
+  }
+}

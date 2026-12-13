@@ -1,0 +1,87 @@
+{
+  "place": {
+    "lat": 52.52,
+    "lon": 13.405
+  },
+  "night": {
+    "sunset": 1782326281,
+    "sunrise": 1782359124,
+    "dark_from": 1782335558,
+    "dark_until": 1782349843,
+    "depth": "astronomical",
+    "show_from": 1782288000,
+    "moon": {
+      "illuminated_percent": 0,
+      "up": []
+    }
+  },
+  "meteors": {
+    "shower": "perseids",
+    "peak": 1782353493,
+    "zenith_rate": 100,
+    "speed_km_s": 59,
+    "active_from": "07-17",
+    "active_until": "08-24",
+    "level": "many",
+    "from": 1782335783,
+    "until": 1782349843,
+    "azimuth_deg": 48,
+    "altitude_deg": 45,
+    "moonlit": false,
+    "alert_at": 1782331200
+  },
+  "aurora": {
+    "level": "unlikely",
+    "kp_max": 2.33,
+    "possible_kp": 5.9,
+    "likely_kp": 6.9,
+    "magnetic_latitude": 52.2,
+    "from": null,
+    "until": null,
+    "azimuth_deg": 0,
+    "kp": [
+      [
+        1782324000,
+        2.33
+      ],
+      [
+        1782334800,
+        2.33
+      ],
+      [
+        1782345600,
+        2.33
+      ]
+    ],
+    "fetched": 1782288276,
+    "alert_at": null
+  },
+  "clouds": {
+    "percent": 92,
+    "overcast": true
+  },
+  "upcoming": [
+    {
+      "shower": "delta_aquariids",
+      "peak": 1785414505,
+      "zenith_rate": 25
+    },
+    {
+      "shower": "perseids",
+      "peak": 1786587091,
+      "zenith_rate": 100
+    },
+    {
+      "shower": "draconids",
+      "peak": 1791509217,
+      "zenith_rate": 5
+    },
+    {
+      "shower": "orionids",
+      "peak": 1792607746,
+      "zenith_rate": 20
+    }
+  ],
+  "fetched": 1782288276,
+  "error": null
+}

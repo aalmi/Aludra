@@ -1,0 +1,4 @@
+# Which units run is decided by the image build (build/build.sh, build/access.sh), never by
+# presets: a preset run (systemd makes one by itself at a first boot) switches nothing on.
+# Above all the SSH server stays off unless a key was put into the image.
+disable *

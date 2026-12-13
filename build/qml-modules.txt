@@ -1,0 +1,25 @@
+# The QML modules an image may hold. A QML module can bring native code (a
+# plugin library) that the display loads. None may join unnoticed. build/qml-modules.sh compares
+# the image with this list after everything is installed and stops the build on any difference.
+# tests/build/test_qml_modules.py checks the list against build.sh and the display.
+#
+#   package <name>                 a Debian package qml6-module-* that is installed
+#   module <import path> <name>    a folder below an import path of the display that holds a qmldir
+#
+# A change here is a decision: say in the commit why the image needs the module.
+
+package qml6-module-qtqml
+package qml6-module-qtqml-models
+package qml6-module-qtqml-workerscript
+package qml6-module-qtquick
+package qml6-module-qtquick-shapes
+package qml6-module-qtquick-window
+
+module /usr/lib/x86_64-linux-gnu/qt6/qml QtQml
+module /usr/lib/x86_64-linux-gnu/qt6/qml QtQml/Models
+module /usr/lib/x86_64-linux-gnu/qt6/qml QtQml/WorkerScript
+module /usr/lib/x86_64-linux-gnu/qt6/qml QtQuick
+module /usr/lib/x86_64-linux-gnu/qt6/qml QtQuick/Shapes
+module /usr/lib/x86_64-linux-gnu/qt6/qml QtQuick/Window
+# The display's own: QML only, built from display/qml (no library of its own).
+module /usr/local/lib/aludra/display/qml Frame

@@ -1,0 +1,65 @@
+{
+  "groups": [
+    {
+      "title": "Software",
+      "rows": [
+        {
+          "title": "Aludra",
+          "text": "Freie Software unter der GNU General Public License, Version 3 oder später, ohne Gewährleistung. Ändern und Weitergeben ist unter dieser Lizenz erlaubt · gnu.org/licenses/gpl-3.0.html",
+          "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+        },
+        {
+          "title": "Qt 6",
+          "text": "Die Anzeige am Tablet verwendet Qt unter der GNU Lesser General Public License, Version 3 · gnu.org/licenses/lgpl-3.0.html",
+          "url": "https://www.gnu.org/licenses/lgpl-3.0.html"
+        },
+        {
+          "title": "SunCalc",
+          "text": "Konstanten der Berechnung von Sonne und Mond · © 2014 Vladimir Agafonkin, BSD-2-Clause-Lizenz · github.com/mourner/suncalc",
+          "url": "https://github.com/mourner/suncalc"
+        },
+        {
+          "title": "Inter und Noto Sans Arabic",
+          "text": "Schriften unter der SIL Open Font License 1.1 · openfontlicense.org",
+          "url": "https://openfontlicense.org/"
+        },
+        {"bundled": true},
+        {
+          "title": "Debian GNU/Linux",
+          "text": "Das System des Geräts mit Linux-Kern, Python, ffmpeg und vielen weiteren Programmen unter freien Lizenzen, überwiegend GPL, LGPL, BSD und MIT · debian.org",
+          "url": "https://www.debian.org/"
+        },
+        {
+          "title": "Firmware",
+          "text": "Treiberdateien der Hersteller, unter anderem für das WLAN. Sie sind keine freie Software."
+        }
+      ],
+      "note": "Die Lizenztexte liegen im Gerät: die der Debian-Pakete unter /usr/share/doc und /usr/share/common-licenses, die der Schriften neben den Schriftdateien, die von Aludra, den Unicode-Daten und SunCalc unter /usr/local/share/doc/aludra."
+    },
+    {
+      "title": "Daten des Geräts",
+      "rows": [
+        {
+          "title": "OpenStreetMap",
+          "text": "Ortsnamen der Fotos · © OpenStreetMap-Mitwirkende, Open Database License · openstreetmap.org/copyright",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "title": "GeoNames",
+          "text": "Ortssuche, über Open-Meteo.com · CC BY 4.0 · geonames.org",
+          "url": "https://www.geonames.org/"
+        },
+        {
+          "title": "Unicode CLDR",
+          "text": "Namen der Länder und Sprachen · © Unicode, Inc., Unicode License v3 · unicode.org/copyright.html",
+          "url": "https://www.unicode.org/copyright.html"
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "plugins": {
+    "title": "Daten der Widgets",
+    "note": "Wo die Bedingungen einer Quelle es verlangen, steht ihr Name auch in der großen Ansicht des Widgets."
+  }
+}

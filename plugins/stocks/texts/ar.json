@@ -1,0 +1,18 @@
+{
+  "title": "الأسهم",
+  "loading": "جارٍ تحميل الأسعار…",
+  "problems": {
+    "key_rejected": "مفتاح الوصول غير مقبول.",
+    "rate_limited": "طلبات كثيرة جدًا، حاول لاحقًا.",
+    "unavailable": "تعذّر جلب الأسعار حاليًا.",
+    "no_quotes": "لا توجد أسعار للأسهم المختارة."
+  },
+  "prices": {
+    "EUR": "{value} €",
+    "USD": "{value} $"
+  },
+  "rise": "+{value}٪",
+  "fall": "{value}٪",
+  "dayHigh": "الأعلى {value}",
+  "dayLow": "الأدنى {value}"
+}

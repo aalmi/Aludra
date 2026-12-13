@@ -1,0 +1,12 @@
+{
+  "place": {
+    "lat": 52.52,
+    "lon": 13.405
+  },
+  "radius_km": 5,
+  "stations": [],
+  "history": {},
+  "fetched": null,
+  "asked": 1782288276,
+  "error": "unavailable"
+}

@@ -1,0 +1,61 @@
+{
+  "settings": {
+    "sources": [
+      {
+        "value": "tagesschau-headlines",
+        "label": "tagesschau, Schlagzeilen"
+      },
+      {
+        "value": "bbc-arabic",
+        "label": "BBC Arabic, Schlagzeilen"
+      }
+    ]
+  },
+  "views": [
+    {
+      "name": "card"
+    },
+    {
+      "name": "card-arabic",
+      "settings": {
+        "category": "world"
+      }
+    },
+    {
+      "name": "large",
+      "open": true
+    },
+    {
+      "name": "large-controls",
+      "open": true,
+      "controls": true
+    },
+    {
+      "name": "large-breaking",
+      "data": "breaking",
+      "open": true
+    },
+    {
+      "name": "card-text",
+      "data": "text"
+    },
+    {
+      "name": "card-text-arabic",
+      "data": "text",
+      "settings": {
+        "category": "world"
+      }
+    },
+    {
+      "name": "large-text",
+      "data": "text",
+      "open": true
+    },
+    {
+      "name": "large-text-controls",
+      "data": "text",
+      "open": true,
+      "controls": true
+    }
+  ]
+}

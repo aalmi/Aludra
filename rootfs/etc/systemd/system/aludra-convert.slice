@@ -1,0 +1,15 @@
+# The image converter (ffmpeg, frame_service/photos/ffmpeg.py). aludra.service starts every run
+# of it in a scope of its own in this slice (systemd-run --scope), one picture at a time. The
+# pictures come from outside, so a fault in a decoder must not take the device: the kernel ends a
+# converter that uses more memory than this. Measured in use (ffmpeg 7.1): 594 MB for a HEIC of
+# 48 megapixels, 272 MB for one of 12. The limit of the address space (1536 MB, prlimit) lies above
+# it, because every thread reserves far more than it uses. Tasks: ffmpeg runs threads per tile of
+# a HEIC photo (192 tiles for 48 megapixels, at most 20 tasks were seen for 6 tiles). The limit
+# only stops a converter that keeps forking.
+# The dash makes it a slice below aludra.slice, which systemd creates with it.
+[Unit]
+Description=Aludra: image converter
+
+[Slice]
+MemoryMax=768M
+TasksMax=1024

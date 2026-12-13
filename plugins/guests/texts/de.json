@@ -1,0 +1,9 @@
+{
+  "title": "Gäste-WLAN",
+  "cardHint": "Für den Code antippen",
+  "instruction": "Kamera des Telefons auf den Code richten.",
+  "openNetwork": "{name} · ohne Passwort",
+  "password": "Passwort",
+  "tricky": "Nimmt das Telefon den Code nicht an, das Netz in den WLAN-Einstellungen von Hand wählen.",
+  "noCode": "Der Code lässt sich hier nicht zeigen. Das Netz in den WLAN-Einstellungen des Telefons wählen."
+}

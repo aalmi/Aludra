@@ -1,0 +1,39 @@
+#!/bin/sh
+# Runs as root right before the display starts (aludra-display.service).
+# 1. Touch has to arrive unrotated: the display turns picture and touch itself. A udev rule
+#    left in /run that turns touch in the driver (libinput) is replaced by a plain one,
+#    otherwise touch would be turned twice.
+# 2. Waits (at most 60 s) until the graphics driver is loaded and a screen counts as connected.
+#    Without that the display starts too early on a fast boot and finds no screen.
+# 3. Puts the logo on the screen: after a restart of the display the screen would
+#    otherwise stay black until its first frame. Its turn and the expected length of the start
+#    go to the display (EnvironmentFile of its unit), whose first frame is then the same
+#    picture. A failure here costs the logo, not the start.
+RULES=/run/udev/rules.d
+
+mkdir -p "$RULES"
+rm -f "$RULES"/91-aludra-*
+printf '%s\n' 'ACTION=="add|change", SUBSYSTEM=="input", ENV{ID_INPUT_TOUCHSCREEN}=="1", ENV{LIBINPUT_CALIBRATION_MATRIX}="1 0 0 0 1 0"' \
+    > "$RULES/91-aludra-touch.rules"
+udevadm control --reload
+udevadm trigger --action=change --subsystem-match=input
+udevadm settle --timeout=10
+
+screen_connected() {
+    [ -e /dev/dri/card0 ] && grep -qx connected /sys/class/drm/card*-*/status 2>/dev/null
+}
+
+tries=0
+until screen_connected; do
+    if [ "$tries" -ge 120 ]; then
+        echo "No screen found, starting anyway"
+        break
+    fi
+    tries=$((tries + 1))
+    sleep 0.5
+done
+
+(cd /usr/local/lib/aludra/service &&
+    python3 -S -m frame_service.system.start_logo show --now --start-file /run/aludra-display/start.env) ||
+    echo "No logo before the display"
+exit 0

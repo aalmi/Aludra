@@ -1,0 +1,29 @@
+#!/bin/sh
+# Runs before RAUC starts (rauc.service.d/aludra.conf) and puts in place what its configuration
+# (/etc/rauc/system.conf) names, from what GRUB gave the kernel (build/grub.sh):
+#   /run/aludra/rauc/system-a, system-b  links to the two slots of the drive the system started
+#                                          from, by partition UUID: stick and tablet carry the
+#                                          same partition names
+#   /run/aludra/rauc/keyring.pem         the certificates a bundle is checked against, with
+#                                          their CRLs (update/trust.py): the root of the project
+#                                          the system carries in /usr/local/share/aludra/rauc,
+#                                          and an own one an owner put onto the data area in
+#                                          /srv/aludra/update/own-keys (the developer option,
+#                                          docs/updates.md). Without any, RAUC takes no
+#                                          bundle.
+set -eu
+RUN=/run/aludra/rauc
+
+# partition <name>: the partition UUID GRUB gave as <name>=PARTUUID=..., in small letters.
+partition() {
+    tr ' ' '\n' < /proc/cmdline | sed -n "s/^$1=PARTUUID=//p" | head -n 1 | tr 'A-F' 'a-f'
+}
+
+mkdir -p "$RUN" /srv/aludra/rauc
+for slot in a b; do
+    uuid=$(partition "aludra.slot-$slot")
+    [ -n "$uuid" ] || { echo "prepare: GRUB named no slot $slot" >&2; exit 1; }
+    ln -sfn "/dev/disk/by-partuuid/$uuid" "$RUN/system-$slot"
+done
+python3 -I /usr/local/lib/aludra/update/trust.py assemble /usr/local/share/aludra/rauc \
+    /srv/aludra/update/own-keys "$RUN/keyring.pem"

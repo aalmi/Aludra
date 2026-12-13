@@ -1,0 +1,65 @@
+# The display (display/README.md): draws directly on the screen, without a window system.
+[Unit]
+Description=Aludra display
+After=systemd-user-sessions.service systemd-logind.service aludra-card.service aludra.service getty@tty1.service
+Wants=aludra-card.service aludra.service
+Conflicts=getty@tty1.service
+ConditionPathExists=!/media/card/aludra-install.txt
+ConditionPathExists=!/media/card/INSTALLIEREN.txt
+
+[Service]
+# No root: the groups give access to the graphics card (video, render) and to touch (input).
+User=aludra
+SupplementaryGroups=video render input
+# The program owns the first console, so that nothing else writes on the screen. The console is
+# not reset or cleared before the start (TTYReset, TTYVTDisallocate): that would switch it back to
+# text and wipe the logo that stands on the screen until the first frame.
+TTYPath=/dev/tty1
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+# Everything the display writes lies here, in memory, because the system is write-protected: Qt's
+# shader cache and screenshots. The user has no home directory of its own. HOME points here too,
+# so that a library writing below it does not fail on the read-only system.
+RuntimeDirectory=aludra-display
+RuntimeDirectoryMode=0700
+Environment=QT_QPA_PLATFORM=eglfs QT_QPA_EGLFS_INTEGRATION=eglfs_kms QT_QPA_EGLFS_HIDECURSOR=1
+Environment=HOME=/run/aludra-display XDG_RUNTIME_DIR=/run/aludra-display XDG_CACHE_HOME=/run/aludra-display/cache
+Environment=LANG=de_DE.UTF-8
+# Two malloc arenas instead of one per thread: about 70 MB less memory, measured in the container.
+Environment=MALLOC_ARENA_MAX=2
+# The display runs the display parts of plugins. Beyond its user it gets nothing it does not need:
+# it writes only its runtime directory, starts no program, talks to the service over the network
+# of the device and reads graphics and touch through its groups. Not limited here: the devices
+# (the graphics driver picks its nodes itself) and executable memory (the JIT of QML).
+# The script before the start ("+") runs with full rights, outside these limits.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=full
+ProtectHome=yes
+# /tmp and /var/tmp of its own: the display runs the QML of plugins and has no business with what
+# the service (root) puts into /tmp. Both are memory on the write-protected system. systemd sets
+# up the private ones below them, after /var/tmp is made at boot (systemd-tmpfiles).
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+# Unix (journal, D-Bus), IPv4/IPv6 (the service), netlink (devices that come and go, via udev).
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+ExecStartPre=+/usr/local/bin/aludra-prepare-display
+# Written by aludra-prepare-display: turn and bar of the logo on the screen (ALUDRA_TURN,
+# ALUDRA_START_EXPECTED_MS).
+EnvironmentFile=-/run/aludra-display/start.env
+ExecStart=/usr/local/lib/aludra/display/aludra-display
+Restart=always
+RestartSec=2
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

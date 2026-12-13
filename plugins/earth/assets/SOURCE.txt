@@ -1,0 +1,43 @@
+Both maps are equirectangular (longitude -180 to 180 from left to right, north on top),
+2048 x 1024, fetched on 26 November 2026. How they were prepared: README.md, "Maps".
+
+earth-day.jpg: the earth by day without clouds. Unchanged copy (356 467 bytes, SHA-256
+1ed70af0494a92b69a40e12feffd7b47ad4c92b3d70ad0987fee77212b51635c) of
+https://svs.gsfc.nasa.gov/vis/a000000/a003600/a003615/earth_noClouds.0330.jpg
+from the page "Equirectangular Projected Earth for 'LARGEST'" (ID 3615, released 21 September
+2009) of NASA's Scientific Visualization Studio, https://svs.gsfc.nasa.gov/3615
+The page says about the picture: "The look (i.e., appearance of the clouds, coloration of the
+ocean, etc) was art-directed to meet the needs of a particular production."
+Credit the page asks for: "NASA/Goddard Space Flight Center Scientific Visualization Studio.
+The Blue Marble Next Generation data is courtesy of Reto Stockli (NASA/GSFC) and NASA's Earth
+Observatory."
+Terms, https://svs.gsfc.nasa.gov/help/ ("Can I use your visualizations?"), read on
+26 November 2026: "All of our content is in the public domain (unless otherwise noted), meaning
+that it is free to download, use, and redistribute for whatever purposes you see fit." Nothing
+else is noted on the page of the picture.
+
+earth-night.jpg: the lights of the earth at night, "Black Marble" 2016 in colour. Scaled down
+from 3600 x 1800 and saved again as JPEG (original: 779 638 bytes, SHA-256
+d87de751a264e4f8ff69c68de5dab9606daee87a6f15ae743c93200743bd7ec1) of
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg
+from the page "Earth at Night/Black Marble: Flat Maps" of NASA's Earth Observatory,
+https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps ("2016 Color", Global,
+3600x1800 (0.1 degrees), JPEG).
+That page names no terms and no credit line of its own and marks the picture as nobody else's;
+like every page of science.nasa.gov it refers to the "NASA Brand & Usage Guidelines". Their
+"NASA Images and Media Usage Guidelines", https://www.nasa.gov/nasa-brand-center/images-and-media/,
+read on 26 November 2026: "NASA content - images, audio, video, and media files used in the
+rendition of 3-dimensional models, such as texture maps and polygon data in any format -
+generally are not subject to copyright in the United States. You may use this material for
+educational or informational purposes, including photo collections, textbooks, public exhibits,
+computer graphical simulations and Internet Web pages." and "NASA should be acknowledged as the
+source of the material." (and: no NASA insignia, nothing that implies an endorsement by NASA).
+The same composite stands on https://svs.gsfc.nasa.gov/30876 ("Black Marble 2016", released
+25 April 2017) under the terms of the Scientific Visualization Studio quoted above, with the
+credit "NASA's Goddard Space Flight Center", scientist Miguel Román (NASA/GSFC), image
+processing Joshua Stevens (SSAI), data of the VIIRS instrument on Suomi NPP. That page offers
+the picture only cut to 16:9, which is why the file comes from the Earth Observatory.
+
+Both are named in the large view "Erde jetzt" ("Bilder: NASA/GSFC Scientific Visualization
+Studio · NASA Earth Observatory") and under "Lizenzen und Quellen" in the settings (`licenses`
+in plugin.json).

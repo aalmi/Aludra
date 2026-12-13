@@ -1,0 +1,21 @@
+{
+  "id": "clock",
+  "name": {"de": "Uhr", "en": "Clock", "es": "Reloj", "it": "Orologio", "fr": "Horloge", "ar": "الساعة"},
+  "summary": {
+    "de": "Uhrzeit mit Sekunden und das Datum, oben in der Leiste.",
+    "en": "The time with seconds and the date, at the top of the bar.",
+    "es": "La hora con segundos y la fecha, arriba en la barra.",
+    "it": "Ora con i secondi e la data, in cima alla barra.",
+    "fr": "L’heure avec les secondes et la date, en haut de la barre.",
+    "ar": "الوقت بالثواني والتاريخ، أعلى الشريط."
+  },
+  "icon": {"path": "M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 7.6V12l3 2", "color": "#5e5ce6"},
+  "version": "1.0.0",
+  "api": 1,
+  "category": "time_weather",
+  "regions": [],
+  "network": [],
+  "uses": [],
+  "detail": true,
+  "settings": []
+}

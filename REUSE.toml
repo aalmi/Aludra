@@ -1,0 +1,119 @@
+# Copyright and licence of every file, in the format of the REUSE specification 3.3
+# (https://reuse.software). `./check licences` runs `reuse lint`. The texts of the licences are
+# in LICENSES/. Where each third-party work comes from: THIRD-PARTY.md.
+version = 1
+SPDX-PackageName = "Aludra"
+
+# Everything of the project itself, under the GNU General Public License, version 3 or later.
+# "The Aludra authors" are everyone who wrote a part: each keeps the copyright
+# of their part (CONTRIBUTING.md, "Licence of contributions"). NOTICE names the holder of the
+# rights to the whole. Name and logo are a matter of their own (TRADEMARKS.md).
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 The Aludra authors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Fonts: they stay under the SIL Open Font License, in every copy (THIRD-PARTY.md, "Fonts").
+# Their *-LICENSE.txt are the copyright files of the Debian packages, with the text of the OFL.
+[[annotations]]
+path = [
+    "rootfs/usr/local/share/aludra/fonts/Inter.ttf",
+    "rootfs/usr/local/share/aludra/fonts/Inter-LICENSE.txt",
+    "website/assets/font/inter-latin.woff",
+    "website/assets/font/Inter-LICENSE.txt",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2016 The Inter Project Authors (https://github.com/rsms/inter)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = [
+    "rootfs/usr/local/share/aludra/fonts/NotoSansArabic-*.ttf",
+    "rootfs/usr/local/share/aludra/fonts/NotoSansArabic-LICENSE.txt",
+    "website/assets/font/notosansarabic-*.woff",
+    "website/assets/font/NotoSansArabic-LICENSE.txt",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2015-2020 Google LLC"
+SPDX-License-Identifier = "OFL-1.1"
+
+# Maps of NASA: not subject to copyright in the United States. NASA asks to be named as the
+# source (plugins/*/assets/SOURCE.txt, THIRD-PARTY.md, "NASA maps").
+[[annotations]]
+path = "plugins/sky/assets/moon-map.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "NASA's Scientific Visualization Studio"
+SPDX-License-Identifier = "LicenseRef-NASA-Media"
+
+[[annotations]]
+path = ["plugins/earth/assets/earth-day.jpg", "plugins/earth/assets/earth-night.jpg"]
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "NASA/Goddard Space Flight Center Scientific Visualization Studio; Blue Marble Next Generation data courtesy of Reto Stockli (NASA/GSFC) and NASA's Earth Observatory",
+    "NASA Earth Observatory (Black Marble 2016)",
+]
+SPDX-License-Identifier = "LicenseRef-NASA-Media"
+
+# Sun and moon: the constants of sun_times and of the mean orbit of the moon are those of SunCalc
+# 1.9.0 (https://github.com/mourner/suncalc). Its licence text with its copyright notice is
+# LICENSES/BSD-2-Clause.txt (THIRD-PARTY.md, "Sun and moon").
+[[annotations]]
+path = "service/frame_service/kit/frame_kit/astro.py"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 The Aludra authors", "2014 Vladimir Agafonkin (Volodymyr Agafonkin since 2026)"]
+SPDX-License-Identifier = "GPL-3.0-or-later AND BSD-2-Clause"
+
+# The Contributor Covenant, version 2.1, adapted only where it names how to report.
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "override"
+SPDX-FileCopyrightText = "2014-2021 Coraline Ada Ehmke and the contributors of the Contributor Covenant (https://www.contributor-covenant.org)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Answers of data sources, recorded once for the tests of the plugins (their README says when and
+# how). They are the sources' data, not works of the project (THIRD-PARTY.md).
+[[annotations]]
+path = [
+    "plugins/weather/tests/data/forecast.json",
+    "plugins/rain/tests/data/forecast.json",
+    "plugins/nightsky/tests/data/cloud_cover.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Open-Meteo.com (https://open-meteo.com), weather data"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "plugins/weather/tests/data/air.json"
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "Open-Meteo.com (https://open-meteo.com), air quality data",
+    "Copernicus Atmosphere Monitoring Service (CAMS)",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "plugins/rain/tests/data/radar.json"
+precedence = "override"
+SPDX-FileCopyrightText = "Deutscher Wetterdienst (radar data, through Bright Sky, https://brightsky.dev)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "plugins/fuel/tests/data/recorded/*.json"
+precedence = "override"
+SPDX-FileCopyrightText = "Tankerkönig (https://creativecommons.tankerkoenig.de), data of the MTS-K"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "plugins/nightsky/tests/data/kp.json"
+precedence = "override"
+SPDX-FileCopyrightText = "NOAA Space Weather Prediction Center"
+SPDX-License-Identifier = "LicenseRef-NOAA-NWS-Public-Domain"
+
+# Names of countries and languages from Unicode CLDR 48, written by build/cldr-names.mjs from the
+# data Node.js carries (THIRD-PARTY.md, "Names of countries and languages").
+[[annotations]]
+path = ["service/frame_service/countries.json", "service/frame_service/language_names.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "1991-2026 Unicode, Inc."
+SPDX-License-Identifier = "Unicode-3.0"

@@ -1,0 +1,10 @@
+{
+  "title": "Contador de días",
+  "leadUntil": "Faltan",
+  "amounts": {
+    "days": {
+      "one": "{count} día",
+      "other": "{count} días"
+    }
+  }
+}

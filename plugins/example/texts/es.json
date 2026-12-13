@@ -1,0 +1,37 @@
+{
+  "title": "Cuenta atrás",
+  "largeTitle": "Hasta entonces",
+  "today": "Hoy",
+  "days": {
+    "one": "día",
+    "other": "días"
+  },
+  "weeks": {
+    "one": "semana",
+    "other": "semanas"
+  },
+  "daysCount": {
+    "one": "{count} día",
+    "other": "{count} días"
+  },
+  "weeksCount": {
+    "one": "{count} semana",
+    "other": "{count} semanas"
+  },
+  "until": "para {name}",
+  "yearLine": "Día {day} de {days}",
+  "units": {
+    "days": "Días",
+    "weeks": "Semanas"
+  },
+  "dayNames": {
+    "new_year": "Año Nuevo",
+    "valentine": "San Valentín",
+    "easter": "Domingo de Pascua",
+    "may_day": "Día del Trabajo",
+    "halloween": "Halloween",
+    "st_nicholas": "San Nicolás",
+    "christmas_eve": "Nochebuena",
+    "new_years_eve": "Nochevieja"
+  }
+}

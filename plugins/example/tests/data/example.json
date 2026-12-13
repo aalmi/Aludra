@@ -1,0 +1,14 @@
+{
+  "today": "2026-06-24",
+  "day_of_year": 175,
+  "days_in_year": 365,
+  "chosen": {"id": "christmas_eve", "name": "Heiligabend", "date": "2026-12-24", "days": 183},
+  "upcoming": [
+    {"id": "own_0", "name": "Omas Geburtstag", "date": "2026-08-15", "days": 52},
+    {"id": "halloween", "name": "Halloween", "date": "2026-10-31", "days": 129},
+    {"id": "st_nicholas", "name": "Nikolaus", "date": "2026-12-06", "days": 165},
+    {"id": "christmas_eve", "name": "Heiligabend", "date": "2026-12-24", "days": 183},
+    {"id": "new_years_eve", "name": "Silvester", "date": "2026-12-31", "days": 190}
+  ],
+  "computed": 1782288276
+}

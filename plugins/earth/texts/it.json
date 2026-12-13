@@ -1,0 +1,61 @@
+{
+  "title": "La Terra ora",
+  "noPlace": "Per vedere se da te è giorno o notte, scegli un luogo nelle impostazioni.",
+  "credit": "Immagini: NASA/GSFC Scientific Visualization Studio · NASA Earth Observatory",
+  "states": {
+    "day": "Giorno",
+    "twilight": "Crepuscolo",
+    "night": "Notte"
+  },
+  "stateSentences": {
+    "day": "Da te è giorno",
+    "twilight": "Da te è il crepuscolo",
+    "night": "Da te è notte"
+  },
+  "events": {
+    "rise": "Alba",
+    "set": "Tramonto"
+  },
+  "eventLines": {
+    "rise": "Alba {time}",
+    "set": "Tramonto {time}"
+  },
+  "nextSentences": {
+    "rise": "Prossima alba: {time}",
+    "set": "Prossimo tramonto: {time}"
+  },
+  "noSet": "Qui in questo periodo il sole non tramonta",
+  "noRise": "Qui in questo periodo il sole non sorge",
+  "sunAbove": {
+    "pacific": "Ora il sole è sopra il Pacifico",
+    "atlantic": "Ora il sole è sopra l’Atlantico",
+    "indian_ocean": "Ora il sole è sopra l’Oceano Indiano",
+    "central_america": "Ora il sole è sopra l’America centrale",
+    "caribbean": "Ora il sole è sopra i Caraibi",
+    "south_america": "Ora il sole è sopra il Sud America",
+    "africa": "Ora il sole è sopra l’Africa",
+    "arabia": "Ora il sole è sopra la penisola arabica",
+    "madagascar": "Ora il sole è sopra il Madagascar",
+    "india": "Ora il sole è sopra l’India",
+    "southeast_asia": "Ora il sole è sopra il Sud-est asiatico",
+    "indonesia": "Ora il sole è sopra l’Indonesia",
+    "new_guinea": "Ora il sole è sopra la Nuova Guinea",
+    "australia": "Ora il sole è sopra l’Australia"
+  },
+  "sunAboveShort": {
+    "pacific": "Sole sul Pacifico",
+    "atlantic": "Sole sull’Atlantico",
+    "indian_ocean": "Sole sull’Oceano Indiano",
+    "central_america": "Sole sull’America centrale",
+    "caribbean": "Sole sui Caraibi",
+    "south_america": "Sole sul Sud America",
+    "africa": "Sole sull’Africa",
+    "arabia": "Sole sulla penisola arabica",
+    "madagascar": "Sole sul Madagascar",
+    "india": "Sole sull’India",
+    "southeast_asia": "Sole sul Sud-est asiatico",
+    "indonesia": "Sole sull’Indonesia",
+    "new_guinea": "Sole sulla Nuova Guinea",
+    "australia": "Sole sull’Australia"
+  }
+}

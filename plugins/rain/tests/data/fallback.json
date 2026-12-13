@@ -1,0 +1,16 @@
+{
+  "place": {"lat": 52.52, "lon": 13.405},
+  "source": "open_meteo",
+  "step_min": 15,
+  "measured": null,
+  "bars": [
+    {"time": 1782288000, "mm_h": 0.0},
+    {"time": 1782288900, "mm_h": 0.8},
+    {"time": 1782289800, "mm_h": 2.4},
+    {"time": 1782290700, "mm_h": 0.4}
+  ],
+  "spells": [
+    {"starts": 1782288900, "ends": null, "peak_mm_h": 2.4}
+  ],
+  "fetched": 1782288540
+}

@@ -1,0 +1,3 @@
+# The start image is made in the build container, not on the tablet: it carries most drivers
+# instead of only those of the machine it is made on.
+MODULES=most

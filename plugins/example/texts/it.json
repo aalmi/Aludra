@@ -1,0 +1,25 @@
+{
+  "title": "Ancora",
+  "largeTitle": "Prossimi giorni",
+  "today": "Oggi",
+  "days": {"one": "giorno", "other": "giorni"},
+  "weeks": {"one": "settimana", "other": "settimane"},
+  "daysCount": {"one": "{count} giorno", "other": "{count} giorni"},
+  "weeksCount": {"one": "{count} settimana", "other": "{count} settimane"},
+  "until": "a {name}",
+  "yearLine": "Giorno {day} di {days}",
+  "units": {
+    "days": "Giorni",
+    "weeks": "Settimane"
+  },
+  "dayNames": {
+    "new_year": "Capodanno",
+    "valentine": "San Valentino",
+    "easter": "Pasqua",
+    "may_day": "Primo Maggio",
+    "halloween": "Halloween",
+    "st_nicholas": "San Nicola",
+    "christmas_eve": "Vigilia di Natale",
+    "new_years_eve": "San Silvestro"
+  }
+}

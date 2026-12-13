@@ -1,0 +1,29 @@
+{
+  "id": "odys-winpad-x9",
+  "name": "Odys Winpad X9",
+  "display": {
+    "width_px": 800,
+    "height_px": 1280,
+    "default_rotation": 270,
+    "backlight": "/sys/class/backlight/*",
+    "power_on": "0",
+    "power_off": "4"
+  },
+  "photos": {
+    "full_edge_px": 1600,
+    "card_edge_px": 640,
+    "thumbnail_edge_px": 320
+  },
+  "power_button": {
+    "devices": "/sys/class/input/event*",
+    "key_code": 116,
+    "long_press_ms": 1000,
+    "reports_release": true
+  },
+  "battery": "/sys/class/power_supply/*",
+  "hardware_clock": true,
+  "performance": {
+    "cpu_min_khz": 1333000,
+    "gpu_min_mhz": 500
+  }
+}

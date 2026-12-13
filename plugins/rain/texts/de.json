@@ -1,0 +1,23 @@
+{
+  "title": "Regenradar",
+  "dry": "Trocken in der nächsten Stunde",
+  "lasting": "Regen hält die nächste Stunde an",
+  "outdated": "Gerade gibt es keine aktuelle Regenvorhersage.",
+  "comingIn": {"one": "Regen in {count} Minute", "other": "Regen in {count} Minuten"},
+  "endingIn": {"one": "Regen hört in {count} Minute auf", "other": "Regen hört in {count} Minuten auf"},
+  "strengths": {
+    "light": "Leichter Regen",
+    "moderate": "Mäßiger Regen",
+    "heavy": "Starker Regen"
+  },
+  "moderateMark": "mäßig",
+  "heavyMark": "stark",
+  "from": "ab {time}",
+  "until": "bis {time}",
+  "between": "{start} bis {end}",
+  "peak": "höchstens {value} mm/h",
+  "separator": " · ",
+  "modelNote": "Aus einem Wettermodell in Schritten von 15 Minuten, nicht vom Radar.",
+  "creditRadar": "Datenbasis: Deutscher Wetterdienst (CC BY 4.0), Radarwerte ausgewertet · über Bright Sky",
+  "creditModel": "Wetterdaten: Open-Meteo.com (CC BY 4.0)"
+}

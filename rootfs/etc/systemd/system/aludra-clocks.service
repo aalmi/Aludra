@@ -1,0 +1,21 @@
+# Raises the lowest clock rates of processor and graphics before the display starts. The values
+# stand in the device description (service/frame_service/system/clocks.py says why). Should the
+# graphics driver come later than this, the service raises them again when it switches the
+# screen on at its start.
+[Unit]
+Description=Aludra: lowest clock rates of processor and graphics
+# Not after systemd-udev-settle.service: nothing starts it (aludra-card.service says why).
+After=systemd-modules-load.service
+Before=aludra-display.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -m frame_service.system.clocks apply
+WorkingDirectory=/usr/local/lib/aludra/service
+Environment=PYTHONDONTWRITEBYTECODE=1
+# The display waits for it. Writing a few values into sysfs never takes this long.
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,227 @@
+# Publishes a new Aludra version to Beta and promotes a Beta version to stable.
+# The process is described in docs/updates.md.
+#
+# Flow for a new version (tag v* or workflow_dispatch action=release):
+#   1. prepare  (read-only): validates version and factory keys (PUBLIC=1 check-update-keys.sh).
+#   2. verify   (read-only): runs ./check and VM verification (build/vm-check.sh).
+#   3. publish-beta (environment: release, required reviewers, contents: write): builds PUBLIC=1
+#      reproducibly from the approved commit, signs the RAUC bundle with UPDATE_SIGNING_KEY and
+#      UPDATE_SIGNING_CERT, verifies it against the factory keyring, creates the GitHub Release
+#      with debian-sources.tar and updates beta.json on the channels release.
+# Flow for stable (workflow_dispatch action=promote):
+#   promote-stable (environment: release-stable, required reviewers, contents: write): verifies
+#   the live Beta bundle against the factory keyring and promotes beta.json to stable.json.
+# Every action is pinned by its full commit SHA, as in check.yml (tests/build/test_workflow.py).
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]*"]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "release (to beta) or promote (beta -> stable)"
+        type: choice
+        options: [release, promote]
+        default: release
+      version:
+        description: "Version (e.g. 1.3 or 1.4~beta1; empty on tag push)"
+        type: string
+        default: ""
+      notes:
+        description: "Comma-separated text keys for channel notes (optional)"
+        type: string
+        default: ""
+      min_version:
+        description: "Optional minimum version floor for the channel"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: prepare release metadata
+    if: ${{ github.event_name == 'push' || inputs.action == 'release' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      bundle_name: ${{ steps.meta.outputs.bundle_name }}
+      update_source: ${{ steps.meta.outputs.update_source }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Validate version and factory update keys
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          REPO: ${{ github.repository }}
+        run: |
+          raw="$REF_NAME"
+          [ "$EVENT_NAME" != "workflow_dispatch" ] || raw="$INPUT_VERSION"
+          python3 -B build/release_channels.py tag-version "$raw" --github-output "$GITHUB_OUTPUT"
+          printf 'update_source=https://github.com/%s/releases/download/channels\n' "$REPO" >> "$GITHUB_OUTPUT"
+          PUBLIC=1 bash build/check-update-keys.sh build/sealed/rootfs/usr/local/share/aludra/rauc
+
+  verify:
+    name: verify build and VM checks
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+
+      - name: Run static and unit checks
+        run: |
+          python -m pip install "ruff==$(./check --pinned ruff)" "mypy==$(./check --pinned mypy)" \
+            "reuse[charset-normalizer]==$(./check --pinned reuse)"
+          npm ci --ignore-scripts --no-audit --no-fund
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends shellcheck ffmpeg rauc squashfs-tools faketime
+          ./check lint size secrets licences unit system build display
+
+      - name: Build sealed image for VM checks and run VM verification
+        env:
+          SYSTEM_VERSION: ${{ needs.prepare.outputs.version }}
+          UPDATE_SOURCE: ${{ needs.prepare.outputs.update_source }}
+        run: |
+          pw=$(openssl rand -hex 12)
+          ROOT_PW="$pw" KERNEL_EXTRA="console=ttyS0,115200 systemd.default_device_timeout_sec=600" \
+            build/run.sh sealed
+          VM_PASSWORD="$pw" build/vm-check.sh sealed corrupt update signature
+
+  publish-beta:
+    name: sign and publish to Beta
+    needs: [prepare, verify]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    environment:
+      name: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Build public sealed image reproducibly
+        env:
+          PUBLIC: "1"
+          SYSTEM_VERSION: ${{ needs.prepare.outputs.version }}
+          UPDATE_SOURCE: ${{ needs.prepare.outputs.update_source }}
+        run: build/run.sh sealed
+
+      - name: Sign and verify RAUC bundle
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          BUNDLE_NAME: ${{ needs.prepare.outputs.bundle_name }}
+          UPDATE_SIGNING_CERT: ${{ secrets.UPDATE_SIGNING_CERT }}
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: |
+          bash build/release_github.sh sign-in-container \
+            out/aludra-system.img out/aludra-system.roothash "$VERSION" \
+            build/sealed/rootfs/usr/local/share/aludra/rauc "out/$BUNDLE_NAME"
+
+      - name: Publish GitHub Release and update Beta channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          BUNDLE_NAME: ${{ needs.prepare.outputs.bundle_name }}
+          REPO: ${{ github.repository }}
+          INPUT_NOTES: ${{ inputs.notes }}
+          INPUT_MIN_VERSION: ${{ inputs.min_version }}
+          RELEASE_TARGET: ${{ github.sha }}
+        run: |
+          python3 -B build/release_channels.py notes \
+            --version "$VERSION" --tag "$TAG" --repo "$REPO" --out out/release-notes.md
+          bash build/release_github.sh publish-release \
+            "$TAG" "$VERSION" out/release-notes.md "out/$BUNDLE_NAME" \
+            out/aludra-install.img out/packages.txt out/debian-sources.tar build/pins.env
+          bash build/release_github.sh fetch-channels out/channels
+          cp out/packages.txt out/channels/packages.txt
+          bundle_url="https://github.com/${REPO}/releases/download/${TAG}/${BUNDLE_NAME}"
+          python3 -B build/release_channels.py write-beta \
+            --channels-dir out/channels --version "$VERSION" --url "$bundle_url" \
+            --notes "$INPUT_NOTES" --min-version "$INPUT_MIN_VERSION"
+          bash build/release_github.sh upload-channels out/channels
+
+  promote-stable:
+    name: promote Beta to stable
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.action == 'promote' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    environment:
+      name: release-stable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Verify live Beta bundle and promote to stable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          bash build/release_github.sh fetch-channels out/channels
+          bundle_url=$(python3 -c 'import json; print(json.load(open("out/channels/beta.json"))["url"])')
+          bash build/release_github.sh verify-channel-bundle \
+            build/sealed/rootfs/usr/local/share/aludra/rauc "$bundle_url"
+          python3 -B build/release_channels.py promote \
+            --channels-dir out/channels --version "$INPUT_VERSION"
+          bash build/release_github.sh upload-channels out/channels
+
+  notify-failure:
+    name: notify publisher on failure
+    needs: [prepare, verify, publish-beta, promote-stable]
+    if: ${{ failure() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      issues: write
+    steps:
+      - name: Open issue for failed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          gh issue create \
+            --title "Release failed (${REF_NAME})" \
+            --body "The release run for ${REF_NAME} failed. Nothing was published. Run: ${RUN_URL}"

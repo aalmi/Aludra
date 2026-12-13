@@ -1,0 +1,130 @@
+{
+  "id": "waste",
+  "name": {
+    "de": "Müllabfuhr",
+    "en": "Waste collection",
+    "es": "Recogida de basura",
+    "it": "Raccolta rifiuti",
+    "fr": "Collecte des déchets",
+    "ar": "جمع النفايات"
+  },
+  "summary": {
+    "de": "Die nächsten Abholtermine in deiner Straße.",
+    "en": "The next collection dates in your street.",
+    "es": "Las próximas fechas de recogida en tu calle.",
+    "it": "Le prossime date di ritiro nella tua via.",
+    "fr": "Les prochaines dates de collecte dans votre rue.",
+    "ar": "مواعيد الجمع القادمة في شارعك."
+  },
+  "notice": {
+    "de": "Die Nutzungsbedingungen der Quelle (regio iT) sind ungeklärt. Wer das Plugin einschaltet, nutzt es auf eigene Verantwortung.",
+    "en": "The terms of use of the source (regio iT) are unclear. If you turn this plugin on, you use it at your own risk.",
+    "es": "Las condiciones de uso de la fuente (regio iT) no están claras. Si activas este widget, lo usas bajo tu propia responsabilidad.",
+    "it": "Le condizioni d’uso della fonte (regio iT) non sono chiare. Chi attiva il plugin lo usa sotto la propria responsabilità.",
+    "fr": "Les conditions d’utilisation de la source (regio iT) ne sont pas claires. Activer ce widget se fait sous votre propre responsabilité.",
+    "ar": "شروط استخدام المصدر (regio iT) غير واضحة. من يفعّل هذه الإضافة يستخدمها على مسؤوليته."
+  },
+  "icon": {
+    "path": "M5 7.5h14M10 7.5v-2h4v2M7 7.5l.9 10.6a1.6 1.6 0 0 0 1.6 1.4h5a1.6 1.6 0 0 0 1.6-1.4L17 7.5",
+    "color": "#a2845e"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 43200,
+  "category": "home",
+  "coverage": {
+    "de": "Nur Gemeinden mit dem Abfall-Navi von regio iT",
+    "en": "Only councils that use the Abfall-Navi of regio iT",
+    "es": "Solo municipios con el Abfall-Navi de regio iT",
+    "it": "Solo comuni con l’Abfall-Navi di regio iT",
+    "fr": "Communes avec l’Abfall-Navi de regio iT uniquement",
+    "ar": "للبلديات التي تستخدم Abfall-Navi من regio iT فقط"
+  },
+  "regions": ["DE"],
+  "network": ["*-abfallapp.regioit.de"],
+  "uses": [],
+  "detail": true,
+  "credits": [
+    {
+      "what": {
+        "de": "Abholtermine",
+        "en": "Collection dates",
+        "es": "Fechas de recogida",
+        "it": "Date di ritiro",
+        "fr": "Dates de collecte",
+        "ar": "مواعيد الجمع"
+      },
+      "source": "Abfall-Navi der regio iT, im Auftrag der Kommunen",
+      "url": "https://www.regioit.de/"
+    }
+  ],
+  "settings": [
+    {
+      "key": "provider",
+      "type": "text",
+      "label": {
+        "de": "Kennung des Abfallkalenders (regioIT Abfall-Navi)",
+        "en": "Waste calendar ID (regioIT Abfall-Navi)",
+        "es": "Identificador del calendario de basura (regioIT Abfall-Navi)",
+        "it": "Codice del calendario rifiuti (regioIT Abfall-Navi)",
+        "fr": "Identifiant du calendrier (regioIT Abfall-Navi)",
+        "ar": "معرّف تقويم النفايات (regioIT Abfall-Navi)"
+      },
+      "pattern": "[a-z0-9-]{0,24}",
+      "default": "",
+      "hint": {
+        "de": "Der erste Teil der Adresse, unter der deine Gemeinde ihr Abfall-Navi anbietet: ‹Kennung›-abfallapp.regioit.de.",
+        "en": "The first part of the address where your local council offers its Abfall-Navi: ‹ID›-abfallapp.regioit.de.",
+        "es": "La primera parte de la dirección en la que tu municipio ofrece su Abfall-Navi: ‹identificador›-abfallapp.regioit.de.",
+        "it": "La prima parte dell’indirizzo a cui il tuo comune offre il suo Abfall-Navi: ‹codice›-abfallapp.regioit.de.",
+        "fr": "La première partie de l’adresse où votre commune propose son Abfall-Navi : ‹identifiant›-abfallapp.regioit.de.",
+        "ar": "الجزء الأول من العنوان الذي تقدّم عليه بلديتك خدمة Abfall-Navi: ⁦‹المعرّف›-abfallapp.regioit.de⁩."
+      }
+    },
+    {
+      "key": "town",
+      "type": "search",
+      "label": {
+        "de": "Ort",
+        "en": "Town",
+        "es": "Localidad",
+        "it": "Comune",
+        "fr": "Commune",
+        "ar": "البلدة"
+      },
+      "pattern": "[0-9]{1,12}"
+    },
+    {
+      "key": "street",
+      "type": "search",
+      "label": {"de": "Straße", "en": "Street", "es": "Calle", "it": "Via", "fr": "Rue", "ar": "الشارع"},
+      "pattern": "[0-9]{1,12}"
+    }
+  ],
+  "messages": {
+    "provider": {
+      "de": "In den Einstellungen den Abfallkalender wählen.",
+      "en": "Choose the waste calendar in Settings.",
+      "es": "Elige el calendario de basura en los ajustes.",
+      "it": "Scegli il calendario rifiuti nelle impostazioni.",
+      "fr": "Choisir le calendrier de collecte dans les réglages.",
+      "ar": "اختر تقويم النفايات في الإعدادات."
+    },
+    "town": {
+      "de": "In den Einstellungen den Ort wählen.",
+      "en": "Choose the town in Settings.",
+      "es": "Elige la localidad en los ajustes.",
+      "it": "Scegli il comune nelle impostazioni.",
+      "fr": "Choisir la commune dans les réglages.",
+      "ar": "اختر البلدة في الإعدادات."
+    },
+    "street": {
+      "de": "In den Einstellungen die Straße wählen.",
+      "en": "Choose the street in Settings.",
+      "es": "Elige la calle en los ajustes.",
+      "it": "Scegli la via nelle impostazioni.",
+      "fr": "Choisir la rue dans les réglages.",
+      "ar": "اختر الشارع في الإعدادات."
+    }
+  }
+}

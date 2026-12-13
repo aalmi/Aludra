@@ -1,0 +1,44 @@
+{
+  "fuels": {
+    "e5": "Super E5",
+    "e10": "Super E10",
+    "diesel": "Diesel"
+  },
+  "fuelsShort": {
+    "e5": "E5",
+    "e10": "E10",
+    "diesel": "Diesel"
+  },
+  "unnamed": "Tankstelle",
+  "closed": "geschlossen",
+  "closedShort": "zu",
+  "noPrice": "–",
+  "distance": "{value} km",
+  "distanceClosed": "{distance} · geschlossen",
+  "nameAndDistance": "{name} · {distance}",
+  "separator": " · ",
+  "chartNow": "Jetzt",
+  "chartHigh": "Hoch",
+  "chartLow": "Tief",
+  "chartCaption": "{name}, letzte 24 Stunden",
+  "noCourse": "Der Preisverlauf erscheint, sobald Preise aufgezeichnet sind.",
+  "orders": {
+    "price": "nach Preis",
+    "distance": "nach Entfernung"
+  },
+  "credit": "Preise: Tankerkönig (MTS-K), CC BY 4.0 · tankerkoenig.de",
+  "problems": {
+    "key_rejected": "Der Zugangsschlüssel wird nicht angenommen.",
+    "refused": "Tankerkönig nimmt gerade keine Abfragen an.",
+    "unavailable": "Die Spritpreise sind gerade nicht abrufbar."
+  },
+  "loading": "Die Spritpreise werden geladen …",
+  "nothingNearby": "Keine Tankstelle im Umkreis gefunden.",
+  "cheapest": "{fuel}, am günstigsten",
+  "noneOpen": "Gerade hat keine Tankstelle mit {fuel} geöffnet.",
+  "allStations": {
+    "one": "Eine Tankstelle",
+    "other": "Alle {count} Tankstellen"
+  },
+  "shownRange": "{first}–{last} von {count}"
+}

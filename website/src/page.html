@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ meta.lang }}" dir="{{ meta.dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ meta.title }}</title>
+<meta name="description" content="{{ meta.description }}">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+{{# languages }}<link rel="alternate" hreflang="{{ code }}" href="{{ href }}">
+{{/ languages }}<link rel="icon" href="{{ base }}assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ base }}assets/img/apple-touch-icon.png">
+<link rel="preload" href="{{ base }}assets/font/{{ meta.font }}" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="{{ base }}assets/base.css">
+<link rel="stylesheet" href="{{ base }}assets/sections.css">
+<link rel="stylesheet" href="{{ base }}assets/motion.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="{{ base }}assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">{{ meta.skip }}</a>
+{{> header }}
+<main id="content">
+{{> hero }}
+{{> caption }}
+{{> showcase }}
+{{> speed }}
+{{> clock }}
+{{> phone }}
+{{> pairing }}
+{{> languages }}
+{{> updates }}
+{{> why }}
+{{> plugins }}
+{{> start }}
+{{> devices }}
+{{> faq }}
+</main>
+{{> footer }}
+</body>
+</html>

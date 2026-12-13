@@ -1,0 +1,5 @@
+moon-map.jpg: map of the whole lunar surface (equirectangular, 512 x 256), scaled down from
+"lroc_color_poles_2k.tif" of the "CGI Moon Kit".
+Source: NASA's Scientific Visualization Studio, https://svs.gsfc.nasa.gov/4720
+(data: Lunar Reconnaissance Orbiter Camera). The page asks for the credit
+"NASA's Scientific Visualization Studio"; it is shown in the large view "Sonne und Mond".

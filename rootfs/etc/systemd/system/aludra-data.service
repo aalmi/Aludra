@@ -1,0 +1,21 @@
+# Moves settings and secrets that an older version left in /etc/aludra onto the data area
+# (/srv/aludra/configuration, frame_service/data_area.py), before anything of the device reads
+# them: the Wi-Fi would start without its networks and the display turned as the device
+# describes it. Runs only while something lies there, so once after such an update. Should it
+# not run, the service moves them itself at its start and starts the Wi-Fi again.
+[Unit]
+Description=Aludra: settings onto the data area
+After=local-fs.target
+Before=aludra.service aludra-wifi.service aludra-display.service aludra-diagnosis.service
+ConditionDirectoryNotEmpty=/etc/aludra
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -m frame_service.data_area
+WorkingDirectory=/usr/local/lib/aludra/service
+Environment=PYTHONDONTWRITEBYTECODE=1
+# A few small files. This long only if the storage hangs, and then the rest starts without it.
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target

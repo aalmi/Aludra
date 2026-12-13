@@ -1,0 +1,28 @@
+{
+  "breaking": "Eilmeldung",
+  "next": "Nächste Meldung",
+  "noItems": "In dieser Kategorie gibt es gerade keine Meldungen.",
+  "categories": {
+    "headlines": "Schlagzeilen",
+    "world": "Welt",
+    "business": "Wirtschaft",
+    "tech": "Tech",
+    "sports": "Sport",
+    "science": "Wissen",
+    "regional": "Region"
+  },
+  "credit": "Foto: {name}",
+  "sourceWithSite": "{source} ({site})",
+  "position": "Meldung {position} von {count}",
+  "listSeparator": ", ",
+  "sourceLabel": "{source}, {section}",
+  "sourceNote": "{language}. {terms}",
+  "languages": {
+    "de": "Deutsch",
+    "en": "Englisch",
+    "es": "Spanisch",
+    "it": "Italienisch",
+    "fr": "Französisch",
+    "ar": "Arabisch"
+  }
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title><![CDATA[BBC Arabic]]></title>
+        <description><![CDATA[أخبار تجريبية - Erfundene Meldungen in der Form des Feeds]]></description>
+        <link>https://www.bbc.co.uk/arabic</link>
+        <image>
+            <url>http://www.bbc.co.uk/arabic/images/gel/rss_logo.gif</url>
+            <title>BBC Arabic</title>
+            <link>https://www.bbc.co.uk/arabic</link>
+        </image>
+        <generator>RSS for Node</generator>
+        <lastBuildDate>Wed, 24 Jun 2026 08:25:22 GMT</lastBuildDate>
+        <atom:link href="https://feeds.bbci.co.uk/arabic/rss.xml" rel="self" type="application/rss+xml"/>
+        <copyright><![CDATA[بيانات تجريبية]]></copyright>
+        <language><![CDATA[ar]]></language>
+        <ttl>15</ttl>
+        <item>
+            <title><![CDATA[المكتبة العامة في المدينة النموذجية تفتح أبوابها أيام الأحد أيضاً بعد عام تجريبي ناجح]]></title>
+            <description><![CDATA[أعلنت إدارة المكتبة العامة في المدينة النموذجية أن قاعة القراءة ستبقى مفتوحة طوال أيام الأسبوع، بعد عام تجريبي ارتفع خلاله عدد الزوار بشكل واضح. وتقول الإدارة إن الطلاب هم أكثر المستفيدين من القرار.]]></description>
+            <link>https://www.bbc.com/arabic/articles/beispiel0000001o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.com/arabic/articles/beispiel0000001o#0</guid>
+            <pubDate>Wed, 24 Jun 2026 07:53:44 GMT</pubDate>
+            <media:thumbnail width="240" height="130" url="https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/0001/live/beispiel-0001.png"/>
+        </item>
+<item>
+            <title><![CDATA[عبّارة كهربائية جديدة تربط ضفتي النهر كل عشر دقائق]]></title>
+            <description><![CDATA[بدأت عبّارة كهربائية جديدة رحلاتها بين ضفتي النهر، وتتسع لمئة وعشرين راكباً وأربعين دراجة هوائية في الرحلة الواحدة.]]></description>
+            <link>https://www.bbc.com/arabic/articles/beispiel0000002o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.com/arabic/articles/beispiel0000002o#0</guid>
+            <pubDate>Wed, 24 Jun 2026 07:51:18 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/0002/live/beispiel-0002.jpg"/>
+        </item>
+<item>
+            <title><![CDATA[باحثون يحصون أكبر عدد من الطيور المهاجرة منذ عشرين عاماً]]></title>
+            <description><![CDATA[سجّل باحثون على الساحل هذا الربيع نحو ثلاثمئة وعشرة آلاف طائر مهاجر، وهو أعلى رقم منذ عشرين عاماً بحسب فريق الإحصاء.]]></description>
+            <link>https://www.bbc.com/arabic/articles/beispiel0000003o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.com/arabic/articles/beispiel0000003o#0</guid>
+            <pubDate>Wed, 24 Jun 2026 07:46:42 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/0003/live/beispiel-0003.jpg"/>
+        </item>
+    </channel>
+</rss>

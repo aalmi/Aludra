@@ -1,0 +1,84 @@
+{
+  "id": "earth",
+  "name": {
+    "de": "Erde jetzt",
+    "en": "Earth now",
+    "es": "La Tierra ahora",
+    "it": "La Terra ora",
+    "fr": "La Terre en direct",
+    "ar": "الأرض الآن"
+  },
+  "summary": {
+    "de": "Die Erdkugel, wie sie gerade beleuchtet ist: Tag, Nacht und die Lichter der Städte.",
+    "en": "The globe as it is lit right now: day, night and the lights of the cities.",
+    "es": "La Tierra tal como está iluminada ahora: el día, la noche y las luces de las ciudades.",
+    "it": "Il globo illuminato com’è in questo momento: giorno, notte e le luci delle città.",
+    "fr": "Le globe tel qu’il est éclairé en ce moment : le jour, la nuit et les lumières des villes.",
+    "ar": "الكرة الأرضية كما تُضاء الآن: النهار والليل وأضواء المدن."
+  },
+  "icon": {
+    "path": "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM3.5 12h17M12 3.5c-4.4 4.6-4.4 12.4 0 17M12 3.5c4.4 4.6 4.4 12.4 0 17",
+    "color": "#30b0c7"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "category": "time_weather",
+  "regions": [],
+  "network": [],
+  "uses": ["place"],
+  "detail": true,
+  "licenses": [
+    {
+      "file": "assets/earth-day.jpg",
+      "what": {
+        "de": "Erdkarte",
+        "en": "Map of the Earth",
+        "es": "Mapa de la Tierra",
+        "it": "Mappa della Terra",
+        "fr": "Carte de la Terre",
+        "ar": "خريطة الأرض"
+      },
+      "source": "NASA/Goddard Space Flight Center Scientific Visualization Studio",
+      "licence": "Public Domain",
+      "url": "https://svs.gsfc.nasa.gov/3615"
+    },
+    {
+      "file": "assets/earth-night.jpg",
+      "what": {
+        "de": "Lichter der Nacht (Black Marble 2016)",
+        "en": "Night lights (Black Marble 2016)",
+        "es": "Luces nocturnas (Black Marble 2016)",
+        "it": "Luci notturne (Black Marble 2016)",
+        "fr": "Lumières nocturnes (Black Marble 2016)",
+        "ar": "أضواء الليل (Black Marble 2016)"
+      },
+      "source": "NASA Earth Observatory",
+      "licence": "NASA Media Usage Guidelines",
+      "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps"
+    }
+  ],
+  "settings": [
+    {
+      "key": "turn",
+      "type": "switch",
+      "label": {
+        "de": "Erde langsam drehen",
+        "en": "Rotate the Earth slowly",
+        "es": "Girar la Tierra despacio",
+        "it": "Ruota lentamente la Terra",
+        "fr": "Faire tourner la Terre",
+        "ar": "تدوير الأرض ببطء"
+      },
+      "default": false,
+      "hint": {
+        "de": "In der großen Ansicht dreht sich die Erde dann langsam um sich. Das kostet Rechenzeit. Ohne steht sie still.",
+        "en": "In the large view, the Earth turns slowly. This uses more processing power. When off, the Earth stays still.",
+        "es": "En la vista ampliada, la Tierra gira despacio sobre sí misma. Esto consume capacidad de cálculo. Si no, se queda quieta.",
+        "it": "Nella vista grande la Terra ruota lentamente su sé stessa. Richiede potenza di calcolo. Senza, resta ferma.",
+        "fr": "Dans la grande vue, la Terre tourne alors lentement sur elle-même. Cela demande de la puissance de calcul. Sinon, elle reste immobile.",
+        "ar": "في العرض الكبير تدور الأرض حينها ببطء حول نفسها. يستهلك ذلك قدرة المعالجة. وبدونه تبقى ثابتة."
+      },
+      "display_only": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Contagiorni",
+  "marksTitle": "Prossimi traguardi",
+  "today": "Oggi",
+  "tomorrow": "Domani",
+  "yesterday": "Ieri",
+  "leadUntil": "Mancano",
+  "leadSince": "Da",
+  "leadAgo": "Passati",
+  "units": {
+    "days": {"one": "giorno", "other": "giorni"},
+    "weeks": {"one": "settimana", "other": "settimane"},
+    "months": {"one": "mese", "other": "mesi"},
+    "years": {"one": "anno", "other": "anni"}
+  },
+  "daysAfterLead": {"one": "giorno", "other": "giorni"},
+  "amounts": {
+    "days": {"one": "{count} giorno", "other": "{count} giorni"},
+    "weeks": {"one": "{count} settimana", "other": "{count} settimane"},
+    "months": {"one": "{count} mese", "other": "{count} mesi"},
+    "years": {"one": "{count} anno", "other": "{count} anni"}
+  },
+  "inDays": {"one": "tra {count} giorno", "other": "tra {count} giorni"},
+  "inDaysLead": {"one": "Tra {count} giorno", "other": "Tra {count} giorni"},
+  "daysAgo": {"one": "{count} giorno fa", "other": "{count} giorni fa"},
+  "marks": {
+    "days": {"one": "{count} giorno di {name}", "other": "{count} giorni di {name}"},
+    "years": {"one": "{count} anno di {name}", "other": "{count} anni di {name}"}
+  },
+  "weekdayAndDate": "{weekday} {date}",
+  "shownRange": "{first}–{last} di {count}",
+  "separator": " · ",
+  "listSeparator": ", "
+}

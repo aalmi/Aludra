@@ -1,0 +1,350 @@
+#!/usr/bin/env -S python3 -B
+"""Runs every check a change has to pass (CONTRIBUTING.md, docs/testing.md).
+
+Usage: ./check [part ...] [options]
+
+Parts (default: all of them, in this order):
+  lint      ruff (rules and format), mypy, shellcheck, eslint
+  size      a file has at most 400 lines, a function at most 40
+  secrets   no keys, passwords or tokens in the files of the project
+  licences  every file names its copyright and licence (reuse lint, REUSE.toml)
+  unit      tests of the service and of the plugins (service/tests, plugins/*/tests)
+  system    tests of the scripts and units of the device (tests/system)
+  build     tests of the image build and of the stick script (tests/build)
+  remote    the page for phone and computer in a headless browser (remote/tests)
+  display   native display: qmlformat, qmllint, build, tests (display/tools/check.sh,
+            runs in a Debian container where Qt 6.8 is not installed, so it needs Docker)
+
+Only what a change can affect: ./check --changed runs the quick parts (lint, size, secrets,
+licences) and those parts that read one of the files changed since the fork point from main
+(commits, index, working tree, new files). With --base <commit or branch> from that one.
+Which part reads what is in tests/static/affected.py. A path it does not know runs everything.
+Without --changed every part runs: before a merge and on GitHub always all of them.
+
+The parts unit, system, build and remote run their jobs in one go, side by side (--jobs).
+The display runs its test files side by side in its container (display/tools/check.sh).
+
+Before publishing: ./check --release also fails while a value that is set only on publication
+(contact, copyright holder, imprint) is still a placeholder, while the working notes are there or
+a file points into them, and unless the repository has exactly one commit that names nobody
+private. Run it in the repository build/publish-tree.sh makes (tests/static/release.py).
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Callable
+
+from tests.lib.runner import EXIT_MISSING_TOOL
+from tests.static import affected, run_lock
+from tests.static.files import REPO, first_line, project_files, python_files, shell_files
+from tests.static.release import check_release
+from tests.static.secret_scan import check_secrets
+from tests.static.size_rule import check_size
+
+PARTS = ("lint", "size", "secrets", "licences", "unit", "system", "build", "remote", "display")
+STATIC = ("lint", "size", "secrets", "licences")
+RUNNER_GROUPS = ("unit", "system", "build", "remote")
+DISPLAY_CHECK = "display/tools/check.sh"
+ROOTFS = "rootfs"
+# Versions the checks are written for. GitHub installs exactly these (.github/workflows).
+PINNED = {"ruff": "0.17.6", "mypy": "2.4.1", "shellcheck": "0.11.0", "reuse": "6.3.0"}
+INSTALL = {
+    "git": "install git",
+    "ruff": "brew install ruff   or   pipx install ruff",
+    "mypy": "brew install mypy   or   pipx install mypy",
+    "shellcheck": "brew install shellcheck   or   sudo apt-get install shellcheck",
+    "node": "install Node.js 22 or newer (https://nodejs.org)",
+    "eslint": "npm ci   (installs the versions of package-lock.json into node_modules)",
+    "reuse": 'pipx install "reuse[charset-normalizer]==6.3.0"',
+}
+ESLINT = REPO / "node_modules/.bin/eslint"
+JAVASCRIPT = (".js", ".mjs")
+
+
+class CheckError(Exception):
+    """A check cannot run (missing tool, tool crashed)."""
+
+
+def tool(name: str) -> str:
+    """Return the path of a required program, or stop with instructions how to install it."""
+    path = shutil.which(name)
+    if path is None:
+        raise CheckError(f"'{name}' is not installed. Install it: {INSTALL[name]}")
+    return path
+
+
+def run(*command: str) -> subprocess.CompletedProcess[str]:
+    """Run a program in the project directory and capture its output as text."""
+    return subprocess.run(command, cwd=REPO, capture_output=True, text=True, check=False)
+
+
+def json_output(result: subprocess.CompletedProcess[str], name: str) -> list[dict[str, object]]:
+    """Return the findings a tool printed as JSON, or stop if it printed something else."""
+    try:
+        findings: list[dict[str, object]] = json.loads(result.stdout)
+    except ValueError as error:
+        raise CheckError(
+            f"{name} failed: {result.stderr.strip() or result.stdout.strip()}"
+        ) from error
+    return findings
+
+
+def check_ruff(files: list[str]) -> list[str]:
+    """Check the rules of ruff."""
+    result = run(
+        tool("ruff"), "check", "--output-format", "json", "--no-cache", *python_files(files)
+    )
+    messages = []
+    for finding in json_output(result, "ruff"):
+        path = str(Path(str(finding["filename"])).resolve().relative_to(REPO))
+        code = str(finding["code"] or "syntax-error")
+        location = finding.get("location")
+        row = location.get("row", 0) if isinstance(location, dict) else 0
+        messages.append(f"{path}:{row}: {code} {finding['message']}")
+    return messages
+
+
+def check_format(files: list[str]) -> list[str]:
+    """Check that Python files are formatted by ruff."""
+    result = run(tool("ruff"), "format", "--check", "--no-cache", *python_files(files))
+    if result.returncode == 0:
+        return []
+    unformatted = [line for line in result.stdout.splitlines() if line.startswith("Would reformat")]
+    return unformatted or [result.stderr.strip() or result.stdout.strip()]
+
+
+def check_mypy(files: list[str]) -> list[str]:
+    """Check the type annotations of all Python files."""
+    checked = python_files(files)
+    modules = [path for path in checked if path.endswith(".py")]
+    scripts = [[path] for path in checked if not path.endswith(".py")]
+    messages = []
+    # Scripts are checked one by one: mypy calls every script "__main__".
+    for targets in [modules, *scripts]:
+        result = run(tool("mypy"), "--cache-dir", os.devnull, *targets)
+        if result.returncode != 0:
+            messages += (result.stdout.strip() or result.stderr.strip()).splitlines()
+    return messages
+
+
+def check_shellcheck(files: list[str]) -> list[str]:
+    """Check all shell scripts with shellcheck."""
+    messages = []
+    for path in shell_files(files):
+        shell = "bash" if "bash" in first_line(path) else "sh"
+        # Scripts include their library by its path on the device. That path starts at rootfs.
+        # The tools of the display include theirs from their own directory.
+        options = (
+            "--format",
+            "json",
+            "--shell",
+            shell,
+            "--external-sources",
+            "--source-path",
+            ROOTFS,
+            "--source-path",
+            "SCRIPTDIR",
+        )
+        result = run(tool("shellcheck"), *options, path)
+        messages += [
+            f"{path}:{finding['line']}: SC{finding['code']} {finding['message']}"
+            for finding in json_output(result, f"shellcheck ({path})")
+        ]
+    return messages
+
+
+def check_eslint(files: list[str]) -> list[str]:
+    """Check the JavaScript of the page, the website, the tests and the tools with eslint."""
+    tool("node")
+    if not ESLINT.exists():
+        raise CheckError(f"eslint is not installed. Install it: {INSTALL['eslint']}")
+    scripts = [path for path in files if path.endswith(JAVASCRIPT)]
+    result = run(str(ESLINT), "--format", "json", "--no-warn-ignored", *scripts)
+    messages = []
+    for report in json_output(result, "eslint"):
+        path = Path(str(report["filePath"])).relative_to(REPO)
+        found = report["messages"] if isinstance(report["messages"], list) else []
+        messages += [f"{path}:{m['line']}: {m['ruleId']} {m['message']}" for m in found]
+    return messages
+
+
+def lint(files: list[str]) -> list[str]:
+    """Run ruff, mypy, shellcheck and eslint."""
+    steps = (check_ruff, check_format, check_mypy, check_shellcheck, check_eslint)
+    return [message for step in steps for message in step(files)]
+
+
+def check_licences(files: list[str]) -> list[str]:
+    """Check that every file names its copyright and licence (REUSE specification)."""
+    del files  # reuse finds the files itself, the same way (git, .gitignore)
+    english = {**os.environ, "LANGUAGE": "C", "LC_ALL": "C"}
+    result = subprocess.run(
+        [tool("reuse"), "lint", "--lines"],
+        cwd=REPO,
+        env=english,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode == 0:
+        return []
+    return (result.stdout.strip() or result.stderr.strip()).splitlines()
+
+
+def run_tests(groups: list[str], options: argparse.Namespace) -> list[str]:
+    """Run groups of tests through the runner in one go, showing its output as it comes."""
+    if "remote" in groups:
+        tool("node")
+    command = [sys.executable, "-B", "-m", "tests.lib.runner", *groups]
+    command += ["--jobs", str(options.jobs)] if options.jobs else []
+    command += ["--only", options.only] if options.only else []
+    command += ["--except", options.leave_out] if options.leave_out else []
+    command += ["--verbose"] if options.verbose else []
+    command += ["--strict"] if options.strict else []
+    status = subprocess.run(command, cwd=REPO, check=False).returncode
+    if status == EXIT_MISSING_TOOL:
+        raise CheckError("a program the tests need is missing (see above)")
+    return [] if status == 0 else [f"{', '.join(groups)} tests failed (see above)"]
+
+
+def run_display(options: argparse.Namespace) -> list[str]:
+    """Run the checks of the native display, showing their output as it comes."""
+    command = [str(REPO / DISPLAY_CHECK)]
+    command += ["--jobs", str(options.jobs)] if options.jobs else []
+    command += ["--only", options.only] if options.only else []
+    status = subprocess.run(command, cwd=REPO, check=False).returncode
+    if status == EXIT_MISSING_TOOL:
+        raise CheckError("the display part needs Qt 6.8 or Docker (see above)")
+    return [] if status == 0 else ["display checks failed (see above)"]
+
+
+def warn_about_versions() -> None:
+    """Say so if a tool has another version than the one the checks are written for."""
+    for name, wanted in PINNED.items():
+        path = shutil.which(name)
+        found = re.search(r"\d+\.\d+\.\d+", run(path, "--version").stdout) if path else None
+        if found and found.group() != wanted:
+            print(f"note: {name} {found.group()} is installed, the checks are written for {wanted}")
+
+
+def parse_arguments() -> argparse.Namespace:
+    """Read the command line."""
+    parser = argparse.ArgumentParser(
+        prog="./check",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        usage=argparse.SUPPRESS,
+    )
+    parser.add_argument("parts", nargs="*", metavar="part", help=", ".join(PARTS))
+    parser.add_argument("--jobs", type=int, help="number of test jobs running side by side")
+    parser.add_argument("--only", help="run only test jobs whose name contains this text")
+    parser.add_argument(
+        "--except", dest="leave_out", help="leave out test jobs whose name contains this text"
+    )
+    parser.add_argument("--verbose", action="store_true", help="show the output of passing tests")
+    parser.add_argument("--strict", action="store_true", help="a skipped test fails (as on GitHub)")
+    parser.add_argument(
+        "--changed", action="store_true", help="run only the parts a change can affect"
+    )
+    parser.add_argument("--base", default="main", help="what --changed compares with (main)")
+    parser.add_argument("--pinned", choices=PINNED, help="print the pinned version of a tool")
+    parser.add_argument(
+        "--release",
+        action="store_true",
+        help="also fail while anything keeps the project from being published",
+    )
+    options = parser.parse_args()
+    unknown = [part for part in options.parts if part not in PARTS]
+    if unknown:
+        parser.error(f"unknown part: {', '.join(unknown)} (known: {', '.join(PARTS)})")
+    return options
+
+
+def selected_parts(options: argparse.Namespace) -> list[str]:
+    """Return the parts to run: those named (default: all), with --changed only affected ones."""
+    parts = options.parts or list(PARTS)
+    if not options.changed:
+        return parts
+    changed = affected.changed_files(REPO, options.base)
+    wanted = affected.affected(changed)
+    kept = [part for part in parts if part in wanted]
+    found = "cannot tell what changed" if changed is None else f"{len(changed)} files changed"
+    left_out = [part for part in parts if part not in kept]
+    print(f"--changed since {options.base}: {found}, left out: {', '.join(left_out) or 'nothing'}")
+    return kept
+
+
+def steps(parts: list[str]) -> list[list[str]]:
+    """Group the parts into steps: the test groups of the runner run as one step."""
+    groups = [part for part in parts if part in RUNNER_GROUPS]
+    result: list[list[str]] = []
+    for part in parts:
+        if part not in RUNNER_GROUPS:
+            result.append([part])
+        elif part == groups[0]:
+            result.append(groups)
+    return result
+
+
+def run_step(step: list[str], files: list[str], options: argparse.Namespace) -> list[str]:
+    """Run one step and return its messages (empty if it passed)."""
+    static: dict[str, Callable[[list[str]], list[str]]] = {
+        "lint": lint,
+        "size": check_size,
+        "secrets": check_secrets,
+        "licences": check_licences,
+        "release": check_release,
+    }
+    check = static.get(step[0])
+    if check:
+        return check(files)
+    return run_display(options) if step == ["display"] else run_tests(step, options)
+
+
+def run_parts(options: argparse.Namespace, parts: list[str]) -> list[str]:
+    """Run the parts step by step. Return the names of those that failed."""
+    files = project_files()
+    warn_about_versions()
+    failed = []
+    for step in steps([*parts, *(["release"] if options.release else [])]):
+        name = ", ".join(step)
+        started = time.monotonic()
+        print(f"== {name}", flush=True)
+        messages = run_step(step, files, options)
+        seconds = time.monotonic() - started
+        print("\n".join([*messages, f"{name}: {'FAILED' if messages else 'ok'} ({seconds:.0f} s)"]))
+        failed += step if messages else []
+    return failed
+
+
+def main() -> int:
+    """Run the checks and return 0 if everything passed."""
+    options = parse_arguments()
+    if options.pinned:
+        print(PINNED[options.pinned])
+        return 0
+    parts = selected_parts(options)
+    heavy = set(parts) - set(STATIC)
+    try:
+        # Only test runs take turns. The quick static parts may always run at once.
+        with run_lock.one_at_a_time() if heavy else contextlib.nullcontext():
+            failed = run_parts(options, parts)
+    except CheckError as error:
+        print(f"error: {error}")
+        return EXIT_MISSING_TOOL
+    print("\nFAILED: " + ", ".join(failed) if failed else "\nAll checks passed.")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

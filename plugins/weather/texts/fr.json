@@ -1,0 +1,59 @@
+{
+  "temperature": "{value}°",
+  "highLow": "Max {high} Min {low}",
+  "now": "Maint.",
+  "uvLabel": "Indice UV du jour",
+  "airLabel": "Qualité de l’air",
+  "pollenLabel": "Pollens",
+  "noPollen": "Risque nul",
+  "uv": "{value}, {level}",
+  "pollen": "{kind} : {level}",
+  "pollenMore": "{kind} : {level} +{more}",
+  "creditForecast": "Données météo : Open-Meteo.com (CC BY 4.0)",
+  "creditAir": "Air et pollens : CAMS ENSEMBLE",
+  "creditSeparator": " · ",
+  "problems": {
+    "unavailable": "Pas de données météo récentes"
+  },
+  "conditions": {
+    "clear": "Dégagé",
+    "mostlyClear": "Plutôt dégagé",
+    "partlyCloudy": "Éclaircies",
+    "overcast": "Couvert",
+    "fog": "Brouillard",
+    "drizzle": "Bruine",
+    "rain": "Pluie",
+    "snow": "Neige",
+    "showers": "Averses",
+    "snowShowers": "Averses de neige",
+    "thunderstorm": "Orage"
+  },
+  "uvLevels": {
+    "low": "faible",
+    "moderate": "modéré",
+    "high": "élevé",
+    "veryHigh": "très élevé",
+    "extreme": "extrême"
+  },
+  "airLevels": {
+    "good": "Bonne",
+    "fair": "Correcte",
+    "moderate": "Moyenne",
+    "poor": "Mauvaise",
+    "veryPoor": "Très mauvaise",
+    "extremelyPoor": "Extrêmement mauvaise"
+  },
+  "pollenLevels": {
+    "low": "faible",
+    "medium": "moyen",
+    "high": "élevé"
+  },
+  "pollenKinds": {
+    "alder": "Aulne",
+    "birch": "Bouleau",
+    "grass": "Graminées",
+    "mugwort": "Armoise",
+    "olive": "Olivier",
+    "ragweed": "Ambroisie"
+  }
+}

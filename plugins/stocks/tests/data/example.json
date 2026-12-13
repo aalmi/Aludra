@@ -1,0 +1,76 @@
+{
+  "quotes": [
+    {
+      "symbol": "NRDL",
+      "name": "Nordlicht Energie",
+      "price_usd": 184.32,
+      "change_usd": 2.2856,
+      "change_percent": 1.24,
+      "high_usd": 186.53,
+      "low_usd": 181.56,
+      "previous_close_usd": 182.06,
+      "fetched": 1782288456
+    },
+    {
+      "symbol": "HAFN",
+      "name": "Hafenwerk Logistik",
+      "price_usd": 62.07,
+      "change_usd": -0.5152,
+      "change_percent": -0.83,
+      "high_usd": 62.81,
+      "low_usd": 61.14,
+      "previous_close_usd": 62.59,
+      "fetched": 1782288456
+    },
+    {
+      "symbol": "ALPQ",
+      "name": "Alpenquell Getränke",
+      "price_usd": 311.5,
+      "change_usd": 1.3083,
+      "change_percent": 0.42,
+      "high_usd": 315.24,
+      "low_usd": 306.83,
+      "previous_close_usd": 310.2,
+      "fetched": 1782288456
+    },
+    {
+      "symbol": "KRNK",
+      "name": "Kornkammer Lebensmittel",
+      "price_usd": 27.94,
+      "change_usd": -0.6007,
+      "change_percent": -2.15,
+      "high_usd": 28.28,
+      "low_usd": 27.52,
+      "previous_close_usd": 28.55,
+      "fetched": 1782288456
+    },
+    {
+      "symbol": "LMNA",
+      "name": "Lumina Optik",
+      "price_usd": 1048.6,
+      "change_usd": 32.192,
+      "change_percent": 3.07,
+      "high_usd": 1061.18,
+      "low_usd": 1032.87,
+      "previous_close_usd": 1017.37,
+      "fetched": 1782288456
+    },
+    {
+      "symbol": "TRVA",
+      "name": "Terrava Agrar",
+      "price_usd": 95.18,
+      "change_usd": 0.0857,
+      "change_percent": 0.09,
+      "high_usd": 96.32,
+      "low_usd": 93.75,
+      "previous_close_usd": 95.09,
+      "fetched": 1782288456
+    }
+  ],
+  "usd_to_eur": 1.0,
+  "fetched": {
+    "quotes": 1782288456,
+    "rate": 1782284976
+  },
+  "error": null
+}

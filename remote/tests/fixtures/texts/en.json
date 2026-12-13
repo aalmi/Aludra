@@ -1,0 +1,14 @@
+{
+  "meta": {"direction": "ltr", "numbering": "latn", "plural": "one_other", "clock": "country"},
+  "settings": "Settings",
+  "sectionPhotos": "Photos",
+  "sectionSlideshow": "Slideshow",
+  "sectionDisplay": "Display & Brightness",
+  "sectionWidgets": "Widgets",
+  "sectionWifi": "Wi-Fi",
+  "sectionGeneral": "General",
+  "photoCount": {"one": "{count} photo", "other": "{count} photos"},
+  "language": "Language",
+  "dateAndClock": "{date}, {time}",
+  "pairingTitle": "Pair with Aludra"
+}

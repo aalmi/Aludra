@@ -1,0 +1,59 @@
+{
+  "temperature": "{value}°",
+  "highLow": "H: {high} L: {low}",
+  "now": "Now",
+  "uvLabel": "UV index today",
+  "airLabel": "Air quality",
+  "pollenLabel": "Pollen",
+  "noPollen": "None",
+  "uv": "{value}, {level}",
+  "pollen": "{kind}: {level}",
+  "pollenMore": "{kind}: {level} +{more}",
+  "creditForecast": "Weather data: Open-Meteo.com (CC BY 4.0)",
+  "creditAir": "Air and pollen: CAMS ENSEMBLE",
+  "creditSeparator": " · ",
+  "problems": {
+    "unavailable": "No current weather data"
+  },
+  "conditions": {
+    "clear": "Clear",
+    "mostlyClear": "Mostly clear",
+    "partlyCloudy": "Partly cloudy",
+    "overcast": "Overcast",
+    "fog": "Fog",
+    "drizzle": "Drizzle",
+    "rain": "Rain",
+    "snow": "Snow",
+    "showers": "Showers",
+    "snowShowers": "Snow showers",
+    "thunderstorm": "Thunderstorm"
+  },
+  "uvLevels": {
+    "low": "low",
+    "moderate": "moderate",
+    "high": "high",
+    "veryHigh": "very high",
+    "extreme": "extreme"
+  },
+  "airLevels": {
+    "good": "Good",
+    "fair": "Fair",
+    "moderate": "Moderate",
+    "poor": "Poor",
+    "veryPoor": "Very poor",
+    "extremelyPoor": "Extremely poor"
+  },
+  "pollenLevels": {
+    "low": "low",
+    "medium": "moderate",
+    "high": "high"
+  },
+  "pollenKinds": {
+    "alder": "Alder",
+    "birch": "Birch",
+    "grass": "Grass",
+    "mugwort": "Mugwort",
+    "olive": "Olive",
+    "ragweed": "Ragweed"
+  }
+}

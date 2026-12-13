@@ -1,0 +1,8 @@
+{
+  "title": "Noch",
+  "largeTitle": "Bis dahin",
+  "today": "Heute",
+  "until": "bis {name}",
+  "daysCount": {"one": "{count} Tag", "other": "{count} Tage"},
+  "units": {"days": "Tage", "weeks": "Wochen"}
+}

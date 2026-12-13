@@ -1,0 +1,65 @@
+{
+  "groups": [
+    {
+      "title": "البرامج",
+      "rows": [
+        {
+          "title": "Aludra",
+          "text": "برنامج حر بموجب رخصة GNU General Public License، الإصدار ٣ أو ما بعده، دون أي ضمان. يحق لك تعديله ومشاركته بموجب هذه الرخصة · gnu.org/licenses/gpl-3.0.html",
+          "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+        },
+        {
+          "title": "Qt 6",
+          "text": "تستخدم الشاشة على الجهاز اللوحي مكتبة Qt بموجب رخصة GNU Lesser General Public License، الإصدار ٣ · gnu.org/licenses/lgpl-3.0.html",
+          "url": "https://www.gnu.org/licenses/lgpl-3.0.html"
+        },
+        {
+          "title": "SunCalc",
+          "text": "ثوابت حساب الشمس والقمر · © 2014 Vladimir Agafonkin، رخصة BSD 2-Clause · github.com/mourner/suncalc",
+          "url": "https://github.com/mourner/suncalc"
+        },
+        {
+          "title": "Inter وNoto Sans Arabic",
+          "text": "خطوط بموجب رخصة SIL Open Font License 1.1 · openfontlicense.org",
+          "url": "https://openfontlicense.org/"
+        },
+        {"bundled": true},
+        {
+          "title": "Debian GNU/Linux",
+          "text": "نظام الجهاز مع نواة Linux وPython وffmpeg وبرامج أخرى كثيرة بموجب رخص حرة، أغلبها GPL وLGPL وBSD وMIT · debian.org",
+          "url": "https://www.debian.org/"
+        },
+        {
+          "title": "البرامج الثابتة",
+          "text": "ملفات تعريف من الشركات المصنّعة، منها ما يخص Wi-Fi. وهي ليست برامج حرة."
+        }
+      ],
+      "note": "نصوص التراخيص موجودة في الجهاز: تراخيص حزم Debian في ‎/usr/share/doc و‎/usr/share/common-licenses، وتراخيص الخطوط بجانب ملفات الخطوط، وتراخيص Aludra وبيانات Unicode وSunCalc في ‎/usr/local/share/doc/aludra."
+    },
+    {
+      "title": "بيانات الجهاز",
+      "rows": [
+        {
+          "title": "OpenStreetMap",
+          "text": "أسماء أماكن الصور · © المساهمون في OpenStreetMap، رخصة Open Database License · openstreetmap.org/copyright",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "title": "GeoNames",
+          "text": "البحث عن الأماكن، عبر Open-Meteo.com · CC BY 4.0 · geonames.org",
+          "url": "https://www.geonames.org/"
+        },
+        {
+          "title": "Unicode CLDR",
+          "text": "أسماء البلدان واللغات · © Unicode, Inc.، رخصة Unicode License v3 · unicode.org/copyright.html",
+          "url": "https://www.unicode.org/copyright.html"
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "plugins": {
+    "title": "بيانات الأدوات",
+    "note": "حيثما تشترط شروط المصدر ذلك، يظهر اسمه أيضًا في العرض الكبير للأداة."
+  }
+}

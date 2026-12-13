@@ -1,0 +1,19 @@
+# The look into the update channel (docs/updates.md): a newer version is written into the
+# free slot in the background and waits for the night (/usr/local/lib/aludra/update/check.py).
+# Started once a day by aludra-update-check.timer.
+[Unit]
+Description=Aludra update check (looks into the channel, writes a newer version)
+After=network-online.target time-sync.target aludra-health.service
+Wants=network-online.target
+# Not on the stick: its system-b is a placeholder of 1 MiB (build/sealed.sh, stick_head), and a stick
+# only installs. Started from it, the frame does not look for updates of its own.
+ConditionKernelCommandLine=!aludra.stick
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/lib/aludra/update/check.py
+# The frame goes first, RAUC itself writes at low priority as well (rauc.service.d)
+Nice=10
+IOSchedulingClass=idle
+# Writing a whole slot, streamed, takes minutes on the tablet, on a slow network longer
+TimeoutStartSec=5h

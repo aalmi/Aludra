@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "provider": "beispiel",
+    "town": {
+      "value": "1",
+      "label": "Musterstadt"
+    },
+    "street": {
+      "value": "1001",
+      "label": "Beispielweg"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Aludra starts">
+  <!-- Reference for the boot screen: the four corners draw themselves, the star appears, then the bar
+       fills. One cycle is 6 s here. On the device the bar follows the real boot time and nothing loops. -->
+  <style>
+    .corner { stroke-dasharray: 1; animation: draw 6s infinite; }
+    .star { transform-origin: 48px 48px; animation: appear 6s infinite; }
+    .fill { transform-origin: 125px 0; animation: fill 6s infinite; }
+    @keyframes draw { 0%, 6% { stroke-dashoffset: 1; } 24%, 100% { stroke-dashoffset: 0; } }
+    @keyframes appear { 0%, 22% { opacity: 0; transform: scale(.86); } 34%, 100% { opacity: 1; transform: scale(1); } }
+    @keyframes fill { 0%, 34% { transform: scaleX(0); } 84%, 100% { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) { .corner, .star, .fill { animation: none; } }
+  </style>
+  <rect width="320" height="200" fill="#000"/>
+  <g transform="translate(133 55) scale(.5625)">
+    <g fill="none" stroke="#f5f5f7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path class="corner" pathLength="1" d="M12 33.2V26.6a4 4 0 0 1 4 -4H22.6"/>
+      <path class="corner" pathLength="1" d="M73.4 22.6H80a4 4 0 0 1 4 4V33.2"/>
+      <path class="corner" pathLength="1" d="M84 62.8V69.4a4 4 0 0 1 -4 4H73.4"/>
+      <path class="corner" pathLength="1" d="M22.6 73.4H16a4 4 0 0 1 -4 -4V62.8"/>
+      <path class="star" d="M48.0 28.4L50.1 43.0L59.4 36.6L53.0 45.9L67.6 48.0L53.0 50.1L59.4 59.4L50.1 53.0L48.0 67.6L45.9 53.0L36.6 59.4L43.0 50.1L28.4 48.0L43.0 45.9L36.6 36.6L45.9 43.0Z"/>
+    </g>
+  </g>
+  <rect x="125" y="133" width="70" height="2" rx="1" fill="#2c2c2e"/>
+  <rect class="fill" x="125" y="133" width="70" height="2" rx="1" fill="#f5f5f7"/>
+</svg>

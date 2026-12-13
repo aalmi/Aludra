@@ -1,0 +1,65 @@
+{
+  "groups": [
+    {
+      "title": "Software",
+      "rows": [
+        {
+          "title": "Aludra",
+          "text": "Free software under the GNU General Public License, version 3 or later, without warranty. You may change and share it under that licence · gnu.org/licenses/gpl-3.0.html",
+          "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+        },
+        {
+          "title": "Qt 6",
+          "text": "The tablet display uses Qt under the GNU Lesser General Public License, version 3 · gnu.org/licenses/lgpl-3.0.html",
+          "url": "https://www.gnu.org/licenses/lgpl-3.0.html"
+        },
+        {
+          "title": "SunCalc",
+          "text": "Constants of the calculation of sun and moon · © 2014 Vladimir Agafonkin, BSD 2-Clause License · github.com/mourner/suncalc",
+          "url": "https://github.com/mourner/suncalc"
+        },
+        {
+          "title": "Inter and Noto Sans Arabic",
+          "text": "Fonts under the SIL Open Font License 1.1 · openfontlicense.org",
+          "url": "https://openfontlicense.org/"
+        },
+        {"bundled": true},
+        {
+          "title": "Debian GNU/Linux",
+          "text": "The device’s system, with the Linux kernel, Python, ffmpeg and many other programs under free licences, mostly GPL, LGPL, BSD and MIT · debian.org",
+          "url": "https://www.debian.org/"
+        },
+        {
+          "title": "Firmware",
+          "text": "Driver files from the manufacturers, including for Wi-Fi. They are not free software."
+        }
+      ],
+      "note": "The licence texts are stored on the device: those of the Debian packages in /usr/share/doc and /usr/share/common-licenses, those of the fonts next to the font files, those of Aludra, of the Unicode data and of SunCalc in /usr/local/share/doc/aludra."
+    },
+    {
+      "title": "Device data",
+      "rows": [
+        {
+          "title": "OpenStreetMap",
+          "text": "Place names of the photos · © OpenStreetMap contributors, Open Database License · openstreetmap.org/copyright",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "title": "GeoNames",
+          "text": "Place search, via Open-Meteo.com · CC BY 4.0 · geonames.org",
+          "url": "https://www.geonames.org/"
+        },
+        {
+          "title": "Unicode CLDR",
+          "text": "Names of countries and languages · © Unicode, Inc., Unicode License v3 · unicode.org/copyright.html",
+          "url": "https://www.unicode.org/copyright.html"
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "plugins": {
+    "title": "Widget data",
+    "note": "Where a source’s terms require it, its name is also shown in the widget’s large view."
+  }
+}

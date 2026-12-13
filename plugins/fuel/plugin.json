@@ -1,0 +1,228 @@
+{
+  "id": "fuel",
+  "name": {
+    "de": "Spritpreise",
+    "en": "Fuel prices",
+    "es": "Precios del combustible",
+    "it": "Prezzi carburante",
+    "fr": "Prix des carburants",
+    "ar": "أسعار الوقود"
+  },
+  "summary": {
+    "de": "Die günstigsten Tankstellen in deiner Umgebung.",
+    "en": "The cheapest petrol stations near you.",
+    "es": "Las gasolineras más baratas de tu zona.",
+    "it": "I distributori più economici nei tuoi dintorni.",
+    "fr": "Les stations-service les moins chères près de chez vous.",
+    "ar": "أرخص محطات الوقود القريبة منك."
+  },
+  "icon": {
+    "path": "M5 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14M3.5 20h13M7.5 7.5h5v3.5h-5zM15 11.5h1.2a1.6 1.6 0 0 1 1.6 1.6v3.6a1.5 1.5 0 0 0 3 0V9.2l-2.6-2.6",
+    "color": "#00c7be"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 600,
+  "min_gap_s": 60,
+  "category": "news_money",
+  "regions": ["DE"],
+  "network": ["creativecommons.tankerkoenig.de"],
+  "uses": ["place", "language"],
+  "detail": true,
+  "credits": [
+    {
+      "what": {
+        "de": "Preise",
+        "en": "Prices",
+        "es": "Precios",
+        "it": "Prezzi",
+        "fr": "Prix",
+        "ar": "الأسعار"
+      },
+      "source": "Tankerkönig (MTS-K)",
+      "licence": "CC BY 4.0",
+      "url": "https://www.tankerkoenig.de/"
+    }
+  ],
+  "settings": [
+    {
+      "key": "fuel",
+      "type": "choice",
+      "label": {
+        "de": "Sorte",
+        "en": "Fuel",
+        "es": "Combustible",
+        "it": "Carburante",
+        "fr": "Carburant",
+        "ar": "نوع الوقود"
+      },
+      "options": [
+        {
+          "value": "e5",
+          "label": {
+            "de": "Super E5",
+            "en": "Super E5",
+            "es": "Súper E5",
+            "it": "Benzina E5",
+            "fr": "Super E5",
+            "ar": "Super E5"
+          }
+        },
+        {
+          "value": "e10",
+          "label": {
+            "de": "Super E10",
+            "en": "Super E10",
+            "es": "Súper E10",
+            "it": "Benzina E10",
+            "fr": "Super E10",
+            "ar": "Super E10"
+          }
+        },
+        {
+          "value": "diesel",
+          "label": {
+            "de": "Diesel",
+            "en": "Diesel",
+            "es": "Diésel",
+            "it": "Diesel",
+            "fr": "Diesel",
+            "ar": "ديزل"
+          }
+        }
+      ],
+      "default": "e5",
+      "display_only": true
+    },
+    {
+      "key": "radius_km",
+      "type": "number",
+      "label": {
+        "de": "Umkreis in km",
+        "en": "Radius in km",
+        "es": "Radio en km",
+        "it": "Raggio in km",
+        "fr": "Rayon en km",
+        "ar": "النطاق بالكيلومتر"
+      },
+      "min": 1,
+      "max": 25,
+      "default": 5,
+      "hint": {
+        "de": "Gemessen wird in Luftlinie vom Ort des Rahmens. Gezeigt werden die 50 nächsten Tankstellen.",
+        "en": "Measured as the crow flies from the frame’s place. The 50 nearest stations are shown.",
+        "es": "Se mide en línea recta desde la ubicación del marco. Se muestran las 50 gasolineras más cercanas.",
+        "it": "Misurato in linea d’aria dal luogo della cornice. Vengono mostrati i 50 distributori più vicini.",
+        "fr": "Mesuré à vol d’oiseau depuis le lieu du cadre. Les 50 stations les plus proches sont affichées.",
+        "ar": "يُقاس بخط مستقيم من مكان الإطار. تُعرض أقرب ٥٠ محطة وقود."
+      }
+    },
+    {
+      "key": "sort",
+      "type": "choice",
+      "label": {
+        "de": "Reihenfolge",
+        "en": "Order",
+        "es": "Orden",
+        "it": "Ordine",
+        "fr": "Ordre",
+        "ar": "الترتيب"
+      },
+      "options": [
+        {
+          "value": "price",
+          "label": {
+            "de": "Preis",
+            "en": "Price",
+            "es": "Precio",
+            "it": "Prezzo",
+            "fr": "Prix",
+            "ar": "السعر"
+          }
+        },
+        {
+          "value": "distance",
+          "label": {
+            "de": "Entfernung",
+            "en": "Distance",
+            "es": "Distancia",
+            "it": "Distanza",
+            "fr": "Distance",
+            "ar": "المسافة"
+          }
+        }
+      ],
+      "default": "price",
+      "display_only": true
+    },
+    {
+      "key": "favourite",
+      "type": "search",
+      "label": {
+        "de": "Lieblingstankstelle",
+        "en": "Favourite station",
+        "es": "Gasolinera favorita",
+        "it": "Distributore preferito",
+        "fr": "Station favorite",
+        "ar": "المحطة المفضلة"
+      },
+      "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+      "hint": {
+        "de": "Steht immer oben, und ihr Preisverlauf wird mitgeschrieben. Zur Wahl stehen die Tankstellen im Umkreis.",
+        "en": "Always shown at the top, and its price history is recorded. You can choose from the stations within the radius.",
+        "es": "Aparece siempre arriba y se registra la evolución de su precio. Puedes elegir entre las gasolineras de la zona.",
+        "it": "Sta sempre in cima e l’andamento dei suoi prezzi viene registrato. Puoi scegliere tra i distributori nel raggio.",
+        "fr": "Toujours en haut, et l’évolution de ses prix est enregistrée. Les stations dans le rayon sont proposées.",
+        "ar": "تظهر دائمًا في الأعلى، ويُسجَّل تطور أسعارها. يمكنك الاختيار من المحطات في النطاق."
+      },
+      "display_only": true
+    },
+    {
+      "key": "key",
+      "type": "secret",
+      "label": {
+        "de": "Zugangsschlüssel",
+        "en": "Access key",
+        "es": "Clave de acceso",
+        "it": "Chiave di accesso",
+        "fr": "Clé d’accès",
+        "ar": "مفتاح الوصول"
+      },
+      "pattern": "[0-9a-fA-F-]{0,36}",
+      "hint": {
+        "de": "Die Preise liefert Tankerkönig aus den Daten der Markttransparenzstelle für Kraftstoffe. Auf onboarding.tankerkoenig.de kostenlos einen Zugangsschlüssel (API-Key) anfordern und hier eintragen. Ohne ihn bleibt das Widget leer.",
+        "en": "Prices come from Tankerkönig, based on data from the German Market Transparency Unit for Fuels. Request a free access key (API key) at onboarding.tankerkoenig.de and enter it here. Without it, the widget stays empty.",
+        "es": "Los precios los proporciona Tankerkönig con los datos de la Markttransparenzstelle für Kraftstoffe alemana. Solicita gratis una clave de acceso (API key) en onboarding.tankerkoenig.de e introdúcela aquí. Sin ella, el widget se queda vacío.",
+        "it": "I prezzi arrivano da Tankerkönig, che usa i dati dell’ufficio tedesco per la trasparenza dei prezzi dei carburanti (Markttransparenzstelle). Richiedi gratis una chiave di accesso (API key) su onboarding.tankerkoenig.de e inseriscila qui. Senza chiave il widget resta vuoto.",
+        "fr": "Les prix sont fournis par Tankerkönig à partir des données de l’office allemand de transparence des carburants (MTS-K). Demander gratuitement une clé d’accès (clé API) sur onboarding.tankerkoenig.de et la saisir ici. Sans elle, le widget reste vide.",
+        "ar": "تأتي الأسعار من Tankerkönig من بيانات الهيئة الألمانية لشفافية سوق الوقود. اطلب مفتاح وصول (API key) مجانًا من onboarding.tankerkoenig.de وأدخله هنا. وبدونه تبقى الأداة فارغة."
+      }
+    }
+  ],
+  "messages": {
+    "key": {
+      "de": "Für Spritpreise in den Einstellungen den Zugangsschlüssel eintragen.",
+      "en": "Enter the access key for fuel prices in Settings.",
+      "es": "Para los precios del combustible, introduce la clave de acceso en los ajustes.",
+      "it": "Per i prezzi del carburante, inserisci la chiave di accesso nelle impostazioni.",
+      "fr": "Saisir la clé d’accès dans les réglages des prix des carburants.",
+      "ar": "لأسعار الوقود أدخل مفتاح الوصول في الإعدادات."
+    },
+    "place": {
+      "de": "Für Spritpreise in den Einstellungen einen Ort wählen.",
+      "en": "Choose a place for fuel prices in Settings.",
+      "es": "Para los precios del combustible, elige una ubicación en los ajustes.",
+      "it": "Per i prezzi del carburante, scegli un luogo nelle impostazioni.",
+      "fr": "Choisir un lieu dans les réglages des prix des carburants.",
+      "ar": "لأسعار الوقود اختر مكانًا في الإعدادات."
+    },
+    "search_loading": {
+      "de": "Die Tankstellen im Umkreis werden noch geladen. Bitte gleich noch einmal suchen.",
+      "en": "The nearby stations are still loading. Please search again in a moment.",
+      "es": "Todavía se están cargando las gasolineras de la zona. Vuelve a buscar en un momento.",
+      "it": "I distributori nei dintorni si stanno ancora caricando. Riprova a cercare tra poco.",
+      "fr": "Les stations-service à proximité sont encore en cours de chargement. Veuillez relancer la recherche dans un instant.",
+      "ar": "لا تزال محطات الوقود في النطاق قيد التحميل. ابحث مجددًا بعد قليل."
+    }
+  }
+}

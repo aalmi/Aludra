@@ -1,0 +1,61 @@
+{
+  "title": "Earth now",
+  "noPlace": "To see day and night where you are, choose a place in Settings.",
+  "credit": "Images: NASA/GSFC Scientific Visualization Studio · NASA Earth Observatory",
+  "states": {
+    "day": "Day",
+    "twilight": "Twilight",
+    "night": "Night"
+  },
+  "stateSentences": {
+    "day": "It is day where you are",
+    "twilight": "It is twilight where you are",
+    "night": "It is night where you are"
+  },
+  "events": {
+    "rise": "Sunrise",
+    "set": "Sunset"
+  },
+  "eventLines": {
+    "rise": "Sunrise {time}",
+    "set": "Sunset {time}"
+  },
+  "nextSentences": {
+    "rise": "Sunrise at {time}",
+    "set": "Sunset at {time}"
+  },
+  "noSet": "The sun is not setting here at this time of year",
+  "noRise": "The sun is not rising here at this time of year",
+  "sunAbove": {
+    "pacific": "The sun is over the Pacific right now",
+    "atlantic": "The sun is over the Atlantic right now",
+    "indian_ocean": "The sun is over the Indian Ocean right now",
+    "central_america": "The sun is over Central America right now",
+    "caribbean": "The sun is over the Caribbean right now",
+    "south_america": "The sun is over South America right now",
+    "africa": "The sun is over Africa right now",
+    "arabia": "The sun is over the Arabian Peninsula right now",
+    "madagascar": "The sun is over Madagascar right now",
+    "india": "The sun is over India right now",
+    "southeast_asia": "The sun is over Southeast Asia right now",
+    "indonesia": "The sun is over Indonesia right now",
+    "new_guinea": "The sun is over New Guinea right now",
+    "australia": "The sun is over Australia right now"
+  },
+  "sunAboveShort": {
+    "pacific": "Sun over the Pacific",
+    "atlantic": "Sun over the Atlantic",
+    "indian_ocean": "Sun over the Indian Ocean",
+    "central_america": "Sun over Central America",
+    "caribbean": "Sun over the Caribbean",
+    "south_america": "Sun over South America",
+    "africa": "Sun over Africa",
+    "arabia": "Sun over the Arabian Peninsula",
+    "madagascar": "Sun over Madagascar",
+    "india": "Sun over India",
+    "southeast_asia": "Sun over Southeast Asia",
+    "indonesia": "Sun over Indonesia",
+    "new_guinea": "Sun over New Guinea",
+    "australia": "Sun over Australia"
+  }
+}

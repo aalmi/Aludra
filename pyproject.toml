@@ -1,0 +1,52 @@
+# Tool configuration for ./check. These rules hold for every file. The few exceptions below
+# (`ignore`, `per-file-ignores`) each say why.
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"   # the oldest Python the tests have to run on (macOS system Python)
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",   # pycodestyle, pyflakes
+    "I",             # import order
+    "N",             # naming
+    "D",             # docstrings
+    "UP",            # outdated syntax
+    "ANN",           # type annotations
+    "S",             # security
+    "BLE",           # blind except
+    "B",             # likely bugs
+    "A",             # shadowed builtins
+    "C4",            # comprehensions
+    "PIE", "RET", "SIM", "ARG", "PTH", "ERA", "PL", "PERF", "RUF",
+    "C90",           # complexity
+]
+ignore = [
+    "D203", "D213",  # contradict D211/D212, one docstring style
+    "S603", "S607",  # starting programs by name is the purpose of ./check and of the tests
+    "ANN401",        # JSON from the service and pass-through arguments are dynamically typed
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests: the method name says what is tested (no docstring needed). Helper methods of a test
+# class are not public API. Numbers in expectations are the point of a test.
+"service/tests/test_*.py" = ["D102", "D107", "PLR2004"]
+"tests/system/test_*.py" = ["D102", "D107", "PLR2004"]
+"tests/build/test_*.py" = ["D102", "D107", "PLR2004"]
+"plugins/*/tests/test_*.py" = ["D102", "D107", "PLR2004"]
+
+[tool.mypy]
+python_version = "3.10"   # the oldest version mypy can check for, ruff guards the 3.9 syntax
+strict = true
+warn_unreachable = true
+# plugins/<id>/source.py exists once per plugin: modules are named from the project root
+explicit_package_bases = true
+# the kit for data parts is imported by its own name (`from frame_kit import net`), and so
+# are the parts of their starter (`from frame_runner import wire`)
+mypy_path = "service/frame_service/kit:service/frame_service/runner:build/sealed/rootfs/usr/local/lib/aludra/update"

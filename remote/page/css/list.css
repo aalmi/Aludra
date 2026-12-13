@@ -1,0 +1,354 @@
+/* The one kind of list: groups of rows with an inset separator, a
+   heading above and a note below. */
+.group {
+  display: block;
+  margin-top: var(--group-spacing);
+  overflow: hidden;
+  border-radius: var(--radius-group);
+  background: var(--color-surface);
+}
+
+.large-title + .group {
+  margin-top: var(--group-spacing-after-title);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  min-height: var(--heading-min-height);
+  margin-top: var(--group-spacing);
+  margin-bottom: var(--heading-gap);
+  padding: 0 var(--row-padding-horizontal);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.heading .spinner {
+  margin-inline-start: var(--heading-spinner-gap);
+}
+
+.heading + .group {
+  margin-top: 0;
+}
+
+.note {
+  margin-top: var(--heading-gap);
+  padding: 0 var(--row-padding-horizontal);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-note);
+  overflow-wrap: break-word;
+}
+
+.link {
+  text-decoration: underline;
+}
+
+.note.is-failed,
+.status.is-failed {
+  color: var(--color-destructive);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--row-min-height);
+  padding: var(--row-padding-vertical) var(--row-padding-horizontal);
+  text-align: start;
+}
+
+.row > * + * {
+  margin-inline-start: var(--row-spacing);
+}
+
+.row + .row::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--separator-inset);
+  height: var(--hairline);
+  background: var(--color-separator);
+  content: "";
+}
+
+.has-tiles .row + .row::before {
+  left: var(--separator-inset-with-tile);
+}
+
+/* Right to left the line starts at the right. Offsets of a position have no logical form in
+   the browsers of the lower bound (remote/README.md). */
+[dir="rtl"] .row + .row::before {
+  right: var(--separator-inset);
+  left: 0;
+}
+
+[dir="rtl"] .has-tiles .row + .row::before {
+  right: var(--separator-inset-with-tile);
+}
+
+a.row:active,
+button.row:active {
+  background: var(--color-row-pressed);
+}
+
+.row.is-action {
+  color: var(--color-accent);
+}
+
+.row.is-destructive {
+  color: var(--color-destructive);
+}
+
+.is-off {
+  opacity: var(--opacity-disabled);
+  pointer-events: none;
+}
+
+.sidebar .row {
+  min-height: var(--sidebar-row-min-height);
+}
+
+/* Name and value of a row. The value stands at the end of the line of the name. Where both do
+   not fit in one line (a narrow phone), it goes below the name instead of the name being broken.
+   The second line of the name does not count for that: it may always break. */
+.row-main {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  margin-inline-end: calc(-1 * var(--row-spacing));
+}
+
+.row-main > * {
+  margin-inline-end: var(--row-spacing);
+}
+
+.row-main > .row-name {
+  flex: 1 1 auto;
+}
+
+.sidebar .row-main {
+  flex-wrap: nowrap;
+}
+
+.row-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+.row-subtitle {
+  display: block;
+  width: 0;
+  min-width: 100%;
+  margin-top: var(--row-subtitle-gap);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.row-value {
+  flex: none;
+  max-width: var(--row-value-max);
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-value.is-plain {
+  color: var(--color-text-primary);
+}
+
+.sidebar .row-name {
+  flex: none;
+  margin-inline-end: auto;
+}
+
+.sidebar .row-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+
+.chevron {
+  flex: none;
+  width: var(--chevron-width);
+  height: var(--chevron-height);
+  fill: none;
+  stroke: var(--color-text-tertiary);
+  stroke-width: var(--chevron-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.row-value + .chevron {
+  margin-inline-start: calc(var(--row-spacing) + var(--chevron-pull));
+}
+
+[dir="rtl"] .chevron {
+  transform: scaleX(-1);
+}
+
+.tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border-radius: var(--radius-tile);
+  background: var(--tile-color, var(--color-tile-neutral));
+}
+
+.tile svg {
+  width: var(--tile-icon-size);
+  height: var(--tile-icon-size);
+  fill: none;
+  stroke: var(--color-on-accent);
+  stroke-width: var(--tile-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tile-photos {
+  --tile-color: var(--color-tile-photos);
+}
+
+.tile-slideshow {
+  --tile-color: var(--color-tile-slideshow);
+}
+
+.tile-display {
+  --tile-color: var(--color-tile-display);
+}
+
+.tile-widgets {
+  --tile-color: var(--color-tile-widgets);
+}
+
+.tile-wifi {
+  --tile-color: var(--color-tile-wifi);
+}
+
+.tile-general {
+  --tile-color: var(--color-tile-general);
+}
+
+.check {
+  flex: none;
+  width: var(--check-size);
+  height: var(--check-size);
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: var(--check-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+
+.is-checked > .check {
+  visibility: visible;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--status-padding-top) var(--status-padding-side) var(--status-padding-bottom);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-status);
+  line-height: var(--line-height-status);
+  text-align: center;
+}
+
+.status > * + * {
+  margin-top: var(--status-gap);
+}
+
+.status-title {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-status-title);
+  font-weight: var(--font-weight-semibold);
+}
+
+.spinner {
+  flex: none;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  stroke: var(--color-spinner);
+  stroke-width: var(--spinner-stroke);
+  stroke-linecap: round;
+  animation: spinner-turn var(--duration-spinner-turn) steps(var(--spinner-steps)) infinite;
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.signal {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  height: var(--signal-bar-height-4);
+}
+
+.signal i {
+  width: var(--signal-bar-width);
+  border-radius: var(--radius-signal-bar);
+  background: var(--color-signal-bar-off);
+}
+
+.signal i + i {
+  margin-inline-start: var(--signal-bar-gap);
+}
+
+.signal i:nth-child(1) {
+  height: var(--signal-bar-height-1);
+}
+
+.signal i:nth-child(2) {
+  height: var(--signal-bar-height-2);
+}
+
+.signal i:nth-child(3) {
+  height: var(--signal-bar-height-3);
+}
+
+.signal i:nth-child(4) {
+  height: var(--signal-bar-height-4);
+}
+
+.signal i.is-on {
+  background: var(--color-text-primary);
+}
+
+.lock {
+  flex: none;
+  width: var(--lock-size);
+  height: var(--lock-size);
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: var(--lock-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Only for screen readers. */
+.spoken {
+  position: absolute;
+  width: var(--hairline);
+  height: var(--hairline);
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

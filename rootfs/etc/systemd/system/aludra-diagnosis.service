@@ -1,0 +1,12 @@
+[Unit]
+Description=Aludra: diagnosis report (when aludra-diagnosis.txt lies on the card)
+After=aludra-card.service
+Wants=aludra-card.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/aludra-diagnosis
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

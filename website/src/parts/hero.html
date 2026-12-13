@@ -1,0 +1,45 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <h1 id="hero-title">{{ hero.title }}</h1>
+    <p class="lede">{{ hero.lede }}</p>
+    <p class="actions">
+      <a class="pill pill-primary" href="{{ site.github }}">{{ hero.github }}</a>
+      <a class="pill pill-secondary" href="#start">{{ hero.how }}</a>
+    </p>
+    <p class="status">{{ hero.status }}</p>
+  </div>
+  <div class="hero-stage">
+    <div class="hero-arrive">
+      <div class="hero-grow">
+        <div class="device-turn">
+          <div class="device">
+            <div class="screen">
+              <video class="screen-landscape" data-motion muted loop playsinline preload="metadata" width="1280" height="800"
+                     poster="{{ base }}assets/img/{{ meta.lang }}/home-poster-1280.webp" aria-label="{{ hero.alt_landscape }}">
+                <source src="{{ base }}assets/video/{{ meta.lang }}/home-1280.webm" type="video/webm; codecs=av01.0.05M.08">
+                <source src="{{ base }}assets/video/{{ meta.lang }}/home-1280.mp4" type="video/mp4">
+              </video>
+              <div class="screen-portrait">
+                <video data-motion data-when="portrait" muted loop playsinline preload="none" width="800" height="1280"
+                       poster="{{ base }}assets/img/{{ meta.lang }}/home-portrait-poster-800.webp" aria-label="{{ hero.alt_portrait }}">
+                  <source src="{{ base }}assets/video/{{ meta.lang }}/home-portrait-400.webm" type="video/webm; codecs=av01.0.05M.08" media="(max-width: 700px)">
+                  <source src="{{ base }}assets/video/{{ meta.lang }}/home-portrait-400.mp4" type="video/mp4" media="(max-width: 700px)">
+                  <source src="{{ base }}assets/video/{{ meta.lang }}/home-portrait-800.webm" type="video/webm; codecs=av01.0.05M.08">
+                  <source src="{{ base }}assets/video/{{ meta.lang }}/home-portrait-800.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stage-controls">
+      <fieldset class="segmented">
+        <legend class="visually-hidden">{{ hero.shape_label }}</legend>
+        <input type="radio" name="shape" id="shape-landscape" checked><label for="shape-landscape">{{ hero.landscape }}</label>
+        <input type="radio" name="shape" id="shape-portrait"><label for="shape-portrait">{{ hero.portrait }}</label>
+      </fieldset>
+      <button class="motion-toggle" type="button" data-pause="{{ meta.pause }}" data-play="{{ meta.play }}" hidden></button>
+    </div>
+  </div>
+</section>

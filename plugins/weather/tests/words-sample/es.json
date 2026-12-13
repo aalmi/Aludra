@@ -1,0 +1,7 @@
+{
+  "now": "Ahora",
+  "highLow": "Máx.: {high} Mín.: {low}",
+  "conditions": {
+    "clear": "Despejado"
+  }
+}

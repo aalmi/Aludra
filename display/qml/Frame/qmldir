@@ -1,0 +1,68 @@
+module Frame
+singleton Style 1.0 Style.qml
+singleton Device 1.0 Device.qml
+singleton Texts 1.0 Texts.qml
+singleton Symbols 1.0 Symbols.qml
+singleton InputFocus 1.0 InputFocus.qml
+StyleColors 1.0 StyleColors.qml
+StyleFonts 1.0 StyleFonts.qml
+StyleMetrics 1.0 StyleMetrics.qml
+StyleSettings 1.0 StyleSettings.qml
+TextsLanguage 1.0 TextsLanguage.qml
+TextsForms 1.0 TextsForms.qml
+TextsSettings 1.0 TextsSettings.qml
+TextsUpdate 1.0 TextsUpdate.qml
+TextsCountry 1.0 TextsCountry.qml
+TextsWidgets 1.0 TextsWidgets.qml
+Words 1.0 Words.qml
+Arrangement 1.0 Arrangement.qml
+Label 1.0 Label.qml
+Card 1.0 Card.qml
+Separator 1.0 Separator.qml
+RoundedImage 1.0 RoundedImage.qml
+ProgressBar 1.0 ProgressBar.qml
+CornerMask 1.0 CornerMask.qml
+Pace 1.0 Pace.qml
+Tick 1.0 Tick.qml
+Icon 1.0 Icon.qml
+TouchArea 1.0 TouchArea.qml
+PillButton 1.0 PillButton.qml
+PillChoice 1.0 PillChoice.qml
+StarMark 1.0 StarMark.qml
+Credit 1.0 Credit.qml
+ChartLine 1.0 ChartLine.qml
+ChartBars 1.0 ChartBars.qml
+ChartAxes 1.0 ChartAxes.qml
+ChartArea 1.0 ChartArea.qml
+ChartPin 1.0 ChartPin.qml
+QrCode 1.0 QrCode.qml
+Sphere 1.0 Sphere.qml
+LitDisc 1.0 LitDisc.qml
+Revealed 1.0 Revealed.qml
+RoundButton 1.0 RoundButton.qml
+Dots 1.0 Dots.qml
+Pages 1.0 Pages.qml
+PageTrack 1.0 PageTrack.qml
+Shadow 1.0 Shadow.qml
+TextShadow 1.0 TextShadow.qml
+Session 1.0 Session.qml
+RowList 1.0 RowList.qml
+ListGroup 1.0 ListGroup.qml
+ListRow 1.0 ListRow.qml
+ListNote 1.0 ListNote.qml
+SymbolTile 1.0 SymbolTile.qml
+Toggle 1.0 Toggle.qml
+Slider 1.0 Slider.qml
+SegmentedControl 1.0 SegmentedControl.qml
+Stepper 1.0 Stepper.qml
+InputField 1.0 InputField.qml
+SearchField 1.0 SearchField.qml
+TextButton 1.0 TextButton.qml
+PrimaryButton 1.0 PrimaryButton.qml
+Spinner 1.0 Spinner.qml
+SignalBars 1.0 SignalBars.qml
+StatusBox 1.0 StatusBox.qml
+KeyboardLayout 1.0 KeyboardLayout.qml
+KeyCap 1.0 KeyCap.qml
+Keyboard 1.0 Keyboard.qml
+SwitchRow 1.0 SwitchRow.qml

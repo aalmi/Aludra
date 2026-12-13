@@ -1,0 +1,5 @@
+{
+  "next": "Siguiente noticia",
+  "categories": {"headlines": "Titulares"},
+  "position": "Noticia {position} de {count}"
+}

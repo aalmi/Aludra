@@ -1,0 +1,290 @@
+#!/bin/sh
+# Installs the running Aludra system onto the internal eMMC storage.
+# CAUTION: the internal storage is wiped completely (Windows is gone afterwards).
+# Started by aludra-install.service when aludra-install.txt lies on the start medium (or
+# INSTALLIEREN.txt, the name of the first version).
+. /usr/local/lib/aludra/common.sh
+# The steps for the sealed system (docs/updates.md), used when the running system is one.
+. /usr/local/lib/aludra/install-sealed.sh
+
+SHARED=/usr/local/share/aludra
+LOG=/run/aludra/install.log
+# The last moment to stop it: the screen says that the internal storage is about to be wiped.
+# Pulling the stick (the running system) or switching the tablet off ends it before anything
+# is touched.
+COUNTDOWN_S=30
+ROTATION=$(picture_rotation)
+MPV_PID=""
+
+show() {
+    [ -n "$MPV_PID" ] && kill "$MPV_PID" 2>/dev/null
+    mpv --really-quiet --no-config --no-audio --no-osc --no-input-default-bindings --vo=gpu,drm --gpu-context=drm \
+        --fullscreen --background-color='#000000' --image-display-duration=inf --video-rotate="$ROTATION" "$SHARED/$1" >/dev/null 2>&1 &
+    MPV_PID=$!
+}
+
+# The log onto the stick, which is closed again afterwards: after a failure the tablet is simply
+# switched off, and a card left open for writing would carry a file system that was not closed.
+save_log() {
+    open_card rw 2>/dev/null && copy_to_card "$LOG" aludra-install-log.txt 2>/dev/null
+    sync
+    open_card ro 2>/dev/null
+}
+
+# The steps of the installation run with "set -e" (see install): every check that does not hold
+# and every command that fails stops the installation.
+
+# Target: exactly one built-in eMMC storage (no SD card), not the start medium. Sets TARGET.
+find_target() {
+    TARGET=""
+    COUNT=0
+    for b in /sys/block/mmcblk*; do
+        [ -e "$b" ] || continue
+        name=$(basename "$b")
+        case "$name" in *boot*|*rpmb*) continue ;; esac
+        [ "$(cat "$b/device/type" 2>/dev/null)" = "MMC" ] || continue
+        TARGET="/dev/$name"
+        COUNT=$((COUNT + 1))
+    done
+    [ "$COUNT" = 1 ]
+    # A start medium that cannot be named (lsblk failed) would be empty and differ from every
+    # target. Only a drive that exists counts. (Two lines, not "&&": "set -e" does not stop at a
+    # failing test before "&&".)
+    ROOTDISK=$(system_disk)
+    [ -n "$ROOTDISK" ]
+    [ -b "/dev/$ROOTDISK" ]
+    [ "/dev/$ROOTDISK" != "$TARGET" ]
+    [ "$(blockdev --getsize64 "$TARGET")" -ge 7000000000 ]
+    [ ! -f "$SEALED_ENV" ] || [ "$(blockdev --getsize64 "$TARGET")" -ge "$SEALED_MIN_BYTES" ]
+}
+
+# Wipes TARGET and creates the boot and the system partition.
+partition() {
+    for p in "$TARGET"p*; do [ -e "$p" ] && { umount "$p" 2>/dev/null || true; }; done
+
+    sfdisk --wipe always --wipe-partitions always "$TARGET" <<EOF
+label: gpt
+start=1MiB, size=128MiB, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, name=FRBOOT
+type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name=FRINTERN
+EOF
+    udevadm settle
+    sleep 2
+    [ -b "${TARGET}p1" ]
+    [ -b "${TARGET}p2" ]
+
+    mkfs.vfat -F 32 -n FRBOOTI "${TARGET}p1"
+    mkfs.ext4 -q -F -L FRINTERN "${TARGET}p2"
+}
+
+# Reads the programs back from the internal storage and compares them with the stick, byte by
+# byte: what the storage did not keep is told as a failure now, not by a tablet that does not
+# start. Only /usr and /boot: they do not change while the system runs (the settings, the journal
+# and the data of the service may). The cache goes first, so that the storage itself is read.
+verify_copy() {
+    sync
+    echo 3 > /proc/sys/vm/drop_caches
+    differences=$(rsync -aHAXx --checksum --dry-run --itemize-changes /usr /boot /run/target/)
+    [ -z "$differences" ] || { printf 'Not the same on the internal storage:\n%s\n' "$differences"; return 1; }
+}
+
+# The same for files written after that comparison (the start image, the boot loaders): each
+# pair of arguments is a source and its copy on the internal storage, compared byte by byte.
+read_back() {
+    sync
+    echo 3 > /proc/sys/vm/drop_caches
+    while [ $# -ge 2 ]; do
+        cmp "$1" "$2"
+        shift 2
+    done
+}
+
+# Every installed copy is a machine of its own (machine-id(5)): it gets a new random ID, never
+# the one of the stick it came from. A valid ID makes the first start an ordinary one, no
+# "first boot", so neither systemd-firstboot nor the presets run.
+# Written here because the copy is write-protected: systemd could not store an ID there itself.
+# The ID stays out of the log on the stick ("set -x"): it is private to the device.
+new_machine_id() {
+    case $- in *x*) trace=-x ;; *) trace=+x ;; esac
+    { set +x; } 2>/dev/null
+    machine_id=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+    printf '%s\n' "$machine_id" | grep -Eqx '[0-9a-f]{32}'
+    printf '%s\n' "$machine_id" > /run/target/etc/machine-id.new
+    chmod 444 /run/target/etc/machine-id.new
+    mv /run/target/etc/machine-id.new /run/target/etc/machine-id
+    set "$trace"
+}
+
+# Every installed copy gets SSH host keys of its own, made here for the same reason: the copy
+# starts write-protected, and aludra-ssh-host-keys.service could not write them into /etc/ssh.
+new_host_keys() {
+    mkdir -p /run/target/etc/ssh
+    ssh-keygen -A -f /run/target
+}
+
+# The installed system never installs: a card that still carries the trigger (the stick put in
+# again, a card prepared for another tablet) neither starts the installer nor keeps the display
+# from starting. The empty condition resets the display's conditions (systemd.unit(5)).
+never_install_again() {
+    rm -f /run/target/etc/systemd/system/multi-user.target.wants/aludra-install.service
+    mkdir -p /run/target/etc/systemd/system/aludra-display.service.d
+    printf '%s\n' '# Written by aludra-install: the installed system has no installer to wait for.' \
+        '[Unit]' 'ConditionPathExists=' \
+        > /run/target/etc/systemd/system/aludra-display.service.d/installed.conf
+}
+
+# Copies the running system onto the system partition (mounted at /run/target) and sets it up.
+# What the stick made of itself while it ran as a frame stays behind: its SSH host keys (every
+# tablet makes its own), the devices paired with it (their cookies would open every tablet),
+# uploaded photos with their copies, its boot record, how long it took to start (the bar of the
+# start logo of the tablet goes by its own starts) and what its data parts kept. The settings
+# and the Wi-Fi credentials go along: they are the set-up of whoever built the stick.
+copy_system() {
+    mkdir -p /run/target /run/target-esp
+    mount "${TARGET}p2" /run/target
+    rsync -aHAXx --exclude='/media/card/*' --exclude='/etc/ssh/ssh_host_*' \
+        --exclude='/srv/aludra/photos/*' --exclude='/srv/aludra/thumbs/*' \
+        --exclude='/srv/aludra/cache/*' --exclude='/srv/aludra/meta/*' \
+        --exclude='/srv/aludra/incoming/*' --exclude='/srv/aludra/plugin-kept/*' \
+        --exclude='/srv/aludra/paired-devices.json' --exclude='/srv/aludra/starts.jsonl' \
+        --exclude='/srv/aludra/end.json' --exclude='/srv/aludra/place-*.json' \
+        --exclude='/srv/aludra/start-duration.json' \
+        / /run/target/
+    verify_copy
+
+    # The installed system gets the normal start image (without the stick redirection)
+    KVER=$(basename "$(readlink /vmlinuz)" | sed 's/^vmlinuz-//')
+    cp "$SHARED/initrd-normal" "/run/target/boot/initrd.img-$KVER"
+    read_back "$SHARED/initrd-normal" "/run/target/boot/initrd.img-$KVER"
+    rm -f /run/target/etc/initramfs-tools/scripts/init-premount/aludra-stick
+    new_machine_id
+    new_host_keys
+    never_install_again
+
+    # The installed system runs write-protected (a power cut cannot damage it)
+    printf 'LABEL=FRINTERN  /  ext4  noatime,errors=remount-ro  0 1\n' > /run/target/etc/fstab
+    /usr/local/bin/aludra-write-protection on /run/target
+
+    # Wi-Fi credentials of the start medium go onto the data area of the installed system, with
+    # its settings (status 3: no Wi-Fi file there)
+    mkdir -p /run/target/srv/aludra/configuration
+    chmod 700 /run/target/srv/aludra/configuration
+    ask_service store-wifi /media/card/ /run/target/srv/aludra/configuration || [ $? = 3 ]
+}
+
+# Boot loader: the default path, also in the place of the Windows boot manager (some firmware
+# starts only that entry) and as an UEFI boot entry of its own. Unmounts both partitions afterwards.
+install_boot_loader() {
+    BITS=$(cat /sys/firmware/efi/fw_platform_size 2>/dev/null || echo 32)
+    if [ "$BITS" = 64 ]; then MAIN=bootx64-intern.efi; LOADER='\EFI\BOOT\BOOTX64.EFI'
+    else MAIN=bootia32-intern.efi; LOADER='\EFI\BOOT\BOOTIA32.EFI'; fi
+    mount "${TARGET}p1" /run/target-esp
+    mkdir -p /run/target-esp/EFI/BOOT /run/target-esp/EFI/Microsoft/Boot
+    cp "$SHARED/efi/bootia32-intern.efi" /run/target-esp/EFI/BOOT/BOOTIA32.EFI
+    cp "$SHARED/efi/bootx64-intern.efi"  /run/target-esp/EFI/BOOT/BOOTX64.EFI
+    cp "$SHARED/efi/$MAIN" /run/target-esp/EFI/Microsoft/Boot/bootmgfw.efi
+    read_back "$SHARED/efi/bootia32-intern.efi" /run/target-esp/EFI/BOOT/BOOTIA32.EFI \
+        "$SHARED/efi/bootx64-intern.efi" /run/target-esp/EFI/BOOT/BOOTX64.EFI \
+        "$SHARED/efi/$MAIN" /run/target-esp/EFI/Microsoft/Boot/bootmgfw.efi
+    umount /run/target-esp
+    umount /run/target
+    sync
+    forget_boot_entries
+    efibootmgr -c -d "$TARGET" -p 1 -L Aludra -l "$LOADER" || true
+    sync
+}
+
+# Removes the UEFI boot entries named Aludra: those of an earlier installation point to a
+# partition that no longer exists, and every installation would otherwise add one more. Also
+# "Aludra Stick", which aludra-backup made for the one start from the stick. Like the entry
+# itself not required: some firmware does not let the system change its entries.
+# OLD_ENTRY: a tablet installed before the rename to Aludra carries its entry under the old
+# name, and its backup tool of then made "Fotablet Stick" for the start from the stick. The
+# installer reads the firmware of such a tablet, so it knows that one name.
+OLD_ENTRY=Fotablet
+forget_boot_entries() {
+    # A line: "Boot0003* Aludra", the device path after a tab where efibootmgr shows it.
+    tab=$(printf '\t')
+    efibootmgr 2>/dev/null |
+        sed -n -e "s/^Boot\([0-9A-Fa-f]\{4\}\)\*\{0,1\} Aludra\( Stick\)\{0,1\}\($tab.*\)\{0,1\}\$/\1/p" \
+            -e "s/^Boot\([0-9A-Fa-f]\{4\}\)\*\{0,1\} $OLD_ENTRY\( Stick\)\{0,1\}\($tab.*\)\{0,1\}\$/\1/p" |
+        while read -r number; do efibootmgr -q -b "$number" -B || true; done
+}
+
+# The service of the frame has no work while the system is copied: it would write its data
+# meanwhile, and a short press of the power button would switch the screen off. During the
+# countdown, which says that switching off cancels, a dark tablet looks off while it goes on.
+# Without the service the button does nothing. The tablet goes off when it is held (10 s).
+check_target() {
+    set -ex
+    systemctl stop aludra.service
+    find_target
+    [ ! -f "$SEALED_ENV" ] || sealed_checks
+}
+
+install() {
+    set -ex
+    find_target
+    if [ -f "$SEALED_ENV" ]; then
+        install_sealed
+        return
+    fi
+    partition
+    copy_system
+    install_boot_loader
+}
+
+# The failure stays on the screen until the tablet is switched off.
+failed() {
+    show install-failed.png
+    save_log
+    sleep infinity
+    exit
+}
+
+# Removes the trigger from the stick, so that starting from the stick again does not install once
+# more (and wipe the photos, the paired devices and the settings of the installed tablet). Counts
+# as done only when the files are gone and the stick was told to keep that.
+disarm() {
+    open_card rw || return 1
+    rm -f /media/card/aludra-install.txt /media/card/INSTALLIEREN.txt
+    sync
+    [ ! -e /media/card/aludra-install.txt ] && [ ! -e /media/card/INSTALLIEREN.txt ]
+}
+
+# The tablet is installed, but the stick would install again at its next start: that stays on the
+# screen until the tablet is switched off, like a failure.
+still_armed() {
+    echo "The trigger could not be removed: this stick installs again when the tablet starts from it." >> "$LOG"
+    show install-armed.png
+    save_log
+    sleep infinity
+    exit
+}
+
+mkdir -p /run/aludra
+# Not "if ( install )": run as a condition, "set -e" would have no effect and the safety checks
+# above would stop nothing. Hence a process of its own whose result is waited for.
+# The target is checked before the countdown as well: what is not the expected tablet is told at
+# once, not after announcing a wipe that will not happen.
+( check_target ) > "$LOG" 2>&1 &
+wait $! || failed
+show install-countdown.png
+sleep "$COUNTDOWN_S"
+show install-running.png
+( install ) >> "$LOG" 2>&1 &
+wait $! || failed
+# First of all the trigger: whoever reads "done" pulls the stick, and nothing after that moment
+# may be needed to keep it from installing again.
+if disarm >> "$LOG" 2>&1; then
+    show install-done.png
+else
+    still_armed
+fi
+echo "Installed on $(date)" > /run/aludra/installed.txt
+copy_to_card /run/aludra/installed.txt aludra-installed.txt
+# Write a hardware report onto the stick as well (helps when looking for faults)
+/usr/local/bin/aludra-diagnosis now >/dev/null 2>&1
+save_log
+sleep 30
+systemctl poweroff
+sleep infinity

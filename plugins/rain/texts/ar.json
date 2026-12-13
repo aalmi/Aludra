@@ -1,0 +1,37 @@
+{
+  "title": "رادار المطر",
+  "dry": "لا مطر في الساعة القادمة",
+  "lasting": "يستمر المطر خلال الساعة القادمة",
+  "outdated": "لا يتوفر توقع حديث للمطر حاليًا.",
+  "comingIn": {
+    "zero": "مطر بعد {count} دقيقة",
+    "one": "مطر بعد دقيقة",
+    "two": "مطر بعد دقيقتين",
+    "few": "مطر بعد {count} دقائق",
+    "many": "مطر بعد {count} دقيقة",
+    "other": "مطر بعد {count} دقيقة"
+  },
+  "endingIn": {
+    "zero": "يتوقف المطر بعد {count} دقيقة",
+    "one": "يتوقف المطر بعد دقيقة",
+    "two": "يتوقف المطر بعد دقيقتين",
+    "few": "يتوقف المطر بعد {count} دقائق",
+    "many": "يتوقف المطر بعد {count} دقيقة",
+    "other": "يتوقف المطر بعد {count} دقيقة"
+  },
+  "strengths": {
+    "light": "مطر خفيف",
+    "moderate": "مطر معتدل",
+    "heavy": "مطر غزير"
+  },
+  "moderateMark": "معتدل",
+  "heavyMark": "غزير",
+  "from": "من {time}",
+  "until": "حتى {time}",
+  "between": "{start} إلى {end}",
+  "peak": "حتى {value} مم/س",
+  "separator": " · ",
+  "modelNote": "من نموذج طقس بفترات كل ١٥ دقيقة، وليس من الرادار.",
+  "creditRadar": "مصدر البيانات: هيئة الأرصاد الألمانية Deutscher Wetterdienst ‏(CC BY 4.0)، بعد تقييم قيم الرادار · عبر Bright Sky",
+  "creditModel": "بيانات الطقس: Open-Meteo.com ‏(CC BY 4.0)"
+}

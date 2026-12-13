@@ -1,0 +1,22 @@
+{
+  "id": "declared",
+  "name": {"de": "Erklärt", "en": "Declared"},
+  "summary": {
+    "de": "Ein Widget, das alles nutzt, was der Benutzer freigeben kann.",
+    "en": "A widget that uses everything the user can allow."
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "regions": [],
+  "network": [],
+  "uses": ["slideshow", "attention", "place", "current_photo", "photos"],
+  "detail": true,
+  "reveals": ["password"],
+  "licenses": [
+    {"file": "data", "what": {"de": "Beispielnamen"}, "source": "Example Institute", "licence": "CC BY 4.0", "url": "https://example.org/namen"}
+  ],
+  "settings": [
+    {"key": "password", "type": "secret", "label": {"de": "Passwort", "en": "Password"}},
+    {"key": "token", "type": "secret", "label": {"de": "Zugangsschlüssel", "en": "Access key"}}
+  ]
+}

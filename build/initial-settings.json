@@ -1,0 +1,13 @@
+{
+ "core": {},
+ "format": 3,
+ "order": [],
+ "plugins": {
+  "clock": {
+   "enabled": true
+  },
+  "weather": {
+   "enabled": true
+  }
+ }
+}

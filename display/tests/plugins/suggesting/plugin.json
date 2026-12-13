@@ -1,0 +1,18 @@
+{
+  "id": "suggesting",
+  "name": {"de": "Vorschläge", "en": "Suggestions"},
+  "summary": {
+    "de": "Ein Widget, dessen Suche schon vor dem ersten Buchstaben etwas vorschlägt.",
+    "en": "A widget whose search suggests something before the first letter."
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 3600,
+  "regions": [],
+  "network": [],
+  "uses": [],
+  "detail": false,
+  "settings": [
+    {"key": "sources", "type": "search", "label": {"de": "Quellen", "en": "Sources"}, "max": 3, "browse": true}
+  ]
+}

@@ -1,0 +1,112 @@
+/* Photos in the device: the grid of square tiles and the bar
+   that sticks to the top while photos are selected. */
+.photo-hint {
+  margin-top: var(--grid-hint-top);
+}
+
+.photo-grid {
+  display: grid;
+  grid-gap: var(--grid-gap);
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-tile-min), 1fr));
+  margin-top: var(--grid-top);
+  overflow: hidden;
+  border-radius: var(--radius-group);
+}
+
+.photo-grid:empty {
+  display: none;
+}
+
+/* A square whatever the width: the padding is a share of the width. */
+.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-top: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo img:not([src]) {
+  visibility: hidden;
+}
+
+.photo:active img {
+  opacity: var(--opacity-photo-pressed);
+}
+
+.photo[aria-pressed="true"] img {
+  opacity: var(--opacity-photo-selected);
+}
+
+.photo svg {
+  position: absolute;
+  right: var(--grid-ring-inset);
+  bottom: var(--grid-ring-inset);
+  width: var(--grid-ring-size);
+  height: var(--grid-ring-size);
+  border: var(--grid-ring-border) solid var(--color-photo-ring);
+  border-radius: var(--radius-round);
+  background: var(--color-photo-ring-fill);
+  fill: none;
+  stroke: none;
+  stroke-width: var(--grid-check-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.photo[aria-pressed="true"] svg {
+  background: var(--color-accent);
+  stroke: var(--color-on-accent);
+}
+
+.selection-bar {
+  position: -webkit-sticky;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: var(--selection-bar-min-height);
+  margin-top: var(--selection-bar-top);
+  padding: 0;
+  padding-inline-start: var(--selection-bar-padding-start);
+  padding-inline-end: var(--selection-bar-padding-end);
+  border-radius: var(--radius-group);
+  background: var(--color-selection-bar);
+}
+
+.selection-bar p {
+  flex: 1;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.selection-bar .text-button {
+  padding: 0 var(--header-button-padding);
+}
+
+.selection-bar .text-button.is-destructive {
+  font-weight: var(--font-weight-semibold);
+}
+
+.file-input {
+  position: absolute;
+  width: var(--hairline);
+  height: var(--hairline);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

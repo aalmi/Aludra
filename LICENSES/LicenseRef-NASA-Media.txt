@@ -1,0 +1,32 @@
+NASA Images and Media Usage Guidelines
+
+Applies to: plugins/sky/assets/moon-map.jpg, plugins/earth/assets/earth-day.jpg,
+plugins/earth/assets/earth-night.jpg (sources: SOURCE.txt next to them).
+
+These files are works of NASA, a federal agency of the United States. They carry no licence
+text. The terms that apply are those of NASA, read on 26 November 2026:
+
+"NASA Images and Media Usage Guidelines", https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+  "NASA content - images, audio, video, and media files used in the rendition of
+  3-dimensional models, such as texture maps and polygon data in any format - generally are
+  not subject to copyright in the United States. You may use this material for educational or
+  informational purposes, including photo collections, textbooks, public exhibits, computer
+  graphical simulations and Internet Web pages."
+
+  "NASA should be acknowledged as the source of the material."
+
+  NASA insignia, logos and emblems are not public domain, and the material must not be used
+  in a way that implies an endorsement by NASA.
+
+NASA's Scientific Visualization Studio, https://svs.gsfc.nasa.gov/help/
+("Can I use your visualizations?"):
+
+  "All of our content is in the public domain (unless otherwise noted), meaning that it is
+  free to download, use, and redistribute for whatever purposes you see fit."
+
+Credit as shown by the device: "Mondbild: NASA's Scientific Visualization Studio" (Sun and
+moon) and "Bilder: NASA/GSFC Scientific Visualization Studio · NASA Earth Observatory" (Earth
+now), and under "Lizenzen und Quellen" in the settings.
+
+This summary is not legal advice; the pages named above are what counts.

@@ -1,0 +1,12 @@
+# Once a day, at a time of its own (docs/updates.md): so that not every frame asks GitHub
+# at the same moment. The check itself waits until the clock was set from the network.
+[Unit]
+Description=Aludra update check once a day
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=1d
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

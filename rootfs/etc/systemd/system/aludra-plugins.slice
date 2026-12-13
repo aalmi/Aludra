@@ -1,0 +1,11 @@
+# The data parts of the plugins (docs/architecture.md). aludra.service starts every
+# run of one in a scope of its own in this slice (systemd-run --scope, at most 32 tasks per run,
+# frame_service/plugins/executor.py). Together they get at most this much memory and so many tasks,
+# however many run at once: the kernel ends a data part before it can take the device. The dash
+# makes it a slice below aludra.slice, which systemd creates with it.
+[Unit]
+Description=Aludra: data parts of the plugins
+
+[Slice]
+MemoryMax=512M
+TasksMax=512

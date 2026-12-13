@@ -1,0 +1,4 @@
+{
+  "states": {"night": "Noche"},
+  "nextSentences": {"set": "Puesta de sol a las {time}"}
+}

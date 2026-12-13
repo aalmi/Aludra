@@ -1,0 +1,19 @@
+{
+  "count": 14,
+  "result": [
+    {"description": "BEISPIEL AG", "displaySymbol": "BSPA", "symbol": "BSPA", "type": "Common Stock"},
+    {"description": "BEISPIEL HOSPITALITY REIT INC", "displaySymbol": "BSPH", "symbol": "BSPH", "type": "REIT"},
+    {"description": "BEISPIEL AG", "displaySymbol": "BSP.DE", "symbol": "BSP.DE", "type": "Common Stock"},
+    {"description": "MUSTER HOLDING SA-SPON ADR", "displaySymbol": "MUSA", "symbol": "MUSA", "type": "ADR"},
+    {"description": "MUSTER WORLD INDEX FUND", "displaySymbol": "MUWF", "symbol": "MUWF", "type": "ETP"},
+    {"description": "MUSTER AG-WARRANTS", "displaySymbol": "MUSW", "symbol": "MUSW", "type": "Warrant"},
+    {"description": "MUSTER PREFERRED", "displaySymbol": "MUS-A", "symbol": "MUS-A", "type": "Preference"},
+    {"description": "KLEIN GESCHRIEBEN INC", "displaySymbol": "klein", "symbol": "klein", "type": "Common Stock"},
+    {"description": "ERFUNDENE GESELLSCHAFT MIT EINEM SEHR LANGEN NAMEN FUER DIE GRENZE VON SECHZIG ZEICHEN INC", "displaySymbol": "ERFG", "symbol": "ERFG", "type": "Common Stock"},
+    {"description": "PROBE EINS CORP", "displaySymbol": "PRB1", "symbol": "PRB1", "type": "Common Stock"},
+    {"description": "PROBE ZWEI CORP", "displaySymbol": "PRB2", "symbol": "PRB2", "type": "Common Stock"},
+    {"description": "PROBE DREI CORP", "displaySymbol": "PRB3", "symbol": "PRB3", "type": "Common Stock"},
+    {"description": "PROBE VIER CORP", "displaySymbol": "PRB4", "symbol": "PRB4", "type": "Common Stock"},
+    {"description": "PROBE FUENF CORP", "displaySymbol": "PRB5", "symbol": "PRB5", "type": "Common Stock"}
+  ]
+}

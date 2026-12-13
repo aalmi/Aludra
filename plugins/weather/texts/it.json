@@ -1,0 +1,59 @@
+{
+  "temperature": "{value}°",
+  "highLow": "Max {high} Min {low}",
+  "now": "Ora",
+  "uvLabel": "Indice UV oggi",
+  "airLabel": "Qualità dell’aria",
+  "pollenLabel": "Pollini",
+  "noPollen": "Assenti",
+  "uv": "{value}, {level}",
+  "pollen": "{kind}: {level}",
+  "pollenMore": "{kind}: {level} +{more}",
+  "creditForecast": "Dati meteo: Open-Meteo.com (CC BY 4.0)",
+  "creditAir": "Aria e pollini: CAMS ENSEMBLE",
+  "creditSeparator": " · ",
+  "problems": {
+    "unavailable": "Nessun dato meteo aggiornato"
+  },
+  "conditions": {
+    "clear": "Sereno",
+    "mostlyClear": "Quasi sereno",
+    "partlyCloudy": "Poco nuvoloso",
+    "overcast": "Coperto",
+    "fog": "Nebbia",
+    "drizzle": "Pioviggine",
+    "rain": "Pioggia",
+    "snow": "Neve",
+    "showers": "Rovesci",
+    "snowShowers": "Rovesci di neve",
+    "thunderstorm": "Temporale"
+  },
+  "uvLevels": {
+    "low": "basso",
+    "moderate": "moderato",
+    "high": "alto",
+    "veryHigh": "molto alto",
+    "extreme": "estremo"
+  },
+  "airLevels": {
+    "good": "Buona",
+    "fair": "Discreta",
+    "moderate": "Moderata",
+    "poor": "Scadente",
+    "veryPoor": "Molto scadente",
+    "extremelyPoor": "Pessima"
+  },
+  "pollenLevels": {
+    "low": "basso",
+    "medium": "medio",
+    "high": "alto"
+  },
+  "pollenKinds": {
+    "alder": "Ontano",
+    "birch": "Betulla",
+    "grass": "Graminacee",
+    "mugwort": "Artemisia",
+    "olive": "Olivo",
+    "ragweed": "Ambrosia"
+  }
+}

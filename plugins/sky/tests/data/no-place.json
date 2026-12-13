@@ -1,0 +1,15 @@
+{
+  "place": null,
+  "date": "2026-06-24",
+  "sun": null,
+  "polar": null,
+  "moon": {
+    "phase_deg": 118.4,
+    "illuminated_percent": 74,
+    "next_full": 1782777420,
+    "next_new": 1784022180,
+    "rise": null,
+    "set": null
+  },
+  "computed": 1782288516
+}

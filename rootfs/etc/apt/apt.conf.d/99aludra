@@ -1,0 +1,2 @@
+// Only the packages the image names. Recommended ones would fill the small system partition.
+APT::Install-Recommends "false";

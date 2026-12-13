@@ -1,0 +1,7 @@
+{
+  "title": "جمع النفايات",
+  "unnamedKind": "موعد جمع",
+  "loading": "جارٍ تحميل المواعيد…",
+  "noDates": "لا مواعيد معروفة.",
+  "address": "{street}، {place}"
+}

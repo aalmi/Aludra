@@ -1,0 +1,151 @@
+{
+  "id": "weather",
+  "name": {"de": "Wetter", "en": "Weather", "es": "Tiempo", "it": "Meteo", "fr": "Météo", "ar": "الطقس"},
+  "summary": {
+    "de": "Aktuelle Werte und die Vorhersage für die nächsten Tage.",
+    "en": "Current conditions and the forecast for the coming days.",
+    "es": "Los valores actuales y la previsión para los próximos días.",
+    "it": "Valori attuali e previsioni per i prossimi giorni.",
+    "fr": "Les valeurs actuelles et les prévisions des prochains jours.",
+    "ar": "القيم الحالية والتوقعات للأيام القادمة."
+  },
+  "icon": {
+    "path": "M7.5 18h9.4a3.8 3.8 0 0 0 .5-7.6A5.6 5.6 0 0 0 6.6 9.8 4.2 4.2 0 0 0 7.5 18z",
+    "color": "#32ade6"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 1200,
+  "category": "time_weather",
+  "regions": [],
+  "network": ["api.open-meteo.com", "air-quality-api.open-meteo.com"],
+  "uses": ["place"],
+  "detail": true,
+  "credits": [
+    {
+      "what": {
+        "de": "Vorhersage",
+        "en": "Forecast",
+        "es": "Previsión",
+        "it": "Previsioni",
+        "fr": "Prévisions",
+        "ar": "التوقعات"
+      },
+      "source": "Open-Meteo.com",
+      "licence": "CC BY 4.0",
+      "url": "https://open-meteo.com/"
+    },
+    {
+      "what": {
+        "de": "Luftqualität und Pollen",
+        "en": "Air quality and pollen",
+        "es": "Calidad del aire y polen",
+        "it": "Qualità dell’aria e pollini",
+        "fr": "Qualité de l’air et pollens",
+        "ar": "جودة الهواء وحبوب اللقاح"
+      },
+      "source": "CAMS ENSEMBLE (Copernicus), über Open-Meteo.com",
+      "url": "https://atmosphere.copernicus.eu/"
+    }
+  ],
+  "settings": [
+    {
+      "key": "unit",
+      "type": "choice",
+      "label": {"de": "Einheit", "en": "Unit", "es": "Unidad", "it": "Unità", "fr": "Unité", "ar": "الوحدة"},
+      "options": [
+        {
+          "value": "celsius",
+          "label": {
+            "de": "Celsius",
+            "en": "Celsius",
+            "es": "Celsius",
+            "it": "Celsius",
+            "fr": "Celsius",
+            "ar": "مئوية"
+          }
+        },
+        {
+          "value": "fahrenheit",
+          "label": {
+            "de": "Fahrenheit",
+            "en": "Fahrenheit",
+            "es": "Fahrenheit",
+            "it": "Fahrenheit",
+            "fr": "Fahrenheit",
+            "ar": "فهرنهايت"
+          }
+        }
+      ],
+      "default": "celsius",
+      "display_only": true
+    },
+    {
+      "key": "motion",
+      "type": "choice",
+      "label": {
+        "de": "Bewegter Hintergrund",
+        "en": "Animated background",
+        "es": "Fondo animado",
+        "it": "Sfondo animato",
+        "fr": "Fond animé",
+        "ar": "خلفية متحركة"
+      },
+      "hint": {
+        "de": "Die kleine Karte zeigt das Wetter nur kurz bewegt, wenn sie erscheint oder das Wetter wechselt.",
+        "en": "The small card only animates briefly, when it appears or the weather changes.",
+        "es": "La tarjeta pequeña solo anima el cielo un momento, cuando aparece o cuando cambia el tiempo.",
+        "it": "La scheda piccola anima il meteo solo brevemente, quando compare o quando il tempo cambia.",
+        "fr": "La petite carte n’anime la météo que brièvement, quand elle apparaît ou que le temps change.",
+        "ar": "لا تتحرك البطاقة الصغيرة إلا لفترة قصيرة، عند ظهورها أو عند تغيّر الطقس."
+      },
+      "options": [
+        {
+          "value": "off",
+          "label": {
+            "de": "Aus",
+            "en": "Off",
+            "es": "No",
+            "it": "Disattivo",
+            "fr": "Désactivé",
+            "ar": "إيقاف"
+          }
+        },
+        {
+          "value": "large",
+          "label": {
+            "de": "Nur große Ansicht",
+            "en": "Large view only",
+            "es": "Solo vista ampliada",
+            "it": "Solo vista grande",
+            "fr": "Grande vue seulement",
+            "ar": "العرض الكبير فقط"
+          }
+        },
+        {
+          "value": "everywhere",
+          "label": {
+            "de": "Überall",
+            "en": "Everywhere",
+            "es": "Siempre",
+            "it": "Ovunque",
+            "fr": "Partout",
+            "ar": "في كل مكان"
+          }
+        }
+      ],
+      "default": "everywhere",
+      "display_only": true
+    }
+  ],
+  "messages": {
+    "place": {
+      "de": "Für das Wetter in den Einstellungen einen Ort wählen.",
+      "en": "Choose a place for the weather in Settings.",
+      "es": "Para el tiempo, elige una ubicación en los ajustes.",
+      "it": "Per il meteo, scegli un luogo nelle impostazioni.",
+      "fr": "Choisir un lieu dans les réglages de la météo.",
+      "ar": "للطقس اختر مكانًا في الإعدادات."
+    }
+  }
+}

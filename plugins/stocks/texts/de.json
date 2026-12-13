@@ -1,0 +1,18 @@
+{
+  "title": "Aktien",
+  "loading": "Die Kurse werden geladen …",
+  "problems": {
+    "key_rejected": "Der Zugangsschlüssel wird nicht angenommen.",
+    "rate_limited": "Zu viele Abfragen, bitte später erneut.",
+    "unavailable": "Die Kurse sind gerade nicht abrufbar.",
+    "no_quotes": "Für die gewählten Aktien gibt es keine Kurse."
+  },
+  "prices": {
+    "EUR": "{value} €",
+    "USD": "{value} $"
+  },
+  "rise": "+{value} %",
+  "fall": "{value} %",
+  "dayHigh": "Hoch {value}",
+  "dayLow": "Tief {value}"
+}

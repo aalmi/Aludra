@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <title type="text"> heise online Top-News </title><subtitle type="html"><![CDATA[Erfundene Meldungen in der Form des Feeds]]></subtitle>
+    <updated>2026-06-24T09:56:00+02:00</updated>
+    <id>https://www.heise.de/rss/heise-top-atom.xml</id>
+    <author>
+        <name>heise online</name><uri>https://www.heise.de</uri>
+    </author>
+
+    <link rel="self" type="application/atom+xml" href="https://www.heise.de/rss/heise-top-atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://www.heise.de/"/>
+    <rights>Erfundene Testdaten</rights>
+
+    <entry>
+        <title type="html"><![CDATA[Beispielstadt stellt Fahrpläne als offene Daten bereit]]></title>
+        <id>http://heise.de/-9000001</id>
+        <updated>2026-06-24T09:56:00+02:00</updated>
+        <published>2026-06-24T09:56:00+02:00</published>
+        <link href="https://www.heise.de/news/beispiel-Beispielstadt-stellt-Fahrplaene-als-offene-Daten-bereit-9000001.html?wt_mc=rss.red.ho.top-news.atom.beitrag.beitrag"/>
+
+        <summary type="html"><![CDATA[Die Verkehrsbetriebe von Beispielstadt veröffentlichen ihre Fahrpläne künftig als offene Daten. Entwickler können sie ohne Anmeldung abrufen.]]></summary>
+        <content type="html"><![CDATA[<p><a href="https://www.heise.de/news/beispiel-Beispielstadt-stellt-Fahrplaene-als-offene-Daten-bereit-9000001.html?wt_mc=rss.red.ho.top-news.atom.beitrag.beitrag"><img src="https://www.heise.de/scale/geometry/450/q80//imgs/18/9/0/0/0/0/0/1/beispiel-fahrplan-offene-daten-0000000000000001.png" class="webfeedsFeaturedVisual" alt="Ein Fahrplan an einer Haltestelle" /></a></p><p>Die Verkehrsbetriebe von Beispielstadt veröffentlichen ihre Fahrpläne künftig als offene Daten. Entwickler können sie ohne Anmeldung abrufen.</p>]]></content>
+    </entry>
+<entry>
+        <title type="html"><![CDATA[Freies Textprogramm Beispielschreiber erscheint in Version 5]]></title>
+        <id>http://heise.de/-9000002</id>
+        <updated>2026-06-23T18:14:00+02:00</updated>
+        <published>2026-06-23T18:14:00+02:00</published>
+        <link href="https://www.heise.de/news/beispiel-Freies-Textprogramm-Beispielschreiber-erscheint-in-Version-5-9000002.html?wt_mc=rss.red.ho.top-news.atom.beitrag.beitrag"/>
+
+        <summary type="html"><![CDATA[Die neue Fassung des freien Textprogramms Beispielschreiber startet schneller und bringt eine überarbeitete Rechtschreibprüfung mit.]]></summary>
+        <content type="html"><![CDATA[<p><a href="https://www.heise.de/news/beispiel-Freies-Textprogramm-Beispielschreiber-erscheint-in-Version-5-9000002.html?wt_mc=rss.red.ho.top-news.atom.beitrag.beitrag"><img src="https://www.heise.de/scale/geometry/450/q80//imgs/18/9/0/0/0/0/0/2/beispiel-textprogramm-0000000000000002.jpeg" class="webfeedsFeaturedVisual" alt="Bildschirm mit einem geöffneten Textdokument" /></a></p><p>Die neue Fassung des freien Textprogramms Beispielschreiber startet schneller und bringt eine überarbeitete Rechtschreibprüfung mit.</p>]]></content>
+    </entry>
+<entry>
+        <title type="html"><![CDATA[Schulen in Musterkreis bekommen Glasfaser bis ins Klassenzimmer]]></title>
+        <id>http://heise.de/-9000003</id>
+        <updated>2026-06-23T17:23:00+02:00</updated>
+        <published>2026-06-23T17:23:00+02:00</published>
+        <link href="https://www.heise.de/news/beispiel-Schulen-in-Musterkreis-bekommen-Glasfaser-bis-ins-Klassenzimmer-9000003.html?wt_mc=rss.red.ho.top-news.atom.beitrag.beitrag"/>
+
+        <summary type="html"><![CDATA[Bis zum Herbst sollen alle 40 Schulen im Musterkreis einen Glasfaseranschluss erhalten.]]></summary>
+        <content type="html"><![CDATA[<p><a href="https://www.heise.de/news/beispiel-Schulen-in-Musterkreis-bekommen-Glasfaser-bis-ins-Klassenzimmer-9000003.html?wt_mc=rss.red.ho.top-news.atom.beitrag.beitrag"><img src="https://www.heise.de/scale/geometry/450/q80//imgs/18/9/0/0/0/0/0/3/beispiel-glasfaser-schule-0000000000000003.jpeg" class="webfeedsFeaturedVisual" alt="Ein aufgerolltes Glasfaserkabel" /></a></p><p>Bis zum Herbst sollen alle 40 Schulen im Musterkreis einen Glasfaseranschluss erhalten.</p>]]></content>
+    </entry>
+</feed>

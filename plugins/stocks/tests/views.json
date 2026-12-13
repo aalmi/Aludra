@@ -1,0 +1,30 @@
+{
+  "settings": {
+    "key": true,
+    "symbols": [
+      {
+        "value": "NRDL",
+        "label": "Nordlicht Energie"
+      }
+    ]
+  },
+  "views": [
+    {
+      "name": "card"
+    },
+    {
+      "name": "large",
+      "open": true
+    },
+    {
+      "name": "large-controls",
+      "open": true,
+      "controls": true
+    },
+    {
+      "name": "large-failing",
+      "data": "failing",
+      "open": true
+    }
+  ]
+}

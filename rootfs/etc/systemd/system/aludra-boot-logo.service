@@ -1,0 +1,38 @@
+# The logo on the screen from the first moment of systemd until the display draws the same logo
+# (frame_service/system/start_logo.py). Without the boot loader or the command
+# line of the kernel: at once into the framebuffer of the firmware, again into the one of the
+# graphics driver when that replaces it. Ordered before nothing, so that it holds nothing up.
+# While it looks out for the driver (at most FOLLOW_S) it counts as started already.
+[Unit]
+Description=Aludra: logo from the start
+DefaultDependencies=no
+# No framebuffer there, and no console to switch.
+ConditionVirtualization=!container
+# Not stopped at shutdown (no Conflicts=shutdown.target): the logo stays to the end. Stopped only
+# when another target is isolated, the rescue shell: then the console shows text again.
+
+[Service]
+Type=exec
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -S -m frame_service.system.start_logo show
+ExecStop=/usr/bin/python3 -S -m frame_service.system.start_logo console
+WorkingDirectory=/usr/local/lib/aludra/service
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Root, for the framebuffer and the console. Nothing else.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+# KDSETMODE on the console in front (tty0).
+CapabilityBoundingSet=CAP_SYS_TTY_CONFIG
+# Of the devices only framebuffers and the console in front.
+DevicePolicy=closed
+DeviceAllow=char-fb rw
+DeviceAllow=/dev/tty0 rw
+SystemCallArchitectures=native
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=sysinit.target

@@ -1,0 +1,77 @@
+{
+ "news": [
+  {
+   "title": "Stadtbibliothek öffnet künftig auch am Sonntag",
+   "date": "2026-06-24T09:01:33.706+02:00",
+   "teaserImage": {
+    "copyright": "Beispielagentur",
+    "alttext": "Ein Lesesaal mit langen Tischen und Leselampen",
+    "imageVariants": {
+     "16x9-256": "https://images.tagesschau.de/image/beispiel-0001/AAAAbeispiel/AAAA0256/16x9-256.jpg",
+     "16x9-384": "https://images.tagesschau.de/image/beispiel-0001/AAAAbeispiel/AAAA0384/16x9-384.jpg",
+     "16x9-512": "https://images.tagesschau.de/image/beispiel-0001/AAAAbeispiel/AAAA0512/16x9-512.jpg",
+     "16x9-640": "https://images.tagesschau.de/image/beispiel-0001/AAAAbeispiel/AAAA0640/16x9-640.jpg",
+     "16x9-960": "https://images.tagesschau.de/image/beispiel-0001/AAAAbeispiel/AAAA0960/16x9-960.jpg",
+     "16x9-1280": "https://images.tagesschau.de/image/beispiel-0001/AAAAbeispiel/AAAA1280/16x9-1280.jpg",
+     "16x9-1920": "https://images.tagesschau.de/image/beispiel-0001/AAAAbeispiel/AAAA1920/16x9-1920.jpg"
+    },
+    "type": "image"
+   },
+   "topline": "Nach dem Probejahr",
+   "firstSentence": "Der Lesesaal der Beispielstädter Bibliothek bleibt nach einem Probejahr an allen sieben Tagen geöffnet.",
+   "shareURL": "https://www.tagesschau.de/inland/gesellschaft/beispiel-bibliothek-sonntag-100.html",
+   "ressort": "inland",
+   "breakingNews": false,
+   "type": "story"
+  },
+  {
+   "title": "Neue Fähre verbindet die beiden Ufer im Zehn-Minuten-Takt",
+   "date": "2026-06-24T08:31:12.445+02:00",
+   "teaserImage": {
+    "copyright": "Beispielagentur",
+    "alttext": "Eine Fähre legt an einem Anleger an.",
+    "imageVariants": {
+     "16x9-256": "https://images.tagesschau.de/image/beispiel-0002/AAAAbeispiel/AAAA0256/16x9-256.jpg",
+     "16x9-384": "https://images.tagesschau.de/image/beispiel-0002/AAAAbeispiel/AAAA0384/16x9-384.jpg",
+     "16x9-512": "https://images.tagesschau.de/image/beispiel-0002/AAAAbeispiel/AAAA0512/16x9-512.jpg",
+     "16x9-640": "https://images.tagesschau.de/image/beispiel-0002/AAAAbeispiel/AAAA0640/16x9-640.jpg",
+     "16x9-960": "https://images.tagesschau.de/image/beispiel-0002/AAAAbeispiel/AAAA0960/16x9-960.jpg",
+     "16x9-1280": "https://images.tagesschau.de/image/beispiel-0002/AAAAbeispiel/AAAA1280/16x9-1280.jpg",
+     "16x9-1920": "https://images.tagesschau.de/image/beispiel-0002/AAAAbeispiel/AAAA1920/16x9-1920.jpg"
+    },
+    "type": "image"
+   },
+   "topline": "Elektrisch über den Fluss",
+   "firstSentence": "Das elektrisch angetriebene Schiff nimmt bis zu 120 Fahrgäste und 40 Fahrräder mit.",
+   "shareURL": "https://www.tagesschau.de/wirtschaft/unternehmen/beispiel-faehre-takt-100.html",
+   "ressort": "wirtschaft",
+   "breakingNews": false,
+   "type": "story"
+  },
+  {
+   "title": "Sonne, Wolken, Wind und Aussichten",
+   "date": "2026-06-24T07:09:07.381+02:00",
+   "teaserImage": {
+    "copyright": "Beispielagentur",
+    "alttext": "teaserbild",
+    "imageVariants": {
+     "16x9-256": "https://images.tagesschau.de/image/beispiel-0003/AAAAbeispiel/AAAA0256/16x9-256.jpg",
+     "16x9-384": "https://images.tagesschau.de/image/beispiel-0003/AAAAbeispiel/AAAA0384/16x9-384.jpg",
+     "16x9-512": "https://images.tagesschau.de/image/beispiel-0003/AAAAbeispiel/AAAA0512/16x9-512.jpg",
+     "16x9-640": "https://images.tagesschau.de/image/beispiel-0003/AAAAbeispiel/AAAA0640/16x9-640.jpg",
+     "16x9-960": "https://images.tagesschau.de/image/beispiel-0003/AAAAbeispiel/AAAA0960/16x9-960.jpg",
+     "16x9-1280": "https://images.tagesschau.de/image/beispiel-0003/AAAAbeispiel/AAAA1280/16x9-1280.jpg",
+     "16x9-1920": "https://images.tagesschau.de/image/beispiel-0003/AAAAbeispiel/AAAA1920/16x9-1920.jpg"
+    },
+    "type": "image"
+   },
+   "topline": "Wettervorhersage Beispielland",
+   "firstSentence": "Am Donnerstag ist es meist sonnig, nur an der Küste ziehen einzelne Wolken durch.",
+   "shareURL": "https://www.tagesschau.de/wetter/beispiel-wettervorhersage-100.html",
+   "breakingNews": false,
+   "type": "story"
+  }
+ ],
+ "regional": [],
+ "type": "news"
+}

@@ -1,0 +1,20 @@
+<section class="block speed" aria-labelledby="speed-title">
+  <div class="block-head reveal">
+    <h2 id="speed-title">{{ speed.title }}</h2>
+    <p>{{ speed.text }}</p>
+  </div>
+  <dl class="stats reveal">
+    <div class="stat stat-lead">
+      <dt class="stat-label">{{ speed.fps_label }}</dt>
+      <dd class="stat-number"><span data-count="{{ site.fps }}" data-locale="{{ meta.locale }}">{{ speed.fps }}</span></dd>
+    </div>
+    <div class="stat">
+      <dt class="stat-label">{{ speed.memory_label }}</dt>
+      <dd class="stat-number">{{ speed.memory }}</dd>
+    </div>
+    <div class="stat">
+      <dt class="stat-label">{{ speed.idle_label }}</dt>
+      <dd class="stat-number">{{ speed.idle }}</dd>
+    </div>
+  </dl>
+</section>

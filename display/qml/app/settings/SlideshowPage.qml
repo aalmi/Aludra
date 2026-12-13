@@ -1,0 +1,119 @@
+import QtQuick
+import Frame
+
+// Section "Diashow": how long a photo stays, the order, the change, the fit and the caption.
+SettingsPage {
+    id: root
+
+    readonly property var stored: host.serviceState.slideshow
+    readonly property Edits edits: host.edits
+    // The steps of the slider, in seconds.
+    readonly property list<int> durations: [5, 10, 15, 30, 60, 120, 300, 600, 1800, 3600]
+    readonly property int interval: edits.coreValue("interval_s", stored.interval_s ?? 10)
+    readonly property alias durationRow: durationRow
+
+    // The step of the slider for a duration that need not be one of the steps: the closest, of
+    // two equally close the shorter (as the page for the phone, remote/page/js/pages/slideshow.js).
+    function durationStep(seconds: int): int {
+        let closest = 0;
+        durations.forEach((duration, index) => {
+            if (Math.abs(duration - seconds) < Math.abs(durations[closest] - seconds))
+                closest = index;
+        });
+        return closest;
+    }
+
+    function flip(key: string, stored: bool) {
+        edits.change({
+            [key]: !edits.coreValue(key, stored)
+        });
+    }
+
+    title: Texts.sectionSlideshow
+
+    ListGroup {
+        width: parent.width
+
+        ListRow {
+            title: Texts.durationPerPhoto
+            value: Texts.duration(root.interval)
+            tappable: false
+        }
+
+        SliderRow {
+            id: durationRow
+
+            steps: root.durations.length
+            position: root.durationStep(root.interval)
+            lowText: Texts.durationShortest
+            highText: Texts.durationLongest
+            onMoved: position => root.edits.change({
+                    "interval_s": root.durations[position]
+                })
+        }
+    }
+
+    ListGroup {
+        width: parent.width
+
+        SwitchRow {
+            objectName: "shuffle"
+            title: Texts.shuffle
+            on: root.edits.coreValue("shuffle", root.stored.shuffle ?? false) === true
+            onTapped: root.flip("shuffle", root.stored.shuffle ?? false)
+        }
+
+        SwitchRow {
+            objectName: "transition"
+            title: Texts.crossfade
+            on: root.edits.coreValue("transition", root.stored.transition ?? true) === true
+            onTapped: root.flip("transition", root.stored.transition ?? true)
+        }
+    }
+
+    ListGroup {
+        width: parent.width
+
+        SwitchRow {
+            objectName: "fit"
+            title: Texts.fillScreen
+            on: root.edits.coreValue("fit", root.stored.fit) === "cover"
+            onTapped: root.edits.change({
+                "fit": on ? "contain" : "cover"
+            })
+        }
+    }
+
+    ListNote {
+        width: parent.width
+        text: Texts.fillScreenHint
+    }
+
+    ListGroup {
+        width: parent.width
+
+        SwitchRow {
+            objectName: "caption"
+            title: Texts.caption
+            on: root.edits.coreValue("caption", root.stored.caption ?? true) === true
+            onTapped: root.flip("caption", root.stored.caption ?? true)
+        }
+    }
+
+    ListNote {
+        width: parent.width
+        text: Texts.captionHint
+    }
+
+    ListGroup {
+        width: parent.width
+
+        ListRow {
+            objectName: "placeNames"
+            title: Texts.placeNames
+            value: root.edits.coreValue("place_names", root.stored.place_names?.enabled ?? true) === true ? Texts.on : Texts.off
+            chevron: true
+            onTapped: root.host.push("PlaceNamesPage")
+        }
+    }
+}

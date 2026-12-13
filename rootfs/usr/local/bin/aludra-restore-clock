@@ -1,0 +1,17 @@
+#!/bin/sh
+# Hands the time the service keeps on the data area (the clock stamp, frame_service/system/
+# clock_stamp.py) to systemd-timesyncd before it starts: timesyncd sets the clock no earlier than
+# the modification time of its own file, which lies in memory (/var) on the device and is gone
+# after a restart. Only a stamp newer than that file counts. Started by the drop-in of
+# systemd-timesyncd.service, whose start does not wait on its result.
+STAMP=/srv/aludra/clock
+CLOCK=/var/lib/systemd/timesync/clock
+
+[ -f "$STAMP" ] || exit 0
+[ ! -e "$CLOCK" ] || [ "$STAMP" -nt "$CLOCK" ] || exit 0
+mkdir -p "${CLOCK%/*}" || exit 1
+# touch -r makes the file if it is missing and gives it the times of the stamp.
+touch -r "$STAMP" "$CLOCK" || exit 1
+# timesyncd updates its file later under its own user: the owner of its folder.
+chown --reference="${CLOCK%/*}" "$CLOCK" || echo "aludra-restore-clock: $CLOCK keeps its owner" >&2
+echo "aludra-restore-clock: the clock starts no earlier than $(date -r "$STAMP" '+%Y-%m-%d %H:%M')"

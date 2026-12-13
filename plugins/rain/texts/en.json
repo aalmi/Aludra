@@ -1,0 +1,23 @@
+{
+  "title": "Rain radar",
+  "dry": "Dry for the next hour",
+  "lasting": "Rain for the next hour",
+  "outdated": "There is no current rain forecast right now.",
+  "comingIn": {"one": "Rain in {count} minute", "other": "Rain in {count} minutes"},
+  "endingIn": {"one": "Rain stops in {count} minute", "other": "Rain stops in {count} minutes"},
+  "strengths": {
+    "light": "Light rain",
+    "moderate": "Moderate rain",
+    "heavy": "Heavy rain"
+  },
+  "moderateMark": "moderate",
+  "heavyMark": "heavy",
+  "from": "from {time}",
+  "until": "until {time}",
+  "between": "{start} to {end}",
+  "peak": "up to {value} mm/h",
+  "separator": " · ",
+  "modelNote": "From a weather model in 15-minute steps, not from radar.",
+  "creditRadar": "Data: Deutscher Wetterdienst (CC BY 4.0), radar values processed · via Bright Sky",
+  "creditModel": "Weather data: Open-Meteo.com (CC BY 4.0)"
+}

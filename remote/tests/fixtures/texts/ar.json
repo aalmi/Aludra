@@ -1,0 +1,23 @@
+{
+  "meta": {"direction": "rtl", "numbering": "arab", "plural": "arabic", "clock": "24"},
+  "settings": "الإعدادات",
+  "sectionPhotos": "الصور",
+  "sectionSlideshow": "عرض الشرائح",
+  "sectionDisplay": "الشاشة والسطوع",
+  "sectionWidgets": "الأدوات",
+  "sectionWifi": "الشبكة اللاسلكية",
+  "sectionGeneral": "عام",
+  "photosTotal": "الإجمالي",
+  "photoCount": {
+    "zero": "لا صور",
+    "one": "صورة واحدة",
+    "two": "صورتان",
+    "few": "{count} صور",
+    "many": "{count} صورة",
+    "other": "{count} صورة"
+  },
+  "language": "اللغة",
+  "dateAndTime": "التاريخ والوقت",
+  "dateAndClock": "{date}، الساعة {time}",
+  "connecting": "جارٍ الاتصال بـ {network} …"
+}

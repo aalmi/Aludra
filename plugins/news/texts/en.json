@@ -1,0 +1,28 @@
+{
+  "breaking": "Breaking news",
+  "next": "Next story",
+  "noItems": "There are no stories in this category right now.",
+  "categories": {
+    "headlines": "Headlines",
+    "world": "World",
+    "business": "Business",
+    "tech": "Tech",
+    "sports": "Sport",
+    "science": "Science",
+    "regional": "Regional"
+  },
+  "credit": "Photo: {name}",
+  "sourceWithSite": "{source} ({site})",
+  "position": "Story {position} of {count}",
+  "listSeparator": ", ",
+  "sourceLabel": "{source}, {section}",
+  "sourceNote": "{language}. {terms}",
+  "languages": {
+    "de": "German",
+    "en": "English",
+    "es": "Spanish",
+    "it": "Italian",
+    "fr": "French",
+    "ar": "Arabic"
+  }
+}

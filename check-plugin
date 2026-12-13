@@ -1,0 +1,133 @@
+#!/usr/bin/env -S python3 -B
+"""Checks one plugin and shows it, without the tablet (docs/plugins.md).
+
+Usage: ./check-plugin <id> [--online] [--no-display]
+
+The plugin lies in plugins/<id>/. Everything is taken from that folder. Nothing has to be
+entered anywhere else. Steps:
+
+  description   plugin.json holds up, the files it promises are there, and every file over
+                100 kB that is no code has an entry under `licenses`. Prints what the plugin
+                declares (uses, how it is fetched, revealed secrets, area, licences, where the
+                settings list it)
+  data part     source.py runs once in the real starter of the service (own process, limits,
+                only the declared hosts) with the request of tests/request.json or the defaults.
+                Without --online it can reach no host, so no source is asked
+  unit tests    plugins/<id>/tests/test_*.py
+  display       qmlformat, qmllint, plugins/<id>/tests/tst_*.qml, the layout of every view in
+                landscape and portrait (texts at least 10, touch areas at least 44, nothing
+                leaves its card), and pictures of every view and of the generated settings
+                page in both shapes. Needs Qt 6.8 or Docker (the tools container)
+  remote page   pictures of the settings page that the page for phone and computer generates
+                for the plugin, at phone and at desktop size. Needs Node.js and Chrome. Left
+                out with a note where they are missing
+
+The views are the ones of plugins/<id>/tests/views.json (default: card and large view) with
+the example data of plugins/<id>/tests/data/. The pictures land in
+display/build/plugin-check/<id>/shots/ (tablet) and display/build/plugin-check/<id>/remote/.
+"""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+from tests.lib import plugin_check
+from tests.lib.runner import EXIT_MISSING_TOOL
+from tests.static.files import REPO
+
+DISPLAY_CHECK = "display/tools/plugin-check.sh"
+REMOTE_SHOTS = "remote.tools.plugin_shots"
+PICTURES = "display/build/plugin-check"
+
+
+def parse_arguments() -> argparse.Namespace:
+    """Read the command line."""
+    parser = argparse.ArgumentParser(
+        prog="./check-plugin",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        usage=argparse.SUPPRESS,
+    )
+    parser.add_argument("id", help="name of the folder in plugins/")
+    parser.add_argument("--online", action="store_true", help="let the data part ask its source")
+    parser.add_argument("--no-display", action="store_true", help="leave out what draws")
+    return parser.parse_args()
+
+
+def step(name: str) -> None:
+    """Print the heading of a step."""
+    print(f"== {name}", flush=True)
+
+
+def report(name: str, findings: plugin_check.Findings) -> bool:
+    """Print what a step found. Return whether it passed."""
+    step(name)
+    print("\n".join([*findings.lines, f"{name}: {'FAILED' if findings.failed else 'ok'}"]))
+    return not findings.failed
+
+
+def run_unit_tests(directory: Path) -> bool:
+    """Run the tests of the data part, if there are any."""
+    step("unit tests")
+    if not list(directory.glob("tests/test_*.py")):
+        print("  none (no tests/test_*.py)\nunit tests: ok")
+        return True
+    command = [sys.executable, "-B", "-m", "tests.lib.runner", "unit"]
+    command += ["--only", f"plugins/{directory.name}/"]
+    passed = subprocess.run(command, cwd=REPO, check=False).returncode == 0
+    print(f"unit tests: {'ok' if passed else 'FAILED'}")
+    return passed
+
+
+def run_display(identifier: str) -> bool:
+    """Run the checks that draw. They start themselves in the tools container where needed."""
+    step("display")
+    status = subprocess.run([str(REPO / DISPLAY_CHECK), identifier], cwd=REPO, check=False)
+    if status.returncode == EXIT_MISSING_TOOL:
+        print("display: not run, it needs Qt 6.8 or Docker (see above)")
+        return False
+    print(f"display: {'ok' if status.returncode == 0 else 'FAILED'}")
+    return status.returncode == 0
+
+
+def run_remote(identifier: str) -> bool:
+    """Take the pictures of the plugin's settings page on the page for phone and computer."""
+    step("remote page")
+    out = REPO / PICTURES / identifier / "remote"
+    command = [sys.executable, "-B", "-m", REMOTE_SHOTS, identifier, "--out", str(out)]
+    status = subprocess.run(command, cwd=REPO, check=False).returncode
+    if status == EXIT_MISSING_TOOL:
+        print("remote page: left out (see above)")
+        return True
+    print(f"remote page: {'ok' if status == 0 else 'FAILED'}")
+    return status == 0
+
+
+def main() -> int:
+    """Run the steps one after the other and return 0 if all of them passed."""
+    options = parse_arguments()
+    directory = REPO / "plugins" / options.id
+    if not directory.is_dir():
+        print(f"error: there is no folder plugins/{options.id}")
+        return 1
+    manifest, findings = plugin_check.check_description(directory)
+    failed = [] if report("description", findings) else ["description"]
+    if manifest is None:
+        print("\nFAILED: description (the other steps need a valid plugin.json)")
+        return 1
+    data = plugin_check.check_data_part(directory, manifest, options.online)
+    failed += [] if report("data part", data) else ["data part"]
+    failed += [] if run_unit_tests(directory) else ["unit tests"]
+    if not options.no_display:
+        failed += [] if run_display(options.id) else ["display"]
+        failed += [] if run_remote(options.id) else ["remote page"]
+        print(f"\nPictures: {PICTURES}/{options.id}/shots/ and {PICTURES}/{options.id}/remote/")
+    print("FAILED: " + ", ".join(failed) if failed else f"Plugin {options.id}: all checks passed.")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,14 @@
+{
+  "views": [
+    {"name": "card"},
+    {"name": "card-raining", "data": "raining"},
+    {"name": "card-lasting", "data": "lasting"},
+    {"name": "card-dry", "data": "dry", "settings": {"only_rain": false}},
+    {"name": "card-fallback", "data": "fallback"},
+    {"name": "large", "open": true},
+    {"name": "large-controls", "open": true, "controls": true},
+    {"name": "large-raining", "data": "raining", "open": true},
+    {"name": "large-dry", "data": "dry", "open": true, "settings": {"only_rain": false}},
+    {"name": "large-fallback", "data": "fallback", "open": true}
+  ]
+}

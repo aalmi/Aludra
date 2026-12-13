@@ -1,0 +1,76 @@
+{
+  "title": "Compteur de jours",
+  "marksTitle": "Prochains chiffres ronds",
+  "today": "Aujourd’hui",
+  "tomorrow": "Demain",
+  "yesterday": "Hier",
+  "leadUntil": "Dans",
+  "leadSince": "Depuis",
+  "leadAgo": "Il y a",
+  "units": {
+    "days": {
+      "one": "jour",
+      "other": "jours"
+    },
+    "weeks": {
+      "one": "semaine",
+      "other": "semaines"
+    },
+    "months": {
+      "one": "mois",
+      "other": "mois"
+    },
+    "years": {
+      "one": "an",
+      "other": "ans"
+    }
+  },
+  "daysAfterLead": {
+    "one": "jour",
+    "other": "jours"
+  },
+  "amounts": {
+    "days": {
+      "one": "{count} jour",
+      "other": "{count} jours"
+    },
+    "weeks": {
+      "one": "{count} semaine",
+      "other": "{count} semaines"
+    },
+    "months": {
+      "one": "{count} mois",
+      "other": "{count} mois"
+    },
+    "years": {
+      "one": "{count} an",
+      "other": "{count} ans"
+    }
+  },
+  "inDays": {
+    "one": "dans {count} jour",
+    "other": "dans {count} jours"
+  },
+  "inDaysLead": {
+    "one": "Dans {count} jour",
+    "other": "Dans {count} jours"
+  },
+  "daysAgo": {
+    "one": "il y a {count} jour",
+    "other": "il y a {count} jours"
+  },
+  "marks": {
+    "days": {
+      "one": "{name} : {count} jour",
+      "other": "{name} : {count} jours"
+    },
+    "years": {
+      "one": "{name} : {count} an",
+      "other": "{name} : {count} ans"
+    }
+  },
+  "weekdayAndDate": "{weekday} {date}",
+  "shownRange": "{first}–{last} sur {count}",
+  "separator": " · ",
+  "listSeparator": ", "
+}

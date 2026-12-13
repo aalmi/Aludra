@@ -1,0 +1,12 @@
+{
+  "id": "throwing",
+  "name": {"de": "Wirft", "en": "Throws"},
+  "version": "1.0.0",
+  "api": 1,
+  "regions": [],
+  "network": [],
+  "uses": [],
+  "detail": false,
+  "settings": [],
+  "shipped": false
+}

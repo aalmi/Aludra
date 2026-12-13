@@ -1,0 +1,192 @@
+{
+  "id": "nightsky",
+  "name": {
+    "de": "Nachthimmel",
+    "en": "Night sky",
+    "es": "Cielo nocturno",
+    "it": "Cielo notturno",
+    "fr": "Ciel nocturne",
+    "ar": "سماء الليل"
+  },
+  "summary": {
+    "de": "Polarlicht und Sternschnuppen: meldet sich nur an Abenden, an denen sich der Blick nach draußen lohnt.",
+    "en": "Aurora and shooting stars. Only appears on evenings when it is worth looking outside.",
+    "es": "Auroras polares y estrellas fugaces: solo avisa las noches en que merece la pena mirar afuera.",
+    "it": "Aurora polare e stelle cadenti: si fa vivo solo le sere in cui vale la pena guardare fuori.",
+    "fr": "Aurores polaires et étoiles filantes : ne se manifeste que les soirs où il vaut la peine de regarder dehors.",
+    "ar": "الشفق القطبي والشهب: لا تظهر إلا في الأمسيات التي تستحق النظر فيها إلى الخارج."
+  },
+  "icon": {
+    "path": "M10 4l1.9 5.6L17.5 11.5l-5.6 1.9L10 19l-1.9-5.6L2.5 11.5l5.6-1.9zM18.5 3.5v4M16.5 5.5h4M19 16.5v3M17.5 18h3",
+    "color": "#5e5ce6"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 3600,
+  "min_gap_s": 600,
+  "category": "time_weather",
+  "regions": [],
+  "network": ["services.swpc.noaa.gov", "api.open-meteo.com"],
+  "network_optional": true,
+  "uses": ["place", "night", "attention"],
+  "detail": true,
+  "credits": [
+    {
+      "what": {
+        "de": "Kp-Vorhersage für das Polarlicht",
+        "en": "Kp forecast for the aurora",
+        "es": "Previsión Kp de la aurora polar",
+        "it": "Previsione Kp per l’aurora polare",
+        "fr": "Prévision Kp pour les aurores polaires",
+        "ar": "توقعات Kp للشفق القطبي"
+      },
+      "source": "NOAA Space Weather Prediction Center",
+      "licence": "gemeinfrei",
+      "url": "https://www.swpc.noaa.gov/"
+    },
+    {
+      "what": {
+        "de": "Bewölkung der Nacht",
+        "en": "Cloud cover at night",
+        "es": "Nubosidad nocturna",
+        "it": "Nuvolosità notturna",
+        "fr": "Nébulosité de la nuit",
+        "ar": "الغيوم ليلًا"
+      },
+      "source": "Open-Meteo.com",
+      "licence": "CC BY 4.0",
+      "url": "https://open-meteo.com/"
+    }
+  ],
+  "settings": [
+    {
+      "key": "meteors",
+      "type": "switch",
+      "label": {
+        "de": "Sternschnuppen",
+        "en": "Shooting stars",
+        "es": "Estrellas fugaces",
+        "it": "Stelle cadenti",
+        "fr": "Étoiles filantes",
+        "ar": "الشهب"
+      },
+      "default": true,
+      "hint": {
+        "de": "Meldet die Nächte um den Höhepunkt eines großen Sternschnuppenstroms, wenn Himmel und Mond mitspielen.",
+        "en": "Points out the nights around the peak of a major meteor shower when the sky and the moon allow.",
+        "es": "Avisa de las noches en torno al máximo de una gran lluvia de estrellas, si el cielo y la luna acompañan.",
+        "it": "Segnala le notti intorno al picco di un grande sciame meteorico, se cielo e luna lo permettono.",
+        "fr": "Signale les nuits autour du pic d’un grand essaim d’étoiles filantes, si le ciel et la lune le permettent.",
+        "ar": "تنبّه إلى الليالي حول ذروة زخة شهب كبيرة، إذا سمحت السماء والقمر."
+      }
+    },
+    {
+      "key": "aurora",
+      "type": "switch",
+      "label": {
+        "de": "Polarlicht",
+        "en": "Aurora",
+        "es": "Aurora polar",
+        "it": "Aurora polare",
+        "fr": "Aurores polaires",
+        "ar": "الشفق القطبي"
+      },
+      "default": true,
+      "hint": {
+        "de": "Fragt dafür stündlich die Vorhersage der NOAA ab.",
+        "en": "Checks the NOAA forecast every hour.",
+        "es": "Para ello consulta cada hora la previsión de la NOAA.",
+        "it": "Per questo consulta ogni ora la previsione della NOAA.",
+        "fr": "Consulte pour cela la prévision de la NOAA toutes les heures.",
+        "ar": "تجلب لذلك توقعات NOAA كل ساعة."
+      }
+    },
+    {
+      "key": "sensitivity",
+      "type": "choice",
+      "label": {
+        "de": "Empfindlichkeit für Polarlicht",
+        "en": "Aurora sensitivity",
+        "es": "Sensibilidad a la aurora polar",
+        "it": "Sensibilità per l’aurora polare",
+        "fr": "Sensibilité aux aurores",
+        "ar": "حساسية الشفق القطبي"
+      },
+      "options": [
+        {
+          "value": "cautious",
+          "label": {
+            "de": "Vorsichtig",
+            "en": "Cautious",
+            "es": "Prudente",
+            "it": "Prudente",
+            "fr": "Prudente",
+            "ar": "حذرة"
+          }
+        },
+        {
+          "value": "normal",
+          "label": {
+            "de": "Normal",
+            "en": "Normal",
+            "es": "Normal",
+            "it": "Normale",
+            "fr": "Normale",
+            "ar": "عادية"
+          }
+        },
+        {
+          "value": "early",
+          "label": {
+            "de": "Früh",
+            "en": "Early",
+            "es": "Temprana",
+            "it": "Anticipata",
+            "fr": "Précoce",
+            "ar": "مبكرة"
+          }
+        }
+      ],
+      "default": "normal",
+      "hint": {
+        "de": "Vorsichtig meldet seltener und fast nie umsonst, früh öfter und manchmal vergeblich.",
+        "en": "“Cautious” gives fewer alerts and almost no false alarms, “Early” more alerts and some false alarms.",
+        "es": "«Prudente» avisa menos y casi nunca en vano. «Temprana» avisa más y a veces en vano.",
+        "it": "«Prudente» segnala meno spesso e quasi mai a vuoto, «Anticipata» più spesso e a volte invano.",
+        "fr": "Prudente signale moins souvent et presque jamais pour rien, précoce plus souvent et parfois en vain.",
+        "ar": "الحذرة تنبّه أقل ولا تخطئ تقريبًا، والمبكرة تنبّه أكثر وقد تخطئ أحيانًا."
+      }
+    },
+    {
+      "key": "clouds",
+      "type": "switch",
+      "label": {
+        "de": "Bei bedecktem Himmel nicht melden",
+        "en": "Skip overcast nights",
+        "es": "No avisar con cielo cubierto",
+        "it": "Non segnalare con cielo coperto",
+        "fr": "Ne pas signaler par ciel couvert",
+        "ar": "عدم التنبيه حين تكون السماء ملبّدة"
+      },
+      "default": true,
+      "hint": {
+        "de": "Fragt dafür die Bewölkung der Nacht bei Open-Meteo ab, aber nur, wenn etwas zu melden wäre.",
+        "en": "Checks the night’s cloud cover with Open-Meteo, but only when there is something to point out.",
+        "es": "Para ello consulta la nubosidad nocturna en Open-Meteo, pero solo cuando haya algo que avisar.",
+        "it": "Per questo chiede a Open-Meteo la nuvolosità della notte, ma solo se c’è qualcosa da segnalare.",
+        "fr": "Consulte pour cela la nébulosité de la nuit chez Open-Meteo, mais seulement s’il y a quelque chose à signaler.",
+        "ar": "تسأل لذلك Open-Meteo عن غيوم الليل، ولكن فقط حين يوجد ما يستحق التنبيه."
+      }
+    }
+  ],
+  "messages": {
+    "place": {
+      "de": "Für Polarlicht und Sternschnuppen in den Einstellungen einen Ort wählen.",
+      "en": "Choose a place for aurora and shooting stars in Settings.",
+      "es": "Para auroras polares y estrellas fugaces, elige una ubicación en los ajustes.",
+      "it": "Per aurora polare e stelle cadenti, scegli un luogo nelle impostazioni.",
+      "fr": "Choisir un lieu dans les réglages pour les aurores et les étoiles filantes.",
+      "ar": "للشفق القطبي والشهب اختر مكانًا في الإعدادات."
+    }
+  }
+}

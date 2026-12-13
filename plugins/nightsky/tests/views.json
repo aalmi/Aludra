@@ -1,0 +1,12 @@
+{
+  "views": [
+    {"name": "card"},
+    {"name": "card-aurora", "data": "aurora"},
+    {"name": "card-both", "data": "both"},
+    {"name": "large", "open": true},
+    {"name": "large-controls", "open": true, "controls": true},
+    {"name": "large-aurora", "data": "aurora", "open": true},
+    {"name": "large-both", "data": "both", "open": true},
+    {"name": "large-quiet", "data": "quiet", "open": true}
+  ]
+}

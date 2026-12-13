@@ -1,0 +1,7 @@
+{
+  "title": "Waste collection",
+  "unnamedKind": "Collection",
+  "loading": "Loading collection dates …",
+  "noDates": "No collection dates known.",
+  "address": "{street}, {place}"
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Encore",
+  "largeTitle": "D’ici là",
+  "today": "Aujourd’hui",
+  "days": {
+    "one": "jour",
+    "other": "jours"
+  },
+  "weeks": {
+    "one": "semaine",
+    "other": "semaines"
+  },
+  "daysCount": {
+    "one": "{count} jour",
+    "other": "{count} jours"
+  },
+  "weeksCount": {
+    "one": "{count} semaine",
+    "other": "{count} semaines"
+  },
+  "until": "avant {name}",
+  "yearLine": "Jour {day} sur {days}",
+  "units": {
+    "days": "Jours",
+    "weeks": "Semaines"
+  },
+  "dayNames": {
+    "new_year": "Jour de l’an",
+    "valentine": "Saint-Valentin",
+    "easter": "Pâques",
+    "may_day": "Fête du Travail",
+    "halloween": "Halloween",
+    "st_nicholas": "Saint-Nicolas",
+    "christmas_eve": "Réveillon de Noël",
+    "new_years_eve": "Saint-Sylvestre"
+  }
+}

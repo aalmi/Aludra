@@ -1,0 +1,275 @@
+# Daily security check, channel refresh and automatic security release.
+# The process is described in docs/updates.md.
+#
+# Runs once daily on main (never on pull requests):
+#   1. assess (read-only): compares the last released packages.txt against Debian trixie-security,
+#      checks the 7-day cadence (critical/exploited fixes go immediately) and checks whether a
+#      security update on beta is due for automatic promotion to stable after 3 days.
+#   2. refresh-and-promote (contents: write, no signing key): extends the 30-day expires date on
+#      stable.json and beta.json and promotes eligible security updates to stable.
+#   3. verify-security (read-only): updates only DEBIAN_SNAPSHOT in build/pins.env (asserting
+#      Aludra code is unchanged), runs ./check and build/vm-check.sh.
+#   4. publish-security (environment: release-security restricted to main, contents: write): builds
+#      PUBLIC=1 reproducibly, signs the bundle with UPDATE_SIGNING_KEY and UPDATE_SIGNING_CERT,
+#      publishes the GitHub Release and updates beta.json.
+#   5. stop-beta (workflow_dispatch action=stop, contents: write): stops a pending security update
+#      on Beta before the 3-day promotion to stable.
+#   6. notify (issues: write): informs the publisher on release, promotion or failure.
+name: security-updates
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "check (daily run) or stop (stop pending Beta security rollout)"
+        type: choice
+        options: [check, stop]
+        default: check
+      force:
+        description: "Build immediately even within the 7-day cadence"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-updates
+  cancel-in-progress: false
+
+jobs:
+  assess:
+    name: check Debian security updates and channels
+    if: ${{ github.event_name == 'schedule' || inputs.action == 'check' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      build_security: ${{ steps.check.outputs.build_security }}
+      promote_security: ${{ steps.check.outputs.promote_security }}
+      refresh_channels: ${{ steps.check.outputs.refresh_channels }}
+      snapshot: ${{ steps.check.outputs.snapshot }}
+      version: ${{ steps.check.outputs.version }}
+      tag: ${{ steps.check.outputs.tag }}
+      bundle_name: ${{ steps.check.outputs.bundle_name }}
+      reason: ${{ steps.check.outputs.reason }}
+      update_source: ${{ steps.check.outputs.update_source }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Assess Debian trixie-security and channel state
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
+          REPO: ${{ github.repository }}
+        run: |
+          bash build/release_github.sh fetch-channels out/channels
+          printf 'update_source=https://github.com/%s/releases/download/channels\n' "$REPO" >> "$GITHUB_OUTPUT"
+          if [ ! -f out/channels/packages.txt ]; then
+            echo "note: no released packages.txt yet, nothing to compare"
+            printf 'build_security=false\npromote_security=false\nrefresh_channels=false\nreason=no_release_yet\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          extra=()
+          [ "$FORCE" != "true" ] || extra+=(--force)
+          python3 -B build/release_security.py check \
+            --packages out/channels/packages.txt --channels-dir out/channels \
+            --github-output "$GITHUB_OUTPUT" "${extra[@]}"
+
+  refresh-and-promote:
+    name: refresh channels and promote eligible security Beta
+    needs: assess
+    if: ${{ needs.assess.outputs.refresh_channels == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Refresh channel expiry and auto-promote security update after 3 days
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROMOTE: ${{ needs.assess.outputs.promote_security }}
+        run: |
+          bash build/release_github.sh fetch-channels out/channels
+          if [ "$PROMOTE" = "true" ]; then
+            bundle_url=$(python3 -c 'import json; print(json.load(open("out/channels/beta.json"))["url"])')
+            bash build/release_github.sh verify-channel-bundle \
+              build/sealed/rootfs/usr/local/share/aludra/rauc "$bundle_url"
+            python3 -B build/release_channels.py promote --channels-dir out/channels --auto-security
+          fi
+          python3 -B build/release_channels.py refresh --channels-dir out/channels
+          bash build/release_github.sh upload-channels out/channels
+
+  verify-security:
+    name: verify Debian security update
+    needs: assess
+    if: ${{ needs.assess.outputs.build_security == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+
+      - name: Update only DEBIAN_SNAPSHOT and run checks and VM verification
+        env:
+          SNAPSHOT: ${{ needs.assess.outputs.snapshot }}
+          SYSTEM_VERSION: ${{ needs.assess.outputs.version }}
+          UPDATE_SOURCE: ${{ needs.assess.outputs.update_source }}
+        run: |
+          PUBLIC=1 bash build/check-update-keys.sh build/sealed/rootfs/usr/local/share/aludra/rauc
+          python3 -B build/release_security.py apply-snapshot --pins build/pins.env --snapshot "$SNAPSHOT"
+          changed=$(git diff --name-only)
+          [ "$changed" = "build/pins.env" ] || { echo "error: only build/pins.env may change, got: $changed" >&2; exit 1; }
+          python -m pip install "ruff==$(./check --pinned ruff)" "mypy==$(./check --pinned mypy)" \
+            "reuse[charset-normalizer]==$(./check --pinned reuse)"
+          npm ci --ignore-scripts --no-audit --no-fund
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends shellcheck ffmpeg rauc squashfs-tools faketime
+          ./check lint size secrets licences unit system build display
+          pw=$(openssl rand -hex 12)
+          ROOT_PW="$pw" KERNEL_EXTRA="console=ttyS0,115200 systemd.default_device_timeout_sec=600" \
+            build/run.sh sealed
+          VM_PASSWORD="$pw" build/vm-check.sh sealed corrupt update signature
+
+  publish-security:
+    name: sign and publish automatic security update to Beta
+    needs: [assess, verify-security]
+    if: ${{ needs.assess.outputs.build_security == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    environment:
+      name: release-security
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Apply snapshot commit locally and build PUBLIC=1 sealed image
+        env:
+          PUBLIC: "1"
+          SNAPSHOT: ${{ needs.assess.outputs.snapshot }}
+          SYSTEM_VERSION: ${{ needs.assess.outputs.version }}
+          UPDATE_SOURCE: ${{ needs.assess.outputs.update_source }}
+        run: |
+          python3 -B build/release_security.py apply-snapshot --pins build/pins.env --snapshot "$SNAPSHOT"
+          changed=$(git diff --name-only)
+          [ "$changed" = "build/pins.env" ] || { echo "error: only build/pins.env may change" >&2; exit 1; }
+          iso=$(python3 -c 'import os; s=os.environ["SNAPSHOT"]; print(f"{s[:4]}-{s[4:6]}-{s[6:8]}T{s[9:11]}:{s[11:13]}:{s[13:15]}Z")')
+          GIT_AUTHOR_DATE="$iso" GIT_COMMITTER_DATE="$iso" \
+            git -c user.name="Aludra Release" -c user.email="release@aludra.invalid" \
+            commit -m "Security snapshot $SNAPSHOT" build/pins.env
+          build/run.sh sealed
+
+      - name: Sign, publish Release and update Beta channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.assess.outputs.tag }}
+          VERSION: ${{ needs.assess.outputs.version }}
+          BUNDLE_NAME: ${{ needs.assess.outputs.bundle_name }}
+          REPO: ${{ github.repository }}
+          RELEASE_TARGET: ${{ github.sha }}
+          UPDATE_SIGNING_CERT: ${{ secrets.UPDATE_SIGNING_CERT }}
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: |
+          bash build/release_github.sh sign-in-container \
+            out/aludra-system.img out/aludra-system.roothash "$VERSION" \
+            build/sealed/rootfs/usr/local/share/aludra/rauc "out/$BUNDLE_NAME"
+          python3 -B build/release_channels.py notes \
+            --version "$VERSION" --tag "$TAG" --repo "$REPO" --security --out out/release-notes.md
+          bash build/release_github.sh publish-release \
+            "$TAG" "$VERSION" out/release-notes.md "out/$BUNDLE_NAME" \
+            out/aludra-install.img out/packages.txt out/debian-sources.tar build/pins.env
+          bash build/release_github.sh fetch-channels out/channels
+          cp out/packages.txt out/channels/packages.txt
+          bundle_url="https://github.com/${REPO}/releases/download/${TAG}/${BUNDLE_NAME}"
+          python3 -B build/release_channels.py write-beta --security \
+            --channels-dir out/channels --version "$VERSION" --url "$bundle_url"
+          bash build/release_github.sh upload-channels out/channels
+
+  stop-beta:
+    name: stop pending security update on Beta
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.action == 'stop' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Stop pending Beta security rollout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash build/release_github.sh fetch-channels out/channels
+          python3 -B build/release_channels.py stop --channels-dir out/channels
+          bash build/release_github.sh upload-channels out/channels
+
+  notify:
+    name: notify publisher
+    needs: [assess, refresh-and-promote, verify-security, publish-security, stop-beta]
+    if: ${{ always() && (contains(needs.*.result, 'failure') || needs.publish-security.result == 'success' || needs.assess.outputs.promote_security == 'true') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      issues: write
+    steps:
+      - name: Open notification issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.assess.outputs.version }}
+          REASON: ${{ needs.assess.outputs.reason }}
+          PROMOTED: ${{ needs.assess.outputs.promote_security }}
+          PUBLISHED: ${{ needs.publish-security.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$PUBLISHED" = "success" ]; then
+            gh issue create \
+              --title "Security update ${VERSION} published to beta" \
+              --body "Automatic Debian security update ${VERSION} (${REASON}) was checked, signed and published to beta. It moves to stable by itself after 3 days. To stop it, run the workflow security-updates with action=stop. Run: ${RUN_URL}"
+          elif [ "$PROMOTED" = "true" ] && [ "$PUBLISHED" != "failure" ]; then
+            gh issue create \
+              --title "Security update moved to stable" \
+              --body "The security update from beta was moved to stable after 3 days. Run: ${RUN_URL}"
+          else
+            gh issue create \
+              --title "Security run failed" \
+              --body "The automatic security run failed. Nothing was published. Run: ${RUN_URL}"
+          fi

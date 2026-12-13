@@ -1,0 +1,281 @@
+/* Ground rules and the frame of the page: sidebar with the sections, the content next to it
+   (wide) or instead of it (narrow, below --narrow-below: the script sets is-narrow). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  color-scheme: dark;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  font-feature-settings: var(--font-features);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button,
+a {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Keyboard focus: a ring inside the element. White where the element is filled. */
+:focus-visible {
+  outline: var(--focus-ring) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+.app {
+  display: flex;
+  height: 100%;
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+  overflow: hidden;
+}
+
+.pairing {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--boot-padding) var(--page-padding-narrow);
+}
+
+.pairing .column {
+  margin-top: var(--pairing-top);
+}
+
+.pairing-left {
+  font-variant-numeric: tabular-nums;
+}
+
+.pairing-again {
+  margin-top: var(--group-spacing);
+  text-align: center;
+}
+
+.boot {
+  margin: auto;
+  padding: var(--boot-padding);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.sidebar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  border-inline-end: var(--hairline) solid var(--color-sidebar-separator);
+}
+
+.detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bar {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(var(--header-side-min), 1fr) minmax(0, auto) minmax(var(--header-side-min), 1fr);
+  align-items: center;
+  height: var(--header-height);
+  padding: 0 var(--header-padding);
+}
+
+.bar-title {
+  grid-column: 2;
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-title:focus {
+  outline: 0;
+}
+
+.bar-button {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  max-width: 100%;
+  height: var(--header-button-height);
+  min-width: var(--hit-size);
+  padding: 0 var(--header-button-padding);
+  border-radius: var(--radius-header-button);
+  color: var(--color-accent);
+}
+
+.bar-button:active {
+  opacity: var(--opacity-text-button-pressed);
+}
+
+.bar-button svg {
+  flex: none;
+  width: var(--back-chevron-width);
+  height: var(--back-chevron-height);
+  margin-inline-end: var(--header-button-gap);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--back-chevron-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Right to left the way back points to the right. */
+[dir="rtl"] .bar-button svg {
+  transform: scaleX(-1);
+}
+
+.bar-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sidebar .scroll {
+  padding: 0 var(--sidebar-padding) calc(var(--sidebar-padding-bottom) + env(safe-area-inset-bottom));
+}
+
+.page {
+  padding: 0 var(--page-padding) calc(var(--page-padding-bottom) + env(safe-area-inset-bottom));
+}
+
+.column {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.large-title {
+  margin: 0 var(--large-title-inset) var(--large-title-gap);
+  font-size: var(--font-size-large-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-large-title);
+  letter-spacing: var(--letter-spacing-large-title);
+}
+
+/* Wide: no bar above the list, the chosen section is marked, no arrows. */
+.is-wide .sidebar .bar {
+  height: var(--sidebar-header-height);
+}
+
+.is-wide .sidebar .bar-title,
+.is-wide .sidebar .chevron {
+  display: none;
+}
+
+.is-wide .sidebar .row[aria-current="page"] {
+  background: var(--color-row-pressed);
+}
+
+.is-wide .sidebar .row:active {
+  background: var(--color-sidebar-row-pressed);
+}
+
+.is-wide .sidebar .row[aria-current="page"]::before,
+.is-wide .sidebar .row[aria-current="page"] + .row::before {
+  display: none;
+}
+
+/* Narrow: one column, first the list, then (is-deep) the content. */
+.is-narrow .sidebar {
+  flex: 1;
+  width: auto;
+  border: 0;
+}
+
+.is-narrow .detail,
+.is-narrow.is-deep .sidebar {
+  display: none;
+}
+
+.is-narrow.is-deep .detail {
+  display: flex;
+}
+
+.is-narrow .large-title {
+  margin-bottom: var(--large-title-gap-narrow);
+  font-size: var(--font-size-large-title-narrow);
+}
+
+.is-narrow .page {
+  padding-right: var(--page-padding-narrow);
+  padding-left: var(--page-padding-narrow);
+}
+
+/* The small title of the list shows once the large one has scrolled away. */
+.sidebar .bar-title {
+  opacity: 0;
+  transition: opacity var(--duration-short);
+}
+
+.sidebar.is-scrolled .bar-title {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,34 @@
+# The logo while the device restarts or switches off, after the display has ended: the display
+# shows it until then, and here it is written into the framebuffer again, with
+# the console switched to graphics, so that nothing draws over it until the screen goes dark.
+[Unit]
+Description=Aludra: logo until the end
+DefaultDependencies=no
+ConditionVirtualization=!container
+# Started at shutdown: systemd stops the display first (After=), then starts this.
+After=aludra-display.service
+Before=systemd-reboot.service systemd-poweroff.service systemd-halt.service umount.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -S -m frame_service.system.start_logo show --now --logo-only
+WorkingDirectory=/usr/local/lib/aludra/service
+Environment=PYTHONDONTWRITEBYTECODE=1
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+# KDSETMODE on the console in front (tty0).
+CapabilityBoundingSet=CAP_SYS_TTY_CONFIG
+# Of the devices only framebuffers and the console in front.
+DevicePolicy=closed
+DeviceAllow=char-fb rw
+DeviceAllow=/dev/tty0 rw
+SystemCallArchitectures=native
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+TimeoutStartSec=10
+
+[Install]
+WantedBy=reboot.target poweroff.target halt.target

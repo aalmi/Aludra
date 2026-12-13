@@ -1,0 +1,49 @@
+{
+  "settings": {
+    "key": true
+  },
+  "views": [
+    {
+      "name": "card"
+    },
+    {
+      "name": "card-favourite-diesel",
+      "settings": {
+        "fuel": "diesel",
+        "favourite": {
+          "value": "00000000-0000-4000-8000-000000000004",
+          "label": "Lindenhof"
+        }
+      }
+    },
+    {
+      "name": "card-unavailable",
+      "data": "unavailable"
+    },
+    {
+      "name": "large",
+      "open": true
+    },
+    {
+      "name": "large-favourite-diesel",
+      "open": true,
+      "settings": {
+        "fuel": "diesel",
+        "favourite": {
+          "value": "00000000-0000-4000-8000-000000000004",
+          "label": "Lindenhof"
+        }
+      }
+    },
+    {
+      "name": "large-controls",
+      "open": true,
+      "controls": true
+    },
+    {
+      "name": "large-unavailable",
+      "data": "unavailable",
+      "open": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# In the start image of the sealed system: mounts the data area below the new root and hands
+# systemd the machine ID kept there, before the switch to the system (aludra-early-data).
+[Unit]
+Description=Aludra: data area and machine ID
+DefaultDependencies=no
+ConditionPathExists=/etc/initrd-release
+After=initrd-root-fs.target
+Before=initrd-fs.target initrd-switch-root.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/aludra-early-data
+# The check of a large damaged data area may take a while. The system starts without it after that.
+TimeoutStartSec=5min

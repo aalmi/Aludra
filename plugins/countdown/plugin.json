@@ -1,0 +1,150 @@
+{
+  "id": "countdown",
+  "name": {
+    "de": "Wachstumskalender",
+    "en": "Day counter",
+    "es": "Contador de días",
+    "it": "Contagiorni",
+    "fr": "Compteur de jours",
+    "ar": "عدّاد الأيام"
+  },
+  "summary": {
+    "de": "Zählt die Tage bis zu deinen Daten und seit ihnen und meldet runde Zahlen von selbst.",
+    "en": "Counts the days to and from your dates, and highlights round numbers automatically.",
+    "es": "Cuenta los días que faltan para tus fechas y los que han pasado desde ellas, y avisa por sí solo de las cifras redondas.",
+    "it": "Conta i giorni che mancano alle tue date e quelli passati da allora, e segnala da solo i numeri tondi.",
+    "fr": "Compte les jours jusqu’à vos dates et depuis celles-ci, et signale tout seul les chiffres ronds.",
+    "ar": "يعدّ الأيام حتى مناسباتك ومنذ حدوثها، وينبّهك بنفسه إلى الأرقام المميزة."
+  },
+  "icon": {
+    "path": "M12 20.5v-9M12 14c0-3.300-2.200-5.500-6.500-5.500 0 3.300 2.200 5.500 6.500 5.500zM12 11.500c0-3.300 2.200-6 6.500-6 0 3.300-2.200 6-6.500 6z",
+    "color": "#34c759"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 3600,
+  "category": "home",
+  "regions": [],
+  "network": [],
+  "uses": ["attention"],
+  "detail": true,
+  "settings": [
+    {
+      "key": "events",
+      "type": "list",
+      "max": 20,
+      "label": {
+        "de": "Anlässe",
+        "en": "Occasions",
+        "es": "Fechas",
+        "it": "Ricorrenze",
+        "fr": "Événements",
+        "ar": "المناسبات"
+      },
+      "item": "{name} · {date}",
+      "hint": {
+        "de": "Geburt, Hochzeit, Einzug, der nächste Urlaub: jeder Tag, bis zu dem oder seit dem gezählt werden soll.",
+        "en": "A birth, a wedding, moving house, your next holiday: any day you want to count to or from.",
+        "es": "Un nacimiento, una boda, una mudanza, las próximas vacaciones: cualquier día hasta el que o desde el que quieras contar.",
+        "it": "Una nascita, un matrimonio, un trasloco, le prossime vacanze: qualsiasi giorno da cui o fino a cui contare.",
+        "fr": "Naissance, mariage, emménagement, prochaines vacances : tout jour jusqu’auquel ou depuis lequel compter.",
+        "ar": "ولادة أو زواج أو انتقال إلى بيت جديد أو الإجازة القادمة: أي يوم تريد العدّ حتى وصوله أو منذ حدوثه."
+      },
+      "fields": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": {"de": "Name", "en": "Name", "es": "Nombre", "it": "Nome", "fr": "Nom", "ar": "الاسم"},
+          "pattern": "[^<>]{1,30}"
+        },
+        {
+          "key": "date",
+          "type": "date",
+          "label": {"de": "Datum", "en": "Date", "es": "Fecha", "it": "Data", "fr": "Date", "ar": "التاريخ"}
+        },
+        {
+          "key": "kind",
+          "type": "choice",
+          "label": {"de": "Art", "en": "Type", "es": "Tipo", "it": "Tipo", "fr": "Type", "ar": "النوع"},
+          "options": [
+            {
+              "value": "since",
+              "label": {
+                "de": "Zählt seit",
+                "en": "Count up",
+                "es": "Cuenta desde",
+                "it": "Conta da",
+                "fr": "Compte depuis",
+                "ar": "العدّ منذ"
+              }
+            },
+            {
+              "value": "until",
+              "label": {
+                "de": "Zählt hin",
+                "en": "Count down",
+                "es": "Cuenta hasta",
+                "it": "Conta fino a",
+                "fr": "Compte à rebours",
+                "ar": "العدّ حتى"
+              }
+            }
+          ],
+          "default": "since"
+        },
+        {
+          "key": "yearly",
+          "type": "switch",
+          "label": {
+            "de": "Jedes Jahr",
+            "en": "Every year",
+            "es": "Cada año",
+            "it": "Ogni anno",
+            "fr": "Chaque année",
+            "ar": "كل عام"
+          },
+          "default": false,
+          "hint": {
+            "de": "Zählt hin: Der Tag kommt jedes Jahr wieder. Zählt seit: Jeder Jahrestag wird gemeldet, sonst nur der 1., 5., 10. …",
+            "en": "Count down: the day comes round every year. Count up: every anniversary is shown, otherwise only the 1st, 5th, 10th …",
+            "es": "Cuenta hasta: el día se repite cada año. Cuenta desde: se avisa de cada aniversario. Si no, solo del 1.º, 5.º, 10.º…",
+            "it": "Conta fino a: il giorno torna ogni anno. Conta da: viene segnalato ogni anniversario, altrimenti solo il 1°, il 5°, il 10°…",
+            "fr": "Compte à rebours : le jour revient chaque année. Compte depuis : chaque anniversaire est signalé, sinon seulement le 1er, le 5e, le 10e…",
+            "ar": "العدّ حتى: يعود اليوم كل عام. العدّ منذ: يُنبَّه إلى كل ذكرى سنوية، وإلا فإلى الذكرى الأولى والخامسة والعاشرة… فقط."
+          }
+        }
+      ]
+    },
+    {
+      "key": "milestones",
+      "type": "switch",
+      "label": {
+        "de": "Runde Zahlen hervorheben",
+        "en": "Highlight round numbers",
+        "es": "Destacar cifras redondas",
+        "it": "Evidenzia i numeri tondi",
+        "fr": "Mettre en avant les chiffres ronds",
+        "ar": "إبراز الأرقام المميزة"
+      },
+      "default": true,
+      "hint": {
+        "de": "100, 500 und jedes volle Tausend an Tagen und runde Jahrestage.",
+        "en": "100, 500 and every full thousand days and round anniversaries.",
+        "es": "100, 500 y cada millar de días y los aniversarios redondos.",
+        "it": "100, 500 e ogni migliaio di giorni e gli anniversari tondi.",
+        "fr": "100, 500 et chaque millier de jours et les anniversaires ronds.",
+        "ar": "١٠٠ و٥٠٠ يوم وكل ألف يوم كامل والذكريات السنوية المميزة."
+      }
+    }
+  ],
+  "messages": {
+    "events": {
+      "de": "Für den Wachstumskalender in den Einstellungen einen Anlass eintragen.",
+      "en": "Add an occasion for the day counter in Settings.",
+      "es": "Para el contador de días, añade una fecha en los ajustes.",
+      "it": "Per il contagiorni, inserisci una ricorrenza nelle impostazioni.",
+      "fr": "Saisir un événement dans les réglages du compteur de jours.",
+      "ar": "لعدّاد الأيام أضف مناسبة في الإعدادات."
+    }
+  }
+}

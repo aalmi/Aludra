@@ -1,0 +1,21 @@
+{
+  "views": [
+    {
+      "name": "card"
+    },
+    {
+      "name": "large",
+      "open": true
+    },
+    {
+      "name": "large-controls",
+      "open": true,
+      "controls": true
+    },
+    {
+      "name": "large-seven-days",
+      "data": "plain",
+      "open": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "fuels": {
+    "e5": "Super E5",
+    "e10": "Super E10",
+    "diesel": "Diesel"
+  },
+  "fuelsShort": {
+    "e5": "E5",
+    "e10": "E10",
+    "diesel": "Diesel"
+  },
+  "unnamed": "Petrol station",
+  "closed": "closed",
+  "closedShort": "shut",
+  "noPrice": "–",
+  "distance": "{value} km",
+  "distanceClosed": "{distance} · closed",
+  "nameAndDistance": "{name} · {distance}",
+  "separator": " · ",
+  "chartNow": "Now",
+  "chartHigh": "High",
+  "chartLow": "Low",
+  "chartCaption": "{name}, last 24 hours",
+  "noCourse": "The price history will appear once prices have been recorded.",
+  "orders": {
+    "price": "by price",
+    "distance": "by distance"
+  },
+  "credit": "Prices: Tankerkönig (MTS-K), CC BY 4.0 · tankerkoenig.de",
+  "problems": {
+    "key_rejected": "The access key is not accepted.",
+    "refused": "Tankerkönig is not accepting requests right now.",
+    "unavailable": "Fuel prices cannot be fetched right now."
+  },
+  "loading": "Loading fuel prices …",
+  "nothingNearby": "No petrol station found nearby.",
+  "cheapest": "{fuel}, cheapest",
+  "noneOpen": "No station selling {fuel} is open right now.",
+  "allStations": {"one": "One station", "other": "All {count} stations"},
+  "shownRange": "{first}–{last} of {count}"
+}

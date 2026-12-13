@@ -1,0 +1,15 @@
+# What a settings page asks of the updates (docs/updates.md): the service starts
+# aludra-update@look.service ("Jetzt suchen"), @install (write the version only told of),
+# @card-look (read the bundle that came onto the photo card) and @card (write it). The same
+# program as the daily look, and one runs at a time (/usr/local/lib/aludra/update/check.py).
+[Unit]
+Description=Aludra update: %i
+After=network-online.target time-sync.target aludra-health.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/lib/aludra/update/check.py %i
+# The frame goes first, RAUC itself writes at low priority as well (rauc.service.d)
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=5h

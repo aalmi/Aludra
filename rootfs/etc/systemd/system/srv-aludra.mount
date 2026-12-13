@@ -1,0 +1,20 @@
+# The data area of Aludra (settings and secrets, uploaded photos, image cache, plugins and their
+# data, the records that outlive a restart) is mounted onto itself so that nothing in it can be
+# run as a program: noexec, nosuid, nodev. A mount of its own without a partition of its own: it
+# works on every device as it is.
+#
+# "rw" is the state of this mount only. Whether a write goes through is decided by the file
+# system of the root, which the service opens and closes (write_window.py, "mount -o remount,ro
+# /"). This mount follows it without being remounted itself.
+[Unit]
+Description=Aludra: data without programs (/srv/aludra)
+Before=aludra.service
+
+[Mount]
+What=/srv/aludra
+Where=/srv/aludra
+Type=none
+Options=bind,rw,nosuid,nodev,noexec
+
+[Install]
+WantedBy=local-fs.target

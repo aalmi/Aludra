@@ -1,0 +1,127 @@
+/* What lies above the page: the notice and the question box. */
+.notice {
+  position: fixed;
+  z-index: 2;
+  top: calc(var(--notice-top) + env(safe-area-inset-top));
+  left: 50%;
+  width: max-content;
+  /* Browsers that do not know min() keep the first line: never wider than the window. */
+  max-width: calc(100% - var(--notice-margin));
+  max-width: min(var(--notice-max-width), calc(100% - var(--notice-margin)));
+  padding: var(--notice-padding-vertical) var(--notice-padding-horizontal);
+  border-radius: var(--radius-notice);
+  background: var(--color-notice);
+  box-shadow: var(--shadow-floating);
+  font-size: var(--font-size-notice);
+  line-height: var(--line-height-notice);
+  text-align: center;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.notice:empty {
+  display: none;
+}
+
+.scrim {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dialog-margin);
+  background: var(--color-scrim);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: var(--dialog-width);
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-dialog);
+  background: var(--color-dialog);
+  text-align: center;
+}
+
+.dialog:focus {
+  outline: 0;
+}
+
+.dialog-title {
+  padding: var(--dialog-padding-top) var(--dialog-padding-side) var(--dialog-title-gap);
+  font-size: var(--font-size-dialog);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-dialog-title);
+}
+
+.dialog-title:last-child {
+  padding-bottom: var(--dialog-padding-bottom);
+}
+
+.dialog-text {
+  padding: 0 var(--dialog-padding-side) var(--dialog-padding-bottom);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-note);
+}
+
+.dialog-buttons {
+  display: flex;
+  border-top: var(--hairline) solid var(--color-separator);
+}
+
+.dialog-buttons button {
+  flex: 1;
+  height: var(--dialog-button-height);
+  color: var(--color-accent);
+  font-size: var(--font-size-dialog);
+}
+
+.dialog-buttons button + button {
+  border-left: var(--hairline) solid var(--color-separator);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* In a low window the text rolls and the answers stay in view. Many answers (the countries of
+   the question at the first start) roll inside a part of the window of their own. */
+.dialog-title,
+.dialog-buttons {
+  flex-shrink: 0;
+}
+
+.dialog-text {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dialog-buttons.is-stacked {
+  flex-direction: column;
+  max-height: var(--dialog-answers-max-height);
+  overflow-y: auto;
+}
+
+.dialog-buttons.is-stacked button {
+  flex: none;
+}
+
+.dialog-buttons.is-stacked button + button {
+  border-top: var(--hairline) solid var(--color-separator);
+  border-inline-start: 0;
+  font-weight: var(--font-weight-regular);
+}
+
+.dialog-buttons.is-stacked button.is-preferred {
+  font-weight: var(--font-weight-semibold);
+}
+
+.dialog-buttons button.is-destructive {
+  color: var(--color-destructive);
+}
+
+.dialog-buttons button:active {
+  background: var(--color-dialog-pressed);
+}

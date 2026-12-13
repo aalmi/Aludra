@@ -1,0 +1,48 @@
+{
+  "fuels": {
+    "e5": "Super E5",
+    "e10": "Super E10",
+    "diesel": "ديزل"
+  },
+  "fuelsShort": {
+    "e5": "E5",
+    "e10": "E10",
+    "diesel": "ديزل"
+  },
+  "unnamed": "محطة وقود",
+  "closed": "مغلقة",
+  "closedShort": "مغلقة",
+  "noPrice": "–",
+  "distance": "{value} كم",
+  "distanceClosed": "{distance} · مغلقة",
+  "nameAndDistance": "{name} · {distance}",
+  "separator": " · ",
+  "chartNow": "الآن",
+  "chartHigh": "الأعلى",
+  "chartLow": "الأدنى",
+  "chartCaption": "{name}، آخر ٢٤ ساعة",
+  "noCourse": "يظهر تطور الأسعار بعد تسجيل الأسعار.",
+  "orders": {
+    "price": "حسب السعر",
+    "distance": "حسب المسافة"
+  },
+  "credit": "الأسعار: Tankerkönig ‏(MTS-K)، CC BY 4.0 · tankerkoenig.de",
+  "problems": {
+    "key_rejected": "مفتاح الوصول غير مقبول.",
+    "refused": "لا يقبل Tankerkönig الطلبات حاليًا.",
+    "unavailable": "تعذّر جلب أسعار الوقود حاليًا."
+  },
+  "loading": "جارٍ تحميل أسعار الوقود…",
+  "nothingNearby": "لم يُعثر على محطة وقود في النطاق.",
+  "cheapest": "{fuel}، الأرخص",
+  "noneOpen": "لا توجد محطة مفتوحة فيها {fuel} حاليًا.",
+  "allStations": {
+    "zero": "كل المحطات ({count})",
+    "one": "محطة واحدة",
+    "two": "المحطتان",
+    "few": "كل المحطات ({count})",
+    "many": "كل المحطات ({count})",
+    "other": "كل المحطات ({count})"
+  },
+  "shownRange": "{first}–{last} من {count}"
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Aludra: Wi-Fi
+After=local-fs.target aludra-card.service
+Wants=aludra-card.service
+
+[Service]
+# The starter belongs to the service package: only the package knows how the credentials are stored.
+ExecStart=/usr/bin/python3 -m frame_service.system.wifi_start
+WorkingDirectory=/usr/local/lib/aludra/service
+Environment=PYTHONDONTWRITEBYTECODE=1
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

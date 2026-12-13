@@ -1,0 +1,9 @@
+<section class="block languages" aria-labelledby="languages-title">
+  <div class="block-head reveal">
+    <h2 id="languages-title">{{ speaks.title }}</h2>
+    <p>{{ speaks.text }}</p>
+  </div>
+  <ul class="language-list reveal">
+    {{# languages }}<li lang="{{ code }}" dir="{{ dir }}">{{ label }}</li>
+    {{/ languages }}</ul>
+</section>

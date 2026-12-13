@@ -1,0 +1,9 @@
+{
+  "title": "Guest Wi-Fi",
+  "cardHint": "Tap for the code",
+  "instruction": "Point your phone’s camera at the code.",
+  "openNetwork": "{name} · no password",
+  "password": "Password",
+  "tricky": "If the phone does not accept the code, choose the network by hand in its Wi-Fi settings.",
+  "noCode": "The code cannot be shown here. Choose the network in the phone’s Wi-Fi settings."
+}

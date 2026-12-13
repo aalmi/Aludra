@@ -1,0 +1,89 @@
+#!/usr/bin/python3
+"""RAUC's pre-install handler (/etc/rauc/system.conf): the last word before RAUC writes a slot.
+
+RAUC has checked the signature of the bundle against the keyring (update/trust.py) and that its
+`compatible` is that of the device. This refuses (docs/updates.md):
+- a bundle for another kind of device (asked again: a bundle reaches the device by the web or
+  on a photo card, and a wrong system would not start),
+- a version that is no version as build/bundle.sh makes them,
+- for a bundle of the project: a version older than the floor (update/versions.py), and one
+  that failed on this device before (update/failed-versions).
+A bundle signed under an own certificate (the developer option) may be any version.
+
+RAUC hands a handler the manifest only inside the mounted bundle, not as RAUC_MF_VERSION,
+and the kind of device only in its configuration (RAUC_SYSTEM_CONFIG), not as
+RAUC_SYSTEM_COMPATIBLE (seen in the VM). What is refused is said on standard error, which RAUC
+keeps in its journal.
+"""
+
+from __future__ import annotations
+
+import configparser
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import trust  # beside this file, which RAUC starts as a program
+import versions
+
+KEYRING = Path("/run/aludra/rauc/keyring.pem")
+SYSTEM_CONF = "/etc/rauc/system.conf"
+
+
+def manifest(mount_point: str) -> dict[str, str]:
+    """Return the [update] section of the manifest in the mounted bundle, {} without one."""
+    parser = configparser.ConfigParser(interpolation=None)
+    try:
+        parser.read(Path(mount_point) / "manifest.raucm", encoding="utf-8")
+    except (configparser.Error, UnicodeDecodeError):
+        return {}
+    return dict(parser["update"]) if parser.has_section("update") else {}
+
+
+def refusal(update: dict[str, str], compatible: str, of_project: bool) -> str:
+    """Return why a bundle may not be written, '' when it may."""
+    version = update.get("version", "")
+    if not compatible or update.get("compatible") != compatible:
+        return f"the bundle is for {update.get('compatible')!r}, this device is {compatible!r}"
+    if not versions.valid(version):
+        return f"the bundle carries no usable version ({version!r})"
+    if not of_project:
+        return ""
+    lowest = versions.floor()
+    if lowest and versions.compare(version, lowest) < 0:
+        return f"version {version} is older than {lowest}, which this device may not go below"
+    if versions.failed(version):
+        return f"version {version} failed on this device before"
+    return ""
+
+
+def system_compatible() -> str:
+    """Return the kind of device RAUC is set up for: what it hands over, else its configuration."""
+    given = os.environ.get("RAUC_SYSTEM_COMPATIBLE", "")
+    if given:
+        return given
+    parser = configparser.ConfigParser(interpolation=None)
+    try:
+        parser.read(os.environ.get("RAUC_SYSTEM_CONFIG") or SYSTEM_CONF, encoding="utf-8")
+    except (configparser.Error, UnicodeDecodeError):
+        return ""
+    return parser.get("system", "compatible", fallback="")
+
+
+def main() -> int:
+    """Refuse the bundle RAUC is about to write, or let it through."""
+    mount_point = os.environ.get("RAUC_BUNDLE_MOUNT_POINT", "")
+    of_project = not trust.signed_by_own(mount_point, KEYRING)
+    update = manifest(mount_point)
+    why = refusal(update, system_compatible(), of_project)
+    signer = "the project" if of_project else "an own certificate"
+    if why:
+        print(f"pre-install: refused, {why} (signed by {signer})", file=sys.stderr, flush=True)
+        return 1
+    print(f"pre-install: version {update['version']} signed by {signer}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

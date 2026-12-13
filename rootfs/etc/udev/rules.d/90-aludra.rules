@@ -1,0 +1,15 @@
+# A memory card or stick put in or taken out: mount the photo card again. The slideshow starts anew.
+# Only a card unit that has run is started again (try-restart), so that the events of every drive
+# at boot start nothing before its time. One that failed (a card whose mount hung past its time
+# limit) is started as well, so that the next card is mounted without a restart of the device.
+ACTION=="add|remove", SUBSYSTEM=="block", ENV{ID_FS_USAGE}=="filesystem", ENV{ALUDRA_CARD_EVENT}="1"
+# A card without a partition table swapped in a USB card reader: the disk stays, only its medium
+# changes. Only the kernel's word for that counts (DISK_MEDIA_CHANGE): udev also sends "change"
+# after a disk was written to, and the card unit would then start itself anew with each check.
+ACTION=="change", SUBSYSTEM=="block", ENV{DISK_MEDIA_CHANGE}=="1", ENV{ALUDRA_CARD_EVENT}="1"
+ENV{ALUDRA_CARD_EVENT}=="1", RUN+="/bin/sh -c 'if /usr/bin/systemctl -q is-failed aludra-card.service; then /usr/bin/systemctl --no-block restart aludra-card.service; else /usr/bin/systemctl --no-block try-restart aludra-card.service; fi'"
+# A Wi-Fi interface that appears: the Wi-Fi unit is started. The starter waits 30 s for the
+# interface and then ends without wpa_supplicant (frame_service/system/wifi_start.py). A chip that
+# reports later, or a USB Wi-Fi stick put in later, brings it up here. A unit that runs already is
+# left as it is.
+ACTION=="add", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", TAG+="systemd", ENV{SYSTEMD_WANTS}+="aludra-wifi.service"

@@ -1,0 +1,30 @@
+#!/bin/sh
+# Makes the system an update wrote (update/pending.json, from update/post-install) the one to start
+# next: RAUC puts its slot first in ORDER and marks it good for one try (docs/updates.md).
+# The restart is up to the caller: the service switches in the night (update_switch.py), by hand
+#   aludra-update-switch && systemctl reboot
+# After the restart update/health.py marks the new system good, or the device falls back to the
+# one running now. update/trial.json tells it which version had the try. It is written before
+# the switch and pending.json is removed after it, so that a power cut in between never leaves
+# an update that switched but is still waiting.
+set -eu
+UPDATE=/srv/aludra/update
+
+fail() {
+    echo "aludra-update-switch: $*" >&2
+    exit 1
+}
+
+[ -f "$UPDATE/pending.json" ] || fail "no update waits"
+slot=$(sed -n 's/.*"slot": "\([AB]\)".*/\1/p' "$UPDATE/pending.json")
+running=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^rauc\.slot=//p' | head -n 1)
+[ -n "$slot" ] && [ -n "$running" ] || fail "no slot named for the update or the running system"
+[ "$slot" != "$running" ] || fail "the update was written for the running slot $running"
+cp "$UPDATE/pending.json" "$UPDATE/trial.json.new"
+sync "$UPDATE/trial.json.new"
+mv "$UPDATE/trial.json.new" "$UPDATE/trial.json"
+sync "$UPDATE"
+rauc status mark-active other
+rm "$UPDATE/pending.json"
+sync "$UPDATE"
+echo "aludra-update-switch: slot $slot starts next"

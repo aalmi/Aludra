@@ -1,0 +1,92 @@
+{
+  "id": "feeding",
+  "name": {
+    "de": "Eigene Feeds",
+    "en": "Own feeds"
+  },
+  "summary": {
+    "de": "Ein Widget mit Feeds, deren Adressen vor dem Sichern geprüft werden.",
+    "en": "A widget with feeds whose addresses are checked before they are stored."
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 3600,
+  "regions": [],
+  "network": [],
+  "uses": [],
+  "detail": false,
+  "settings": [
+    {
+      "key": "feeds",
+      "type": "list",
+      "max": 2,
+      "check": true,
+      "item": "{name}",
+      "label": {
+        "de": "Eigene Quellen",
+        "en": "Own sources"
+      },
+      "fields": [
+        {
+          "key": "address",
+          "type": "url",
+          "network": true,
+          "label": {
+            "de": "Adresse des Feeds",
+            "en": "Feed address"
+          },
+          "hint": {
+            "de": "Aludra ruft diese Adresse selbst ab.",
+            "en": "Aludra fetches this address itself."
+          }
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "label": {
+            "de": "Name",
+            "en": "Name"
+          }
+        },
+        {
+          "key": "language",
+          "type": "choice",
+          "label": {
+            "de": "Sprache des Feeds",
+            "en": "Feed language"
+          },
+          "options": [
+            {
+              "value": "de",
+              "label": {
+                "de": "Deutsch",
+                "en": "Deutsch"
+              }
+            },
+            {
+              "value": "en",
+              "label": {
+                "de": "English",
+                "en": "English"
+              }
+            },
+            {
+              "value": "it",
+              "label": {
+                "de": "Italiano",
+                "en": "Italiano"
+              }
+            }
+          ],
+          "follows_language": true
+        }
+      ]
+    }
+  ],
+  "messages": {
+    "own_no_feed": {
+      "de": "Unter dieser Adresse liegt kein Feed (RSS oder Atom).",
+      "en": "There is no feed (RSS or Atom) at this address."
+    }
+  }
+}

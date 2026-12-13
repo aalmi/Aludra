@@ -1,0 +1,28 @@
+{
+  "breaking": "عاجل",
+  "next": "الخبر التالي",
+  "noItems": "لا توجد أخبار في هذه الفئة حاليًا.",
+  "categories": {
+    "headlines": "أبرز العناوين",
+    "world": "العالم",
+    "business": "اقتصاد",
+    "tech": "تقنية",
+    "sports": "رياضة",
+    "science": "علوم",
+    "regional": "محلي"
+  },
+  "credit": "الصورة: {name}",
+  "sourceWithSite": "{source} ‏({site})",
+  "position": "الخبر {position} من {count}",
+  "listSeparator": "، ",
+  "sourceLabel": "{source}، {section}",
+  "sourceNote": "{language}. {terms}",
+  "languages": {
+    "de": "الألمانية",
+    "en": "الإنجليزية",
+    "es": "الإسبانية",
+    "it": "الإيطالية",
+    "fr": "الفرنسية",
+    "ar": "العربية"
+  }
+}

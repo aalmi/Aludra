@@ -1,0 +1,15 @@
+<section class="block split devices" aria-labelledby="devices-title">
+  <div class="block-head reveal">
+    <h2 id="devices-title">{{ devices.title }}</h2>
+    <p>{{ devices.text }}</p>
+  </div>
+  <div class="join reveal">
+    <h3>{{ devices.join_title }}</h3>
+    <ul class="join-list">
+      {{# devices.join }}<li>
+        <a href="{{ href }}">{{ title }}</a>
+        <p>{{ text }}</p>
+      </li>
+      {{/ devices.join }}</ul>
+  </div>
+</section>

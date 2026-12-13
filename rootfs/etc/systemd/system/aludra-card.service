@@ -1,0 +1,25 @@
+[Unit]
+Description=Aludra: mount the photo card at /media/card
+# Not after systemd-udev-settle.service: an order has no effect without something that starts it,
+# and nothing should (it holds the boot up until every device is handled). The script waits for
+# card readers itself (aludra-mount-card).
+After=local-fs.target
+# udev starts the unit again on every block device event (90-aludra.rules): a card with a loose
+# contact sends many of them, and the start limit (5 starts in 10 s) would leave the unit failed
+# and the frame showing "no card" with a card in it.
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/aludra-mount-card
+ExecStop=-/usr/bin/umount -l /media/card
+# The display and the Wi-Fi start after this unit, and a oneshot has no time limit of its own: a
+# dying card whose mount never returns would leave the logo standing and the frame without Wi-Fi.
+# The script waits 15 s at most for a card. After a minute it is ended and the rest starts without
+# the card (a card that hung is tried again at the next card change, 90-aludra.rules).
+TimeoutStartSec=60
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

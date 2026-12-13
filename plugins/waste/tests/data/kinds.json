@@ -1,0 +1,22 @@
+[
+ {
+  "id": 1,
+  "name": "Restmüll 2 wö.",
+  "farbeRgb": "5A5A5A"
+ },
+ {
+  "id": 2,
+  "name": "Papier",
+  "farbeRgb": "0A64C8"
+ },
+ {
+  "id": 3,
+  "name": "Bioabfall",
+  "farbeRgb": "7A4A1E"
+ },
+ {
+  "id": 4,
+  "name": "Gelber Sack",
+  "farbeRgb": null
+ }
+]

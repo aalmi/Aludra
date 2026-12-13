@@ -1,0 +1,9 @@
+{
+  "title": "Wi-Fi ospiti",
+  "cardHint": "Tocca per il codice",
+  "instruction": "Inquadra il codice con la fotocamera del telefono.",
+  "openNetwork": "{name} · senza password",
+  "password": "Password",
+  "tricky": "Se il telefono non accetta il codice, scegli la rete a mano nelle impostazioni Wi-Fi.",
+  "noCode": "Qui il codice non si può mostrare. Scegli la rete nelle impostazioni Wi-Fi del telefono."
+}

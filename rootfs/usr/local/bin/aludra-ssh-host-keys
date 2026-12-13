@@ -1,0 +1,23 @@
+#!/bin/sh
+# Makes the SSH host keys that are missing (aludra-ssh-host-keys.service, at the first start).
+# A key a power cut left empty during that start is made anew: sshd cannot read it, and nothing
+# else would ever look at it again. A pair one half of which is empty goes as a whole.
+#
+# Where a key of /etc/ssh is a link, the key is made where the link points: in the sealed system
+# (docs/updates.md) the keys lie on the data area, since the system itself cannot be written.
+# A reset of the data area therefore gives the device new keys, as a new device has.
+for kind in rsa ecdsa ed25519; do
+    key=/etc/ssh/ssh_host_${kind}_key
+    if [ -L "$key" ]; then
+        key=$(readlink "$key")
+        mkdir -p "${key%/*}" && chmod 700 "${key%/*}" || exit 1
+    fi
+    if [ -s "$key" ] && [ -s "$key.pub" ]; then
+        continue
+    fi
+    [ ! -e "$key" ] || echo "SSH host key $key is empty or incomplete, making it anew"
+    rm -f "$key" "$key.pub"
+    ssh-keygen -q -t "$kind" -N '' -C "root@$(hostname)" -f "$key" || exit 1
+done
+# On the drive before the start counts as done: the next power cut must not empty them.
+sync

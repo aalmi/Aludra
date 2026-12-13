@@ -1,0 +1,1125 @@
+{
+  "operators": {
+    "tagesschau": {
+      "name": "tagesschau",
+      "legacy": true,
+      "pictures": true,
+      "hourly_limit": 50,
+      "hosts": [
+        "www.tagesschau.de",
+        "images.tagesschau.de",
+        "images.sportschau.de"
+      ],
+      "terms": {
+        "read": "2026-11-28",
+        "address": "https://www.tagesschau.de/infoservices/rssfeeds",
+        "verdict": "unclear",
+        "pictures": "unclear",
+        "private_only": true,
+        "section": "tagesschau"
+      },
+      "note": {
+        "de": "Erlaubt nur für den privaten, nicht kommerziellen Gebrauch, nicht in Laden, Praxis oder Büro.",
+        "en": "Allowed for private, non-commercial use only, not in a shop, surgery or office.",
+        "es": "Solo para uso privado y no comercial, no en tiendas, consultas ni oficinas.",
+        "it": "Consentito solo per uso privato e non commerciale, non in negozi, studi o uffici.",
+        "fr": "Autorisé uniquement pour un usage privé et non commercial, pas dans un magasin, un cabinet ou un bureau.",
+        "ar": "مسموح للاستخدام الشخصي غير التجاري فقط، وليس في متجر أو عيادة أو مكتب."
+      }
+    },
+    "heise": {
+      "name": "heise online",
+      "legacy": true,
+      "pictures": false,
+      "hosts": [
+        "www.heise.de"
+      ],
+      "terms": {
+        "read": "2026-11-28",
+        "address": "https://www.heise.de/news-extern/news.html",
+        "verdict": "unclear",
+        "pictures": "not_allowed",
+        "private_only": false,
+        "section": "heise online"
+      },
+      "note": {
+        "de": "Überschrift und Text kommen aus dem öffentlichen Feed von heise. Jede Meldung nennt heise online als Quelle.",
+        "en": "Headline and text come from the public heise feed. Every story names heise online as its source.",
+        "es": "El titular y el texto vienen del feed público de heise. Cada noticia cita heise online como fuente.",
+        "it": "Titolo e testo arrivano dal feed pubblico di heise. Ogni notizia indica heise online come fonte.",
+        "fr": "Le titre et le texte proviennent du flux public de heise. Chaque info cite heise online comme source.",
+        "ar": "العنوان والنص من الموجز العام لموقع heise. يذكر كل خبر heise online مصدرًا له."
+      }
+    },
+    "bbc": {
+      "name": "BBC Arabic",
+      "legacy": true,
+      "pictures": true,
+      "hosts": [
+        "feeds.bbci.co.uk",
+        "ichef.bbci.co.uk"
+      ],
+      "terms": {
+        "read": "2026-11-28",
+        "address": "https://www.bbc.co.uk/usingthebbc/terms-of-use/",
+        "verdict": "unclear",
+        "pictures": "unclear",
+        "private_only": true,
+        "section": "BBC News Arabic"
+      },
+      "note": {
+        "de": "Die BBC erlaubt Privatleuten, ihren Feed mit Nennung zu zeigen. Ob das ein Bilderrahmen mit einzelnen Meldungen und Bildern darf, sagen ihre Bedingungen nicht.",
+        "en": "The BBC lets individuals show its feed with a credit. Its terms do not say whether a photo frame may show single stories and pictures.",
+        "es": "La BBC permite a los particulares mostrar su feed citando la fuente. Sus condiciones no dicen si un marco de fotos puede mostrar noticias sueltas con imágenes.",
+        "it": "La BBC permette ai privati di mostrare il suo feed citando la fonte. Le sue condizioni non dicono se una cornice digitale possa mostrare singole notizie e immagini.",
+        "fr": "La BBC permet aux particuliers d’afficher son flux en la citant. Ses conditions ne disent pas si un cadre photo peut afficher des infos et des images une par une.",
+        "ar": "تسمح BBC للأفراد بعرض موجزها مع ذكر المصدر. أما ما إذا كان ذلك جائزًا لإطار صور يعرض أخبارًا وصورًا منفردة، فلا توضّحه شروطها."
+      }
+    },
+    "france24": {
+      "name": "France 24",
+      "legacy": true,
+      "pictures": false,
+      "hosts": [
+        "www.france24.com"
+      ],
+      "terms": {
+        "read": "2026-11-28",
+        "address": "https://www.francemm.com/en/legal-notice",
+        "verdict": "unclear",
+        "pictures": "not_allowed",
+        "private_only": true,
+        "section": "France 24 Arabic"
+      },
+      "note": {
+        "de": "Überschrift und Text kommen aus dem öffentlichen Feed von France 24. Die Bedingungen erlauben nur den persönlichen, privaten Gebrauch.",
+        "en": "Headline and text come from the public France 24 feed. Its terms allow personal, private use only.",
+        "es": "El titular y el texto vienen del feed público de France 24. Las condiciones solo permiten el uso personal y privado.",
+        "it": "Titolo e testo arrivano dal feed pubblico di France 24. Le condizioni consentono solo l’uso personale e privato.",
+        "fr": "Le titre et le texte proviennent du flux public de France 24. Les conditions n’autorisent qu’un usage personnel et privé.",
+        "ar": "العنوان والنص من الموجز العام لقناة France 24. تسمح الشروط بالاستخدام الشخصي الخاص فقط."
+      }
+    },
+    "ansa": {
+      "name": "ANSA",
+      "pictures": false,
+      "hosts": [
+        "www.ansa.it"
+      ],
+      "terms": {
+        "read": "2026-12-07",
+        "address": "https://www.ansa.it/sito/static/ansa_rss.html",
+        "verdict": "allowed_with_condition",
+        "pictures": "unclear",
+        "private_only": true,
+        "section": "ANSA"
+      },
+      "note": {
+        "de": "Nur privat und nicht kommerziell, angezeigt wie in einem Feed-Leser.",
+        "en": "Private and non-commercial only, shown as in a feed reader.",
+        "es": "Solo uso privado y no comercial, mostrado como en un lector de feeds.",
+        "it": "Solo uso privato e non commerciale, mostrato come in un lettore di feed.",
+        "fr": "Usage privé et non commercial uniquement, affiché comme dans un lecteur de flux.",
+        "ar": "للاستخدام الشخصي غير التجاري فقط، ويُعرض كما في قارئ الموجزات."
+      }
+    },
+    "adnkronos": {
+      "name": "Adnkronos",
+      "pictures": false,
+      "hosts": [
+        "www.adnkronos.com"
+      ],
+      "terms": {
+        "read": "2026-12-07",
+        "address": "https://www.adnkronos.com/rss",
+        "verdict": "allowed_with_condition",
+        "pictures": "unclear",
+        "private_only": true,
+        "section": "Adnkronos"
+      },
+      "note": {
+        "de": "Nur privat und nicht kommerziell, nicht an öffentlichen Orten zeigen.",
+        "en": "Private and non-commercial only, not to be shown in public places.",
+        "es": "Solo uso privado y no comercial, no mostrar en lugares públicos.",
+        "it": "Solo uso privato e non commerciale, da non mostrare in luoghi pubblici.",
+        "fr": "Usage privé et non commercial uniquement, à ne pas afficher dans des lieux publics.",
+        "ar": "للاستخدام الشخصي غير التجاري فقط، ولا يُعرض في الأماكن العامة."
+      }
+    },
+    "governo": {
+      "name": "Governo italiano",
+      "pictures": false,
+      "hosts": [
+        "www.governo.it"
+      ],
+      "attribution": "Governo italiano (governo.it), CC BY 3.0",
+      "terms": {
+        "read": "2026-12-07",
+        "address": "https://www.governo.it/it/note-legali",
+        "verdict": "allowed_with_condition",
+        "pictures": "unclear",
+        "private_only": false,
+        "section": "Governo italiano"
+      },
+      "note": {
+        "de": "Mitteilungen der Regierung, frei unter CC BY 3.0 mit Nennung der Quelle.",
+        "en": "Government announcements, free under CC BY 3.0 with the source credited.",
+        "es": "Comunicados del Gobierno, libres bajo CC BY 3.0 citando la fuente.",
+        "it": "Comunicati del Governo, liberi con licenza CC BY 3.0 citando la fonte.",
+        "fr": "Communiqués du gouvernement, libres sous CC BY 3.0 avec mention de la source.",
+        "ar": "بيانات الحكومة، متاحة بموجب CC BY 3.0 مع ذكر المصدر."
+      }
+    },
+    "protezione-civile": {
+      "name": "Protezione Civile",
+      "pictures": false,
+      "hosts": [
+        "api.protezionecivile.it"
+      ],
+      "attribution": "Fonte: Dipartimento della Protezione Civile-Presidenza del Consiglio dei Ministri, CC BY 4.0",
+      "terms": {
+        "read": "2026-12-07",
+        "address": "https://www.protezionecivile.gov.it/it/approfondimento/note-legali-0/",
+        "verdict": "allowed_with_condition",
+        "pictures": "unclear",
+        "private_only": false,
+        "section": "Protezione Civile"
+      },
+      "note": {
+        "de": "Mitteilungen des Zivilschutzes, frei unter CC BY 4.0 mit Nennung der Quelle.",
+        "en": "Civil protection announcements, free under CC BY 4.0 with the source credited.",
+        "es": "Comunicados de Protección Civil, libres bajo CC BY 4.0 citando la fuente.",
+        "it": "Comunicati della Protezione Civile, liberi con licenza CC BY 4.0 citando la fonte.",
+        "fr": "Communiqués de la protection civile, libres sous CC BY 4.0 avec mention de la source.",
+        "ar": "بيانات الحماية المدنية، متاحة بموجب CC BY 4.0 مع ذكر المصدر."
+      }
+    },
+    "euronews": {
+      "name": "Euronews",
+      "pictures": false,
+      "hosts": [
+        "de.euronews.com",
+        "www.euronews.com",
+        "es.euronews.com",
+        "it.euronews.com",
+        "fr.euronews.com",
+        "arabic.euronews.com"
+      ],
+      "terms": {
+        "read": "2026-12-07",
+        "address": "https://www.euronews.com/terms-and-conditions",
+        "verdict": "allowed_with_condition",
+        "pictures": "unclear",
+        "private_only": true,
+        "section": "Euronews"
+      },
+      "note": {
+        "de": "Nur für den privaten, nicht kommerziellen Gebrauch im eigenen Haushalt.",
+        "en": "For private, non-commercial use in your own home only.",
+        "es": "Solo para uso privado y no comercial en el propio hogar.",
+        "it": "Solo per uso privato e non commerciale nella propria casa.",
+        "fr": "Uniquement pour un usage privé et non commercial à la maison.",
+        "ar": "للاستخدام الشخصي غير التجاري في المنزل فقط."
+      }
+    },
+    "gov-uk": {
+      "name": "GOV.UK",
+      "pictures": false,
+      "hosts": [
+        "www.gov.uk"
+      ],
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0",
+      "terms": {
+        "read": "2026-12-07",
+        "address": "https://www.gov.uk/help/terms-conditions",
+        "verdict": "allowed_with_condition",
+        "pictures": "unclear",
+        "private_only": false,
+        "section": "GOV.UK"
+      },
+      "note": {
+        "de": "Mitteilungen der britischen Regierung, frei unter der Open Government Licence.",
+        "en": "UK government announcements, free under the Open Government Licence.",
+        "es": "Comunicados del Gobierno británico, libres bajo la Open Government Licence.",
+        "it": "Comunicati del governo britannico, liberi con la Open Government Licence.",
+        "fr": "Communiqués du gouvernement britannique, libres sous l’Open Government Licence.",
+        "ar": "بيانات الحكومة البريطانية، متاحة بموجب Open Government Licence."
+      }
+    },
+    "european-commission": {
+      "name": "European Commission",
+      "pictures": false,
+      "hosts": [
+        "commission.europa.eu"
+      ],
+      "attribution": "© European Union, CC BY 4.0",
+      "terms": {
+        "read": "2026-12-07",
+        "address": "https://commission.europa.eu/legal-notice_en",
+        "verdict": "allowed_with_condition",
+        "pictures": "unclear",
+        "private_only": false,
+        "section": "European Commission"
+      },
+      "note": {
+        "de": "Mitteilungen der Europäischen Kommission, frei unter CC BY 4.0 mit Nennung.",
+        "en": "European Commission announcements, free under CC BY 4.0 with a credit.",
+        "es": "Comunicados de la Comisión Europea, libres bajo CC BY 4.0 citando la fuente.",
+        "it": "Comunicati della Commissione europea, liberi con licenza CC BY 4.0 citando la fonte.",
+        "fr": "Communiqués de la Commission européenne, libres sous CC BY 4.0 avec mention de la source.",
+        "ar": "بيانات المفوضية الأوروبية، متاحة بموجب CC BY 4.0 مع ذكر المصدر."
+      }
+    },
+    "unric": {
+      "name": "UNRIC",
+      "pictures": false,
+      "hosts": [
+        "unric.org"
+      ],
+      "attribution": "UN Information (UNRIC, unric.org)",
+      "terms": {
+        "read": "2026-12-13",
+        "address": "https://unric.org/de/nutzungsbedingungen/",
+        "verdict": "allowed_with_condition",
+        "pictures": "not_allowed",
+        "private_only": true,
+        "section": "UNRIC"
+      },
+      "note": {
+        "de": "Nachrichten der Vereinten Nationen, nur für den persönlichen, nicht kommerziellen Gebrauch. Jede Meldung nennt UN Information.",
+        "en": "News of the United Nations, for personal, non-commercial use only. Every story names UN Information.",
+        "es": "Noticias de las Naciones Unidas, solo para uso personal y no comercial. Cada noticia cita UN Information.",
+        "it": "Notizie delle Nazioni Unite, solo per uso personale e non commerciale. Ogni notizia indica UN Information.",
+        "fr": "Actualités des Nations unies, pour un usage personnel et non commercial uniquement. Chaque info cite UN Information.",
+        "ar": "أخبار الأمم المتحدة، للاستخدام الشخصي غير التجاري فقط. يذكر كل خبر UN Information."
+      }
+    },
+    "vie-publique": {
+      "name": "vie-publique.fr",
+      "pictures": false,
+      "hosts": [
+        "www.vie-publique.fr"
+      ],
+      "attribution": "Source : Vie publique (vie-publique.fr), Licence Ouverte 2.0",
+      "terms": {
+        "read": "2026-12-13",
+        "address": "https://www.vie-publique.fr/utiliser-nos-contenus",
+        "verdict": "allowed_with_condition",
+        "pictures": "unclear",
+        "private_only": false,
+        "section": "vie-publique.fr"
+      },
+      "note": {
+        "de": "Meldungen von Vie publique, frei unter der Licence Ouverte 2.0 mit Nennung der Quelle und des Datums.",
+        "en": "Vie publique reports, free under the Licence Ouverte 2.0 with the source and the date named.",
+        "es": "Noticias de Vie publique, libres bajo la Licence Ouverte 2.0 citando la fuente y la fecha.",
+        "it": "Notizie di Vie publique, libere con la Licence Ouverte 2.0 citando fonte e data.",
+        "fr": "Actualités de Vie publique, libres sous la Licence Ouverte 2.0 avec mention de la source et de la date.",
+        "ar": "أخبار Vie publique، متاحة بموجب Licence Ouverte 2.0 مع ذكر المصدر والتاريخ."
+      }
+    },
+    "npr": {
+      "name": "NPR",
+      "pictures": false,
+      "hosts": [
+        "feeds.npr.org"
+      ],
+      "terms": {
+        "read": "2026-12-13",
+        "address": "https://www.npr.org/about-npr/179876898/terms-of-use",
+        "verdict": "allowed_with_condition",
+        "pictures": "unclear",
+        "private_only": true,
+        "section": "NPR"
+      },
+      "note": {
+        "de": "Nur für den persönlichen, nicht kommerziellen Gebrauch. Jede Meldung nennt NPR, ein gekürzter Text endet mit „…“.",
+        "en": "For personal, non-commercial use only. Every story names NPR, and a shortened text ends in “…”.",
+        "es": "Solo para uso personal y no comercial. Cada noticia cita NPR y un texto acortado termina en «…».",
+        "it": "Solo per uso personale e non commerciale. Ogni notizia indica NPR e un testo abbreviato termina con «…».",
+        "fr": "Uniquement pour un usage personnel et non commercial. Chaque info cite NPR et un texte raccourci se termine par « … ».",
+        "ar": "للاستخدام الشخصي غير التجاري فقط. يذكر كل خبر NPR، ويُختم النص المختصر بـ «…»."
+      }
+    },
+    "white-house": {
+      "name": "The White House",
+      "pictures": false,
+      "hosts": [
+        "www.whitehouse.gov"
+      ],
+      "attribution": "The White House (whitehouse.gov)",
+      "terms": {
+        "read": "2026-12-13",
+        "address": "https://www.whitehouse.gov/copyright/",
+        "verdict": "allowed",
+        "pictures": "unclear",
+        "private_only": false,
+        "section": "The White House"
+      },
+      "note": {
+        "de": "Mitteilungen der US-Regierung, ihre Texte sind nicht urheberrechtlich geschützt.",
+        "en": "US government announcements, their texts are not protected by copyright.",
+        "es": "Comunicados del Gobierno de EE. UU., sus textos no están protegidos por derechos de autor.",
+        "it": "Comunicati del governo degli Stati Uniti, i cui testi non sono protetti dal diritto d’autore.",
+        "fr": "Communiqués du gouvernement américain, dont les textes ne sont pas protégés par le droit d’auteur.",
+        "ar": "بيانات حكومة الولايات المتحدة، ولا تحميها حقوق النشر."
+      }
+    },
+    "deutsche-welle": {
+      "name": "Deutsche Welle",
+      "pictures": false,
+      "hosts": [
+        "rss.dw.com"
+      ],
+      "terms": {
+        "read": "2026-12-13",
+        "address": "https://corporate.dw.com/en/free-use-of-dw-content/a-77069962",
+        "verdict": "allowed_with_condition",
+        "pictures": "unclear",
+        "private_only": true,
+        "section": "Deutsche Welle"
+      },
+      "note": {
+        "de": "Nur für den privaten, nicht kommerziellen Gebrauch, nichts davon wird veröffentlicht.",
+        "en": "For private, non-commercial use only, nothing of it is published.",
+        "es": "Solo para uso privado y no comercial, nada de ello se publica.",
+        "it": "Solo per uso privato e non commerciale, nulla viene pubblicato.",
+        "fr": "Uniquement pour un usage privé et non commercial, rien n’est publié.",
+        "ar": "للاستخدام الخاص غير التجاري فقط، ولا يُنشر منه شيء."
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "tagesschau-headlines",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/homepage",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "headlines",
+      "max_items": 8,
+      "limit_bytes": 4000000,
+      "order": "breaking_first"
+    },
+    {
+      "id": "tagesschau-business",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?ressort=wirtschaft",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "business",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "order": "finance_first"
+    },
+    {
+      "id": "tagesschau-sports",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?ressort=sport",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "sports",
+      "max_items": 10,
+      "limit_bytes": 4000000
+    },
+    {
+      "id": "tagesschau-world",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?ressort=ausland",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "world",
+      "max_items": 10,
+      "limit_bytes": 4000000
+    },
+    {
+      "id": "tagesschau-science",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?ressort=wissen",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "science",
+      "max_items": 10,
+      "limit_bytes": 4000000
+    },
+    {
+      "id": "tagesschau-regional-bw",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=1",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Baden-Württemberg",
+        "en": "Baden-Württemberg",
+        "es": "Baden-Wurtemberg",
+        "it": "Baden-Württemberg",
+        "fr": "Bade-Wurtemberg",
+        "ar": "بادن-فورتمبيرغ"
+      }
+    },
+    {
+      "id": "tagesschau-regional-by",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=2",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Bayern",
+        "en": "Bavaria",
+        "es": "Baviera",
+        "it": "Baviera",
+        "fr": "Bavière",
+        "ar": "بافاريا"
+      }
+    },
+    {
+      "id": "tagesschau-regional-be",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=3",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Berlin",
+        "en": "Berlin",
+        "es": "Berlín",
+        "it": "Berlino",
+        "fr": "Berlin",
+        "ar": "برلين"
+      }
+    },
+    {
+      "id": "tagesschau-regional-bb",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=4",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Brandenburg",
+        "en": "Brandenburg",
+        "es": "Brandeburgo",
+        "it": "Brandeburgo",
+        "fr": "Brandebourg",
+        "ar": "براندنبورغ"
+      }
+    },
+    {
+      "id": "tagesschau-regional-hb",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=5",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Bremen",
+        "en": "Bremen",
+        "es": "Bremen",
+        "it": "Brema",
+        "fr": "Brême",
+        "ar": "بريمن"
+      }
+    },
+    {
+      "id": "tagesschau-regional-hh",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=6",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Hamburg",
+        "en": "Hamburg",
+        "es": "Hamburgo",
+        "it": "Amburgo",
+        "fr": "Hambourg",
+        "ar": "هامبورغ"
+      }
+    },
+    {
+      "id": "tagesschau-regional-he",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=7",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Hessen",
+        "en": "Hesse",
+        "es": "Hesse",
+        "it": "Assia",
+        "fr": "Hesse",
+        "ar": "هسن"
+      }
+    },
+    {
+      "id": "tagesschau-regional-mv",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=8",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Mecklenburg-Vorpommern",
+        "en": "Mecklenburg-Western Pomerania",
+        "es": "Mecklemburgo-Pomerania Occidental",
+        "it": "Meclemburgo-Pomerania Anteriore",
+        "fr": "Mecklembourg-Poméranie-Occidentale",
+        "ar": "مكلنبورغ-فوربومرن"
+      }
+    },
+    {
+      "id": "tagesschau-regional-ni",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=9",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Niedersachsen",
+        "en": "Lower Saxony",
+        "es": "Baja Sajonia",
+        "it": "Bassa Sassonia",
+        "fr": "Basse-Saxe",
+        "ar": "ساكسونيا السفلى"
+      }
+    },
+    {
+      "id": "tagesschau-regional-nw",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=10",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Nordrhein-Westfalen",
+        "en": "North Rhine-Westphalia",
+        "es": "Renania del Norte-Westfalia",
+        "it": "Renania Settentrionale-Vestfalia",
+        "fr": "Rhénanie-du-Nord-Westphalie",
+        "ar": "شمال الراين-وستفاليا"
+      }
+    },
+    {
+      "id": "tagesschau-regional-rp",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=11",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Rheinland-Pfalz",
+        "en": "Rhineland-Palatinate",
+        "es": "Renania-Palatinado",
+        "it": "Renania-Palatinato",
+        "fr": "Rhénanie-Palatinat",
+        "ar": "راينلاند-بفالز"
+      }
+    },
+    {
+      "id": "tagesschau-regional-sl",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=12",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Saarland",
+        "en": "Saarland",
+        "es": "Sarre",
+        "it": "Saarland",
+        "fr": "Sarre",
+        "ar": "زارلاند"
+      }
+    },
+    {
+      "id": "tagesschau-regional-sn",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=13",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Sachsen",
+        "en": "Saxony",
+        "es": "Sajonia",
+        "it": "Sassonia",
+        "fr": "Saxe",
+        "ar": "ساكسونيا"
+      }
+    },
+    {
+      "id": "tagesschau-regional-st",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=14",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Sachsen-Anhalt",
+        "en": "Saxony-Anhalt",
+        "es": "Sajonia-Anhalt",
+        "it": "Sassonia-Anhalt",
+        "fr": "Saxe-Anhalt",
+        "ar": "ساكسونيا-أنهالت"
+      }
+    },
+    {
+      "id": "tagesschau-regional-sh",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=15",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Schleswig-Holstein",
+        "en": "Schleswig-Holstein",
+        "es": "Schleswig-Holstein",
+        "it": "Schleswig-Holstein",
+        "fr": "Schleswig-Holstein",
+        "ar": "شليسفيغ-هولشتاين"
+      }
+    },
+    {
+      "id": "tagesschau-regional-th",
+      "operator": "tagesschau",
+      "site": "tagesschau.de",
+      "reader": "tagesschau",
+      "address": "https://www.tagesschau.de/api2u/news/?regions=16",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "regional",
+      "max_items": 10,
+      "limit_bytes": 4000000,
+      "label": {
+        "de": "Thüringen",
+        "en": "Thuringia",
+        "es": "Turingia",
+        "it": "Turingia",
+        "fr": "Thuringe",
+        "ar": "تورينغن"
+      }
+    },
+    {
+      "id": "heise-tech",
+      "operator": "heise",
+      "site": "heise.de",
+      "reader": "feed",
+      "address": "https://www.heise.de/rss/heise-top-atom.xml",
+      "language": "de",
+      "countries": [
+        "DE"
+      ],
+      "category": "tech",
+      "max_items": 10,
+      "limit_bytes": 3000000
+    },
+    {
+      "id": "bbc-arabic",
+      "operator": "bbc",
+      "site": "bbc.com/arabic",
+      "reader": "feed",
+      "address": "https://feeds.bbci.co.uk/arabic/rss.xml",
+      "language": "ar",
+      "countries": [],
+      "category": "headlines",
+      "max_items": 5,
+      "limit_bytes": 3000000
+    },
+    {
+      "id": "france24-arabic",
+      "operator": "france24",
+      "site": "france24.com/ar",
+      "reader": "feed",
+      "address": "https://www.france24.com/ar/rss",
+      "language": "ar",
+      "countries": [],
+      "category": "headlines",
+      "max_items": 5,
+      "limit_bytes": 3000000
+    },
+    {
+      "id": "ansa-headlines",
+      "operator": "ansa",
+      "site": "ansa.it",
+      "reader": "feed",
+      "address": "https://www.ansa.it/sito/ansait_rss.xml",
+      "language": "it",
+      "countries": [
+        "IT"
+      ],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 1000000
+    },
+    {
+      "id": "adnkronos-headlines",
+      "operator": "adnkronos",
+      "site": "adnkronos.com",
+      "reader": "feed",
+      "address": "https://www.adnkronos.com/RSS_PrimaPagina.xml",
+      "language": "it",
+      "countries": [
+        "IT"
+      ],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 1000000
+    },
+    {
+      "id": "governo-headlines",
+      "operator": "governo",
+      "site": "governo.it",
+      "reader": "feed",
+      "address": "https://www.governo.it/feed/rss",
+      "language": "it",
+      "countries": [
+        "IT"
+      ],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 1000000
+    },
+    {
+      "id": "protezione-civile",
+      "operator": "protezione-civile",
+      "site": "protezionecivile.gov.it",
+      "reader": "feed",
+      "address": "https://api.protezionecivile.it/default/dpcPortalGenerateRss?categoria=notizia",
+      "language": "it",
+      "countries": [
+        "IT"
+      ],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 1000000,
+      "link_filter": "/it/"
+    },
+    {
+      "id": "euronews-de",
+      "operator": "euronews",
+      "site": "de.euronews.com",
+      "reader": "feed",
+      "address": "https://de.euronews.com/rss?format=mrss&level=theme&name=news",
+      "language": "de",
+      "countries": [],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 2000000
+    },
+    {
+      "id": "euronews-en",
+      "operator": "euronews",
+      "site": "euronews.com",
+      "reader": "feed",
+      "address": "https://www.euronews.com/rss?format=mrss&level=theme&name=news",
+      "language": "en",
+      "countries": [],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 2000000
+    },
+    {
+      "id": "euronews-es",
+      "operator": "euronews",
+      "site": "es.euronews.com",
+      "reader": "feed",
+      "address": "https://es.euronews.com/rss?format=mrss&level=theme&name=news",
+      "language": "es",
+      "countries": [],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 2000000
+    },
+    {
+      "id": "euronews-it",
+      "operator": "euronews",
+      "site": "it.euronews.com",
+      "reader": "feed",
+      "address": "https://it.euronews.com/rss?format=mrss&level=theme&name=news",
+      "language": "it",
+      "countries": [],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 2000000
+    },
+    {
+      "id": "euronews-fr",
+      "operator": "euronews",
+      "site": "fr.euronews.com",
+      "reader": "feed",
+      "address": "https://fr.euronews.com/rss?format=mrss&level=theme&name=news",
+      "language": "fr",
+      "countries": [],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 2000000
+    },
+    {
+      "id": "euronews-ar",
+      "operator": "euronews",
+      "site": "arabic.euronews.com",
+      "reader": "feed",
+      "address": "https://arabic.euronews.com/rss?format=mrss&level=theme&name=news",
+      "language": "ar",
+      "countries": [],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 2000000
+    },
+    {
+      "id": "gov-uk",
+      "operator": "gov-uk",
+      "site": "gov.uk",
+      "reader": "feed",
+      "address": "https://www.gov.uk/search/news-and-communications.atom",
+      "language": "en",
+      "countries": [
+        "GB"
+      ],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 1000000
+    },
+    {
+      "id": "european-commission",
+      "operator": "european-commission",
+      "site": "commission.europa.eu",
+      "reader": "feed",
+      "address": "https://commission.europa.eu/node/33506/rss_en",
+      "language": "en",
+      "countries": [],
+      "category": "world",
+      "max_items": 10,
+      "limit_bytes": 1000000
+    },
+    {
+      "id": "unric-de",
+      "operator": "unric",
+      "site": "unric.org/de",
+      "reader": "feed",
+      "address": "https://unric.org/de/feed/",
+      "language": "de",
+      "countries": [],
+      "category": "world",
+      "max_items": 10,
+      "limit_bytes": 1000000
+    },
+    {
+      "id": "unric-it",
+      "operator": "unric",
+      "site": "unric.org/it",
+      "reader": "feed",
+      "address": "https://unric.org/it/feed/",
+      "language": "it",
+      "countries": [],
+      "category": "world",
+      "max_items": 10,
+      "limit_bytes": 1000000
+    },
+    {
+      "id": "vie-publique",
+      "operator": "vie-publique",
+      "site": "vie-publique.fr",
+      "reader": "feed",
+      "address": "https://www.vie-publique.fr/actualites-feeds.xml",
+      "language": "fr",
+      "countries": [
+        "FR"
+      ],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 1000000
+    },
+    {
+      "id": "npr-news",
+      "operator": "npr",
+      "site": "npr.org",
+      "reader": "feed",
+      "address": "https://feeds.npr.org/1001/rss.xml",
+      "language": "en",
+      "countries": [
+        "US"
+      ],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 1000000
+    },
+    {
+      "id": "white-house",
+      "operator": "white-house",
+      "site": "whitehouse.gov",
+      "reader": "feed",
+      "address": "https://www.whitehouse.gov/news/feed/",
+      "language": "en",
+      "countries": [
+        "US"
+      ],
+      "category": "headlines",
+      "max_items": 10,
+      "limit_bytes": 1500000
+    },
+    {
+      "id": "dw-de",
+      "operator": "deutsche-welle",
+      "site": "dw.com/de",
+      "reader": "feed",
+      "address": "https://rss.dw.com/xml/rss-de-all",
+      "language": "de",
+      "countries": [],
+      "category": "world",
+      "max_items": 10,
+      "limit_bytes": 2000000
+    },
+    {
+      "id": "dw-en",
+      "operator": "deutsche-welle",
+      "site": "dw.com/en",
+      "reader": "feed",
+      "address": "https://rss.dw.com/xml/rss-en-all",
+      "language": "en",
+      "countries": [],
+      "category": "world",
+      "max_items": 10,
+      "limit_bytes": 2000000
+    },
+    {
+      "id": "dw-ar",
+      "operator": "deutsche-welle",
+      "site": "dw.com/ar",
+      "reader": "feed",
+      "address": "https://rss.dw.com/xml/rss-ar-all",
+      "language": "ar",
+      "countries": [],
+      "category": "world",
+      "max_items": 10,
+      "limit_bytes": 2000000
+    },
+    {
+      "id": "dw-es",
+      "operator": "deutsche-welle",
+      "site": "dw.com/es",
+      "reader": "feed",
+      "address": "https://rss.dw.com/xml/rss-sp-all",
+      "language": "es",
+      "countries": [],
+      "category": "world",
+      "max_items": 10,
+      "limit_bytes": 2000000
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Publishes the website (website/) on GitHub Pages, only by hand. Switched off for now: the project
+# starts without a website, so no push starts it and nothing is published. To publish the website, fill
+# in the legal notice (website/src/site.json), set WEBSITE_PUBLISHED in tests/static/release.py and add
+# the trigger again:
+#   push:
+#     branches: [main]
+#     paths: ["website/**"]
+# The only workflow that may write: the deploy job alone gets pages: write and id-token: write,
+# everything else only reads. Every action is pinned by its commit, as in check.yml
+# (tests/build/test_workflow.py checks both). Once, in the settings of the repository:
+# Pages -> Source: GitHub Actions.
+name: pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time. A newer one waits instead of breaking off one that runs.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build and upload the site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: The pages are current (website/tools/build.py --check)
+        run: python3 website/tools/build.py --check
+
+      # Only what the pages load: the sources, the tools and the README stay in the repository.
+      - name: Gather the public files
+        run: rsync --archive --exclude=/src/ --exclude=/tools/ --exclude=/README.md website/ _site/
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    name: deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

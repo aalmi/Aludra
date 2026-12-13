@@ -1,0 +1,18 @@
+{
+  "title": "Stocks",
+  "loading": "Loading prices …",
+  "problems": {
+    "key_rejected": "The access key is not accepted.",
+    "rate_limited": "Too many requests. Please try again later.",
+    "unavailable": "Prices cannot be fetched right now.",
+    "no_quotes": "There are no prices for the chosen stocks."
+  },
+  "prices": {
+    "EUR": "€{value}",
+    "USD": "${value}"
+  },
+  "rise": "+{value}%",
+  "fall": "{value}%",
+  "dayHigh": "High {value}",
+  "dayLow": "Low {value}"
+}

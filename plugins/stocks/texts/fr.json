@@ -1,0 +1,18 @@
+{
+  "title": "Actions",
+  "loading": "Chargement des cours…",
+  "problems": {
+    "key_rejected": "La clé d’accès n’est pas acceptée.",
+    "rate_limited": "Trop de requêtes. Veuillez réessayer plus tard.",
+    "unavailable": "Les cours sont indisponibles pour le moment.",
+    "no_quotes": "Aucun cours pour les actions choisies."
+  },
+  "prices": {
+    "EUR": "{value} €",
+    "USD": "{value} $"
+  },
+  "rise": "+{value} %",
+  "fall": "{value} %",
+  "dayHigh": "Max {value}",
+  "dayLow": "Min {value}"
+}

@@ -1,0 +1,375 @@
+#!/bin/sh
+# Saves what an Aludra keeps of its own onto the USB stick of the sealed system, so that the
+# installer on that stick puts it back onto the new partition data (docs/updates.md).
+# Runs on the frame as root, on the old
+# layout (one system partition) and on the sealed system alike, and on a frame from before the
+# rename to Aludra (OLD_NAME below).
+#
+# Usage: aludra-backup [--no-arm]
+#   or from the computer, for a frame whose system has no such tool yet:
+#        ssh root@<frame> sh -s < rootfs/usr/local/bin/aludra-backup
+#   --no-arm  saves and checks, but leaves the stick unarmed (no aludra-install.txt, no BootNext)
+#
+# In this order, and nothing of it erases anything on the frame:
+#  1. Finds the stick: the one USB drive with efi, system-a, data and the photo volume (ALUDRA,
+#     or FOTOS on a stick written before the rename) whose system can put back a backup of this
+#     format (BACKUP_FORMAT in its sealed.env).
+#  2. Disarms it and announces the backup (aludra-restore.txt). From then on the installer of the
+#     stick erases the tablet only after it found the whole backup unchanged.
+#  3. Stops the frame: nothing changes while it saves, and what would change afterwards would be
+#     lost. A failure starts it again.
+#  4. Writes aludra-backup/ onto the photo volume of the stick: data.tar.000, .001, ... (the data area without image
+#     cache and unfinished uploads, in parts of 1000 MiB, which FAT32 takes as well), device.tar
+#     (what the old layout keeps in the system: machine ID, SSH host keys, time zone, settings
+#     still in /etc/aludra), backup.txt. The files of a frame from before the rename are saved
+#     as those of the users of today (owner_maps).
+#  5. Reads it back from the stick (the cache dropped first), compares it with the frame file by
+#     file (tar --compare) and writes the checksums last (SHA256SUMS): the backup is complete only
+#     with them.
+#  6. Arms the stick (aludra-install.txt) and asks the firmware to start from it once (BootNext).
+# Then "systemctl reboot" starts the installation, "systemctl start" with the units the last line
+# names goes back to the frame. Messages are English, like those of the other scripts.
+set -eu
+umask 077
+export LC_ALL=C
+
+# The name the frame carries in its paths, units and users. A frame installed before the rename
+# to Aludra carries the old name there, and this tool is the one program that has to read such a
+# frame: the stick, the backup on it and the installed system know only the name of today.
+NAME=aludra
+OLD_NAME=fotablet
+DATA=/srv/aludra
+OLD_DATA=/srv/fotablet
+CONFIGURATION=/etc/aludra
+VERSION=/usr/local/share/aludra/version
+ACCOUNTS="aludra aludra-plugin aludra-convert"
+WORK=/run/aludra-backup
+STICK=$WORK/stick
+SYSTEM=$WORK/system
+STAGE=$WORK/device
+FOLDER=aludra-backup
+FORMAT=1
+PART_BYTES=1000m
+# Not saved: the shrunk copies of the card photos (made again), uploads that did not finish, the
+# records of RAUC and of an update waiting for its slot (the slots are made anew).
+LEFT_OUT="./cache ./incoming ./rauc ./lost+found ./update/pending.json ./update/trial.json"
+ARM=yes
+STOPPED=no
+
+say() {
+    echo "aludra-backup: $*"
+}
+
+fail() {
+    echo "aludra-backup: STOPPED: $*" >&2
+    exit 1
+}
+
+# The frame runs again after a failure, and nothing stays mounted.
+finish() {
+    status=$?
+    umount "$SYSTEM" 2>/dev/null || true
+    umount "$STICK" 2>/dev/null || true
+    rm -rf "$STAGE"
+    if [ "$status" != 0 ] && [ "$STOPPED" = yes ]; then
+        # shellcheck disable=SC2086 # a list of units
+        systemctl start $FRAME_UNITS || true
+        say "the frame runs again"
+    fi
+    exit "$status"
+}
+
+# name_of_frame: the paths and units of the frame the tool runs on. The old name only where
+# nothing of today's is found (see OLD_NAME above).
+name_of_frame() {
+    if [ ! -d "$DATA" ] && [ -d "$OLD_DATA" ]; then
+        NAME=$OLD_NAME
+        DATA=$OLD_DATA
+        CONFIGURATION=/etc/$OLD_NAME
+        VERSION=/usr/local/share/$OLD_NAME/version
+        say "this frame is from before the rename to Aludra: its data are in $DATA"
+    fi
+    FRAME_UNITS="$NAME-display.service $NAME.service $NAME-card.service"
+}
+
+# owner_maps: for tar, the users and groups of a frame from before the rename under the names of
+# today, each with the number it has here: the installed system finds them by name, and this
+# frame, which does not know the names, compares by number. Sets MAPS to the options, empty on
+# a frame of today.
+owner_maps() {
+    MAPS=""
+    [ "$NAME" = "$OLD_NAME" ] || return 0
+    : > "$WORK/owners"
+    : > "$WORK/groups"
+    for account in $ACCOUNTS; do
+        old=$OLD_NAME${account#aludra}
+        uid=$(getent passwd "$old" | cut -d: -f3)
+        gid=$(getent group "$old" | cut -d: -f3)
+        [ -z "$uid" ] || echo "$old $account:$uid" >> "$WORK/owners"
+        [ -z "$gid" ] || echo "$old $account:$gid" >> "$WORK/groups"
+    done
+    MAPS="--owner-map=$WORK/owners --group-map=$WORK/groups"
+}
+
+# system_disk: the drive the running system lies on (as common.sh tells it, which an older frame
+# may not have)
+system_disk() {
+    source=$(findmnt -no SOURCE / 2>/dev/null || true)
+    disk=$(lsblk -no PKNAME "$source" 2>/dev/null | head -n 1)
+    if [ -z "$disk" ]; then
+        mapping=$(readlink -f "$source" 2>/dev/null || true)
+        for below in "/sys/class/block/${mapping##*/}/slaves/"*; do
+            if [ -e "$below" ]; then disk=${below##*/}; break; fi
+        done
+    fi
+    if [ -n "$disk" ] && [ -e "/sys/class/block/$disk/partition" ]; then
+        disk=$(lsblk -no PKNAME "/dev/$disk" 2>/dev/null | head -n 1)
+    fi
+    echo "$disk"
+}
+
+# partition <disk> <number>: the device of a partition of a drive (sda: sda5, mmcblk1: mmcblk1p5)
+partition() {
+    case "$1" in *[0-9]) echo "/dev/${1}p$2" ;; *) echo "/dev/$1$2" ;; esac
+}
+
+# is_stick <disk>: partitions 1, 2, 4 and 5 carry the names of the sealed stick
+is_stick() {
+    for wanted in 1:efi 2:system-a 4:data; do
+        device=$(partition "$1" "${wanted%%:*}")
+        [ -b "$device" ] || return 1
+        [ "$(lsblk -no PARTLABEL "$device" 2>/dev/null)" = "${wanted#*:}" ] || return 1
+    done
+    device=$(partition "$1" 5)
+    [ -b "$device" ] || return 1
+    # FOTOS: a stick written before the photo volume was renamed to ALUDRA
+    case "$(lsblk -no PARTLABEL "$device" 2>/dev/null)" in ALUDRA|FOTOS) ;; *) return 1 ;; esac
+}
+
+# find_stick: sets DISK to the one USB drive that is such a stick, not the drive of the system
+find_stick() {
+    root_disk=$(system_disk)
+    DISK=""
+    for disk in $(lsblk -dno NAME,TRAN | awk '$2 == "usb" { print $1 }'); do
+        [ "$disk" != "$root_disk" ] || continue
+        is_stick "$disk" || continue
+        [ -z "$DISK" ] || fail "two sticks of the sealed system are plugged in ($DISK, $disk): pull one"
+        DISK=$disk
+    done
+    [ -n "$DISK" ] || fail "no stick of the sealed system (write-stick.sh <disk> sealed) is plugged in"
+    say "stick: /dev/$DISK ($(lsblk -dno MODEL,SIZE "/dev/$DISK" | tr -s ' '))"
+}
+
+# stick_can_restore: the system of the stick reads backups of this format
+stick_can_restore() {
+    mkdir -p "$SYSTEM"
+    mount -t ext4 -o ro,nosuid,nodev,noexec "$(partition "$DISK" 2)" "$SYSTEM" ||
+        fail "the system of the stick cannot be read"
+    grep -qx "BACKUP_FORMAT=$FORMAT" "$SYSTEM/usr/local/share/aludra/sealed.env" 2>/dev/null ||
+        fail "the system on the stick cannot put back a backup: write the stick with a newer build"
+    umount "$SYSTEM"
+}
+
+# open_stick: the photo volume of the stick, writable at $STICK (taken from /media/card if it is
+# mounted there)
+open_stick() {
+    photos=$(partition "$DISK" 5)
+    while findmnt -rno TARGET "$photos" >/dev/null 2>&1; do
+        umount "$(findmnt -rno TARGET "$photos" | head -n 1)" || fail "the photo volume of the stick is in use"
+    done
+    mkdir -p "$STICK"
+    mount -o rw,nosuid,nodev,noexec "$photos" "$STICK" || fail "the photo volume of the stick cannot be mounted"
+}
+
+# announce: no trigger of an earlier run, and the announcement before the first byte of the backup
+announce() {
+    rm -f "$STICK/aludra-install.txt" "$STICK/aludra-no-backup.txt"
+    sync
+    printf '%s\n' "Auf diesem Stick liegt eine Sicherung eines Aludra (Ordner $FOLDER)." \
+        "Die Installation löscht das Tablet nur, wenn sie vollständig und unverändert ist," \
+        "und spielt sie danach zurück." > "$STICK/aludra-restore.txt"
+    sync
+    rm -rf "${STICK:?}/$FOLDER"
+    mkdir "$STICK/$FOLDER"
+    sync
+}
+
+# stop_frame: the service, the display and the card (which may hold the stick) stop
+stop_frame() {
+    STOPPED=yes
+    # shellcheck disable=SC2086 # a list of units
+    systemctl stop $FRAME_UNITS
+    say "the frame is stopped while it saves"
+}
+
+# exclusions: the tar options for what is left out
+exclusions() {
+    for path in $LEFT_OUT; do printf -- '--exclude=%s\n' "$path"; done
+}
+
+# room: the stick has room for the data area and some to spare
+room() {
+    needed=$(du -skx "$DATA" | cut -f 1)
+    for path in $LEFT_OUT; do
+        [ ! -e "$DATA/$path" ] || needed=$((needed - $(du -skx "$DATA/$path" | cut -f 1)))
+    done
+    free=$(df -Pk "$STICK" | awk 'NR == 2 { print $4 }')
+    [ "$free" -gt $((needed + needed / 20 + 20480)) ] ||
+        fail "the photo volume of the stick has $((free / 1024)) MiB free, the backup needs about $((needed / 1024)) MiB"
+    say "saving about $((needed / 1024)) MiB"
+}
+
+# zone_name: the time zone of an old layout, from /etc/timezone or the link /etc/localtime
+zone_name() {
+    zone=$(head -n 1 /etc/timezone 2>/dev/null || true)
+    [ -n "$zone" ] || zone=$(readlink -f /etc/localtime 2>/dev/null | sed -n 's|.*/zoneinfo/||p')
+    printf '%s\n' "$zone" | grep -Eqx '[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*' || return 1
+    [ -f "/usr/share/zoneinfo/$zone" ] || return 1
+    echo "$zone"
+}
+
+# stage_device: what the old layout keeps in the system goes where the sealed system has it, on
+# data. A frame that keeps it on its data area already (the sealed system) stages nothing of it.
+stage_device() {
+    rm -rf "$STAGE"
+    mkdir -p "$STAGE"
+    if [ ! -e "$DATA/machine-id" ] && grep -Eqx '[0-9a-f]{32}' /etc/machine-id; then
+        cp /etc/machine-id "$STAGE/machine-id"
+        chmod 444 "$STAGE/machine-id"
+    fi
+    if [ ! -e "$DATA/ssh" ]; then
+        mkdir -m 700 "$STAGE/ssh"
+        for key in /etc/ssh/ssh_host_*_key /etc/ssh/ssh_host_*_key.pub; do
+            [ ! -s "$key" ] || [ -L "$key" ] || cp -p "$key" "$STAGE/ssh/"
+        done
+    fi
+    if [ ! -e "$DATA/time-zone" ] && zone=$(zone_name); then
+        mkdir -m 755 "$STAGE/time-zone"
+        ln -s "/usr/share/zoneinfo/$zone" "$STAGE/time-zone/localtime"
+        printf '%s\n' "$zone" > "$STAGE/time-zone/timezone"
+        chmod 644 "$STAGE/time-zone/timezone"
+    fi
+    for file in "$CONFIGURATION"/*; do
+        [ -f "$file" ] && [ ! -e "$DATA/configuration/${file##*/}" ] || continue
+        mkdir -p "$STAGE/configuration"
+        chmod 700 "$STAGE/configuration"
+        cp -p "$file" "$STAGE/configuration/"
+    done
+}
+
+# save: the archives onto the stick
+save() {
+    target=$STICK/$FOLDER
+    # The status of tar, not of split: a file it could not read would be missing without a word.
+    # The format posix (pax) keeps the times to the nanosecond: the ids of the photos are made
+    # from them (frame_service/photos/library.py), and the old format would round them to seconds.
+    {
+        # shellcheck disable=SC2046,SC2086 # one option per line, and the options of the maps
+        tar --create --format=posix --file=- --directory="$DATA" --one-file-system $MAPS \
+            --anchored $(exclusions) . ||
+            echo "tar ended with status $?" > "$WORK/tar-failed"
+    } | split -a 3 -d -b "$PART_BYTES" - "$target/data.tar."
+    [ ! -e "$WORK/tar-failed" ] || fail "the data area could not be read whole: $(cat "$WORK/tar-failed")"
+    [ -s "$target/data.tar.000" ] || fail "nothing of the data area was saved"
+    if [ -n "$(ls -A "$STAGE")" ]; then
+        # shellcheck disable=SC2046,SC2086 # the names in the stage, none with a blank
+        tar --create --format=posix --file="$target/device.tar" --directory="$STAGE" $MAPS \
+            $(ls -A "$STAGE")
+    fi
+    bytes=0
+    for part in "$target"/data.tar.*; do bytes=$((bytes + $(stat -c %s "$part"))); done
+    printf 'format=%s\nmade=%s\nsystem=%s\nbytes=%s\n' "$FORMAT" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+        "$(cat "$VERSION" 2>/dev/null || echo unknown)" "$bytes" \
+        > "$target/backup.txt"
+    sync
+}
+
+# check_saved: read back from the stick, compare with the frame, then the checksums
+check_saved() {
+    target=$STICK/$FOLDER
+    echo 3 > /proc/sys/vm/drop_caches
+    cat "$target"/data.tar.* | tar --compare --file=- --directory="$DATA" ||
+        fail "the backup on the stick differs from the frame"
+    if [ -e "$target/device.tar" ]; then
+        tar --compare --file="$target/device.tar" --directory="$STAGE" ||
+            fail "device.tar on the stick differs from the frame"
+    fi
+    echo 3 > /proc/sys/vm/drop_caches
+    (cd "$target" && sha256sum -- * > "$WORK/SHA256SUMS")
+    cp "$WORK/SHA256SUMS" "$target/.SHA256SUMS.new"
+    sync
+    mv "$target/.SHA256SUMS.new" "$target/SHA256SUMS"
+    sync
+    say "saved and compared: $(sed -n 's/^bytes=//p' "$target/backup.txt") bytes in" \
+        "$(find "$DATA" -xdev | wc -l) entries of the data area"
+}
+
+# arm: the trigger of the installation, then BootNext to the stick
+arm() {
+    printf '%s\n' "Beim Start vom Stick wird der interne Speicher des Tablets gelöscht," \
+        "Aludra installiert und die Sicherung zurückgespielt." > "$STICK/aludra-install.txt"
+    sync
+    say "ARMED: the next start from this stick installs and puts the backup back"
+    if boot_next; then
+        say "the next start is from the stick (BootNext)"
+    else
+        say "the firmware could not be told to start from the stick: choose it in its boot menu"
+    fi
+}
+
+# boot_next: an entry of the firmware for the stick, used for the next start only
+boot_next() {
+    command -v efibootmgr >/dev/null || return 1
+    [ -d /sys/firmware/efi ] || return 1
+    loader='\EFI\BOOT\BOOTIA32.EFI'
+    [ "$(cat /sys/firmware/efi/fw_platform_size 2>/dev/null)" != 64 ] || loader='\EFI\BOOT\BOOTX64.EFI'
+    order=$(efibootmgr | sed -n 's/^BootOrder: *//p')
+    forget_stick_entries
+    efibootmgr -q -c -d "/dev/$DISK" -p 1 -L "Aludra Stick" -l "$loader" || return 1
+    number=$(stick_entries | tail -n 1)
+    [ -n "$number" ] || return 1
+    # the entry is not kept in the order: only this one start
+    [ -z "$order" ] || efibootmgr -q -o "$order" || true
+    efibootmgr -q -n "$number"
+}
+
+# stick_entries: the numbers of the boot entries named "Aludra Stick"
+stick_entries() {
+    tab=$(printf '\t')
+    efibootmgr 2>/dev/null |
+        sed -n "s/^Boot\([0-9A-Fa-f]\{4\}\)\*\{0,1\} Aludra Stick\($tab.*\)\{0,1\}\$/\1/p"
+}
+
+forget_stick_entries() {
+    for number in $(stick_entries); do efibootmgr -q -b "$number" -B || true; done
+}
+
+main() {
+    for word; do
+        case "$word" in --no-arm) ARM=no ;; *) fail "usage: aludra-backup [--no-arm]" ;; esac
+    done
+    [ "$(id -u)" = 0 ] || fail "run it as root"
+    name_of_frame
+    [ -d "$DATA" ] || fail "$DATA is missing: this is no Aludra"
+    trap finish EXIT
+    trap 'exit 1' INT TERM HUP
+    mkdir -p "$WORK"
+    rm -f "$WORK/tar-failed"
+    owner_maps
+    find_stick
+    stick_can_restore
+    stop_frame
+    open_stick
+    announce
+    room
+    stage_device
+    save
+    check_saved
+    if [ "$ARM" = yes ]; then arm; else say "not armed (--no-arm)"; fi
+    umount "$STICK"
+    sync
+    say "DONE. The frame stays stopped. Start the installation: systemctl reboot"
+    say "Or go back to the frame: systemctl start $FRAME_UNITS"
+}
+
+main "$@"

@@ -1,0 +1,51 @@
+# Aludra {version}
+
+{kind} (tag `{tag}`).
+
+## Files
+
+- `aludra-{asset}.raucb`: signed RAUC update bundle for devices and the photo card
+- `aludra-install-{asset}.img.xz`: installation image for the USB stick
+- `packages.txt`: every Debian package in the image with its version and source package
+- `debian-sources.tar`: the source package of every Debian package in the image, those
+  named in Built-Using included, and the GRUB build recipe. Unpack one with
+  `dpkg-source -x debian-sources/<name>_<version>.dsc`
+- `pins.env`: the snapshot of snapshot.debian.org all these packages come from
+- `SHA256SUMS`: checksums of all files of this release
+
+## Licences and source code
+
+Aludra is free software under the GNU General Public License, version 3 or later
+(GPL-3.0-or-later). Its source code is the tag `{tag}` of the repository.
+Third-party parts (Debian packages, Qt under LGPL-3.0, GRUB under GPL-3.0-or-later,
+vendor firmware) stay under their own licences. The corresponding source of every
+Debian package in the image is `debian-sources.tar`, next to the image in this release
+(`THIRD-PARTY.md`).
+The name and logo of Aludra are not licensed with it (`TRADEMARKS.md`).
+
+The display links Qt 6 dynamically. Qt is under the GNU Lesser General Public License,
+version 3 (LGPL-3.0), which builds on the GNU General Public License, version 3. Its source
+is in `debian-sources.tar` (`qt6-base`, `qt6-declarative`). The licence texts are at
+<https://www.gnu.org/licenses/lgpl-3.0.html> and <https://www.gnu.org/licenses/gpl-3.0.html>,
+and in the image under `/usr/share/common-licenses/LGPL-3` and `GPL-3`. The licence of every
+other package is in the image under `/usr/share/doc/<package>/copyright`.
+
+## Build, sign and install your own version (developer option)
+
+The image of this release locks root and has no SSH, so nothing can be copied onto a tablet
+that runs it. To run a version of your own, install a system you built yourself. Every step is
+in `docs/own-software.md` of the repository, in short:
+
+1. Check out the repository ({base}) at tag `{tag}`.
+2. Make your own keys with OpenSSL 3: `build/update-keys.sh root ~/own-keys owner`
+   and `build/update-keys.sh signing ~/own-keys build`.
+3. Put your SSH key into `build/authorized_keys`, and `root.pem` and `root.crl.pem` into
+   `build/sealed/rootfs/usr/local/share/aludra/rauc/` as `owner.pem` and `owner.crl.pem`.
+   Build with `build/run.sh sealed`.
+4. Write the stick with `sudo ./write-stick.sh <disk> sealed install` and put an empty
+   `aludra-no-backup.txt` on it. Installing erases the data area of the tablet, the photos
+   on the micro-SD card stay.
+5. On a tablet that runs your build, root can also add a root later
+   (`/srv/aludra/update/own-keys/`, then `systemctl restart rauc`). Sign your systems with
+   `build/bundle.sh` and put the `.raucb` bundle into the top folder of the photo card, or
+   serve it from your own source named in `/srv/aludra/update/own-source`.

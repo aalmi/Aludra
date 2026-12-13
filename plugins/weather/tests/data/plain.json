@@ -1,0 +1,140 @@
+{
+  "place": {
+    "lat": 52.52,
+    "lon": 13.405
+  },
+  "current": {
+    "temperature_c": 21.0,
+    "code": 2,
+    "is_day": true,
+    "wind_speed_kmh": 12.6,
+    "wind_direction_deg": 250.0
+  },
+  "days": [
+    {
+      "date": "2026-06-24",
+      "code": 2,
+      "min_c": 13.0,
+      "max_c": 24.0
+    },
+    {
+      "date": "2026-06-25",
+      "code": 0,
+      "min_c": 14.0,
+      "max_c": 27.0
+    },
+    {
+      "date": "2026-06-26",
+      "code": 1,
+      "min_c": 16.0,
+      "max_c": 30.0
+    },
+    {
+      "date": "2026-06-27",
+      "code": 95,
+      "min_c": 17.0,
+      "max_c": 28.0
+    },
+    {
+      "date": "2026-06-28",
+      "code": 61,
+      "min_c": 12.0,
+      "max_c": 19.0
+    },
+    {
+      "date": "2026-06-29",
+      "code": 3,
+      "min_c": 10.0,
+      "max_c": 17.0
+    },
+    {
+      "date": "2026-06-30",
+      "code": 2,
+      "min_c": 11.0,
+      "max_c": 21.0
+    }
+  ],
+  "hours": [
+    {
+      "time": 1782288000,
+      "hour": 10,
+      "temperature_c": 21.0,
+      "code": 2,
+      "is_day": true
+    },
+    {
+      "time": 1782291600,
+      "hour": 11,
+      "temperature_c": 22.0,
+      "code": 2,
+      "is_day": true
+    },
+    {
+      "time": 1782295200,
+      "hour": 12,
+      "temperature_c": 23.0,
+      "code": 1,
+      "is_day": true
+    },
+    {
+      "time": 1782298800,
+      "hour": 13,
+      "temperature_c": 24.0,
+      "code": 0,
+      "is_day": true
+    },
+    {
+      "time": 1782302400,
+      "hour": 14,
+      "temperature_c": 24.0,
+      "code": 0,
+      "is_day": true
+    },
+    {
+      "time": 1782306000,
+      "hour": 15,
+      "temperature_c": 24.0,
+      "code": 1,
+      "is_day": true
+    },
+    {
+      "time": 1782309600,
+      "hour": 16,
+      "temperature_c": 23.0,
+      "code": 2,
+      "is_day": true
+    },
+    {
+      "time": 1782313200,
+      "hour": 17,
+      "temperature_c": 22.0,
+      "code": 3,
+      "is_day": true
+    },
+    {
+      "time": 1782316800,
+      "hour": 18,
+      "temperature_c": 21.0,
+      "code": 61,
+      "is_day": true
+    },
+    {
+      "time": 1782320400,
+      "hour": 19,
+      "temperature_c": 19.0,
+      "code": 61,
+      "is_day": true
+    }
+  ],
+  "sun": {
+    "rise": 1782269029,
+    "set": 1782329612
+  },
+  "moon_phase_deg": 118.8,
+  "uv_index_max": null,
+  "air": null,
+  "fetched": {
+    "forecast": 1782288276,
+    "air": null
+  }
+}

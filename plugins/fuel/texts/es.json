@@ -1,0 +1,44 @@
+{
+  "fuels": {
+    "e5": "Súper E5",
+    "e10": "Súper E10",
+    "diesel": "Diésel"
+  },
+  "fuelsShort": {
+    "e5": "E5",
+    "e10": "E10",
+    "diesel": "Diésel"
+  },
+  "unnamed": "Gasolinera",
+  "closed": "cerrada",
+  "closedShort": "cerr.",
+  "noPrice": "–",
+  "distance": "{value} km",
+  "distanceClosed": "{distance} · cerrada",
+  "nameAndDistance": "{name} · {distance}",
+  "separator": " · ",
+  "chartNow": "Ahora",
+  "chartHigh": "Máx.",
+  "chartLow": "Mín.",
+  "chartCaption": "{name}, últimas 24 horas",
+  "noCourse": "La evolución de precios aparecerá cuando haya precios registrados.",
+  "orders": {
+    "price": "por precio",
+    "distance": "por distancia"
+  },
+  "credit": "Precios: Tankerkönig (MTS-K), CC BY 4.0 · tankerkoenig.de",
+  "problems": {
+    "key_rejected": "No se acepta la clave de acceso.",
+    "refused": "Tankerkönig no admite consultas en este momento.",
+    "unavailable": "Los precios del combustible no están disponibles ahora."
+  },
+  "loading": "Cargando precios del combustible…",
+  "nothingNearby": "No se encontró ninguna gasolinera en el radio elegido.",
+  "cheapest": "{fuel}, precio más bajo",
+  "noneOpen": "Ahora no hay ninguna gasolinera abierta con {fuel}.",
+  "allStations": {
+    "one": "Una gasolinera",
+    "other": "Las {count} gasolineras"
+  },
+  "shownRange": "{first}–{last} de {count}"
+}

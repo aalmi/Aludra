@@ -1,0 +1,9 @@
+{
+  "title": "Aktien",
+  "loading": "Die Kurse werden geladen …",
+  "problems": {"unavailable": "Die Kurse sind gerade nicht abrufbar."},
+  "prices": {"EUR": "{value} €", "USD": "{value} $"},
+  "rise": "+{value} %",
+  "fall": "{value} %",
+  "dayHigh": "Hoch {value}"
+}

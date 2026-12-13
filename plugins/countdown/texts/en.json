@@ -1,0 +1,34 @@
+{
+  "title": "Day counter",
+  "marksTitle": "Next milestones",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "yesterday": "Yesterday",
+  "leadUntil": "In",
+  "leadSince": "So far",
+  "leadAgo": "It’s been",
+  "units": {
+    "days": {"one": "day", "other": "days"},
+    "weeks": {"one": "week", "other": "weeks"},
+    "months": {"one": "month", "other": "months"},
+    "years": {"one": "year", "other": "years"}
+  },
+  "daysAfterLead": {"one": "day", "other": "days"},
+  "amounts": {
+    "days": {"one": "{count} day", "other": "{count} days"},
+    "weeks": {"one": "{count} week", "other": "{count} weeks"},
+    "months": {"one": "{count} month", "other": "{count} months"},
+    "years": {"one": "{count} year", "other": "{count} years"}
+  },
+  "inDays": {"one": "in {count} day", "other": "in {count} days"},
+  "inDaysLead": {"one": "In {count} day", "other": "In {count} days"},
+  "daysAgo": {"one": "{count} day ago", "other": "{count} days ago"},
+  "marks": {
+    "days": {"one": "{name}: {count} day", "other": "{name}: {count} days"},
+    "years": {"one": "{name}: {count} year", "other": "{name}: {count} years"}
+  },
+  "weekdayAndDate": "{weekday} {date}",
+  "shownRange": "{first}–{last} of {count}",
+  "separator": " · ",
+  "listSeparator": ", "
+}

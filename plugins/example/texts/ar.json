@@ -1,0 +1,53 @@
+{
+  "title": "بقي",
+  "largeTitle": "حتى ذلك اليوم",
+  "today": "اليوم",
+  "days": {
+    "zero": "يوم",
+    "one": "يوم",
+    "two": "يومان",
+    "few": "أيام",
+    "many": "يومًا",
+    "other": "يوم"
+  },
+  "weeks": {
+    "zero": "أسبوع",
+    "one": "أسبوع",
+    "two": "أسبوعان",
+    "few": "أسابيع",
+    "many": "أسبوعًا",
+    "other": "أسبوع"
+  },
+  "daysCount": {
+    "zero": "{count} يوم",
+    "one": "يوم واحد",
+    "two": "يومان",
+    "few": "{count} أيام",
+    "many": "{count} يومًا",
+    "other": "{count} يوم"
+  },
+  "weeksCount": {
+    "zero": "{count} أسبوع",
+    "one": "أسبوع واحد",
+    "two": "أسبوعان",
+    "few": "{count} أسابيع",
+    "many": "{count} أسبوعًا",
+    "other": "{count} أسبوع"
+  },
+  "until": "حتى {name}",
+  "yearLine": "اليوم {day} من {days}",
+  "units": {
+    "days": "أيام",
+    "weeks": "أسابيع"
+  },
+  "dayNames": {
+    "new_year": "رأس السنة",
+    "valentine": "عيد الحب",
+    "easter": "أحد الفصح",
+    "may_day": "عيد العمال",
+    "halloween": "الهالوين",
+    "st_nicholas": "عيد القديس نيقولاوس",
+    "christmas_eve": "ليلة عيد الميلاد",
+    "new_years_eve": "ليلة رأس السنة"
+  }
+}

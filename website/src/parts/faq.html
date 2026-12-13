@@ -1,0 +1,11 @@
+<section class="block faq" id="faq" aria-labelledby="faq-title">
+  <div class="block-head reveal">
+    <h2 id="faq-title">{{ faq.title }}</h2>
+  </div>
+  <div class="faq-list reveal">
+    {{# faq.items }}<details>
+      <summary>{{ q }}</summary>
+      <p>{{ a }}</p>
+    </details>
+    {{/ faq.items }}</div>
+</section>

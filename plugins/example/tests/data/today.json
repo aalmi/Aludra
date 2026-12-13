@@ -1,0 +1,12 @@
+{
+  "today": "2026-12-24",
+  "day_of_year": 358,
+  "days_in_year": 365,
+  "chosen": {"id": "christmas_eve", "name": "Heiligabend", "date": "2026-12-24", "days": 0},
+  "upcoming": [
+    {"id": "christmas_eve", "name": "Heiligabend", "date": "2026-12-24", "days": 0},
+    {"id": "new_years_eve", "name": "Silvester", "date": "2026-12-31", "days": 7},
+    {"id": "new_year", "name": "Neujahr", "date": "2027-01-01", "days": 8}
+  ],
+  "computed": 1782288276
+}

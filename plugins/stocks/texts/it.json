@@ -1,0 +1,18 @@
+{
+  "title": "Azioni",
+  "loading": "Caricamento delle quotazioni…",
+  "problems": {
+    "key_rejected": "La chiave di accesso non viene accettata.",
+    "rate_limited": "Troppe richieste, riprova più tardi.",
+    "unavailable": "Al momento le quotazioni non sono disponibili.",
+    "no_quotes": "Non ci sono quotazioni per le azioni scelte."
+  },
+  "prices": {
+    "EUR": "{value} €",
+    "USD": "{value} $"
+  },
+  "rise": "+{value}%",
+  "fall": "{value}%",
+  "dayHigh": "Max {value}",
+  "dayLow": "Min {value}"
+}

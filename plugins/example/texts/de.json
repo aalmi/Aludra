@@ -1,0 +1,25 @@
+{
+  "title": "Noch",
+  "largeTitle": "Bis dahin",
+  "today": "Heute",
+  "days": {"one": "Tag", "other": "Tage"},
+  "weeks": {"one": "Woche", "other": "Wochen"},
+  "daysCount": {"one": "{count} Tag", "other": "{count} Tage"},
+  "weeksCount": {"one": "{count} Woche", "other": "{count} Wochen"},
+  "until": "bis {name}",
+  "yearLine": "Tag {day} von {days}",
+  "units": {
+    "days": "Tage",
+    "weeks": "Wochen"
+  },
+  "dayNames": {
+    "new_year": "Neujahr",
+    "valentine": "Valentinstag",
+    "easter": "Ostersonntag",
+    "may_day": "Tag der Arbeit",
+    "halloween": "Halloween",
+    "st_nicholas": "Nikolaus",
+    "christmas_eve": "Heiligabend",
+    "new_years_eve": "Silvester"
+  }
+}

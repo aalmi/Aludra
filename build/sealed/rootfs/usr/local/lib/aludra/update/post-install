@@ -1,0 +1,47 @@
+#!/bin/sh
+# RAUC's post-install handler (/etc/rauc/system.conf). It runs after RAUC wrote a bundle into the
+# free slot. RAUC does not make that slot the next to start (activate-installed=false): it waits
+# for aludra-update-switch, in the night (docs/updates.md).
+# 1. The root hash of the new system, which the bundle carries beside it (build/bundle.sh), goes
+#    into grubenv as <bootname>_ROOTHASH. GRUB hands it to the kernel, and dm-verity checks every
+#    block against it. It lies outside the slot it vouches for. <bootname>_PROVEN=0 with
+#    it: the new system has not been healthy yet and gets a single try (build/grub.sh).
+# 2. /srv/aludra/update/pending.json says which slot waits, with which version (from the
+#    manifest of the bundle: RAUC hands the manifest to the hooks of a bundle, not to a handler)
+#    and whether the project signed it, not an own root (update/trust.py). Only then does its
+#    version become the floor once it runs healthy (update/versions.py).
+# RAUC names the slots it wrote in RAUC_TARGET_SLOTS, each with RAUC_SLOT_BOOTNAME_<n>.
+set -eu
+GRUBENV=/run/aludra/esp/EFI/BOOT/grubenv
+UPDATE=/srv/aludra/update
+
+fail() {
+    echo "post-install: $*" >&2
+    exit 1
+}
+
+hash=$(cat "$RAUC_BUNDLE_MOUNT_POINT/aludra-system.roothash")
+printf '%s\n' "$hash" | grep -Eqx '[0-9a-f]{64}' || fail "the bundle carries no root hash"
+version=$(sed -n 's/^version=//p' "$RAUC_BUNDLE_MOUNT_POINT/manifest.raucm" | head -n 1)
+printf '%s\n' "$version" | grep -Eqx '[0-9A-Za-z.+~-]{1,64}' || fail "no usable version"
+written=
+for n in $RAUC_TARGET_SLOTS; do
+    case "$n" in *[!0-9]*) continue ;; esac
+    bootname=
+    eval "bootname=\${RAUC_SLOT_BOOTNAME_$n:-}"
+    case "$bootname" in A | B) ;; *) continue ;; esac
+    grub-editenv "$GRUBENV" set "${bootname}_ROOTHASH=$hash" "${bootname}_PROVEN=0"
+    written=$bootname
+done
+[ -n "$written" ] || fail "RAUC wrote no slot of the system"
+project=true
+if python3 -I /usr/local/lib/aludra/update/trust.py own "$RAUC_BUNDLE_MOUNT_POINT" \
+    /run/aludra/rauc/keyring.pem; then
+    project=false
+fi
+mkdir -p "$UPDATE"
+printf '{"slot": "%s", "version": "%s", "project": %s}\n' "$written" "$version" "$project" \
+    > "$UPDATE/pending.json.new"
+sync "$UPDATE/pending.json.new"
+mv "$UPDATE/pending.json.new" "$UPDATE/pending.json"
+sync "$UPDATE"

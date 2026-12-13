@@ -1,0 +1,61 @@
+{
+  "title": "La Tierra ahora",
+  "noPlace": "Para ver el día y la noche donde estás, elige una ubicación en los ajustes.",
+  "credit": "Imágenes: NASA/GSFC Scientific Visualization Studio · NASA Earth Observatory",
+  "states": {
+    "day": "Día",
+    "twilight": "Crepúsculo",
+    "night": "Noche"
+  },
+  "stateSentences": {
+    "day": "Donde estás es de día",
+    "twilight": "Donde estás es el crepúsculo",
+    "night": "Donde estás es de noche"
+  },
+  "events": {
+    "rise": "Salida",
+    "set": "Puesta"
+  },
+  "eventLines": {
+    "rise": "Salida {time}",
+    "set": "Puesta {time}"
+  },
+  "nextSentences": {
+    "rise": "Amanecer: {time}",
+    "set": "Atardecer: {time}"
+  },
+  "noSet": "Aquí el sol no se pone por ahora",
+  "noRise": "Aquí el sol no sale por ahora",
+  "sunAbove": {
+    "pacific": "El sol está ahora sobre el Pacífico",
+    "atlantic": "El sol está ahora sobre el Atlántico",
+    "indian_ocean": "El sol está ahora sobre el océano Índico",
+    "central_america": "El sol está ahora sobre Centroamérica",
+    "caribbean": "El sol está ahora sobre el Caribe",
+    "south_america": "El sol está ahora sobre Sudamérica",
+    "africa": "El sol está ahora sobre África",
+    "arabia": "El sol está ahora sobre la península arábiga",
+    "madagascar": "El sol está ahora sobre Madagascar",
+    "india": "El sol está ahora sobre la India",
+    "southeast_asia": "El sol está ahora sobre el Sudeste Asiático",
+    "indonesia": "El sol está ahora sobre Indonesia",
+    "new_guinea": "El sol está ahora sobre Nueva Guinea",
+    "australia": "El sol está ahora sobre Australia"
+  },
+  "sunAboveShort": {
+    "pacific": "Sol sobre el Pacífico",
+    "atlantic": "Sol sobre el Atlántico",
+    "indian_ocean": "Sol sobre el océano Índico",
+    "central_america": "Sol sobre Centroamérica",
+    "caribbean": "Sol sobre el Caribe",
+    "south_america": "Sol sobre Sudamérica",
+    "africa": "Sol sobre África",
+    "arabia": "Sol sobre la península arábiga",
+    "madagascar": "Sol sobre Madagascar",
+    "india": "Sol sobre la India",
+    "southeast_asia": "Sol sobre el Sudeste Asiático",
+    "indonesia": "Sol sobre Indonesia",
+    "new_guinea": "Sol sobre Nueva Guinea",
+    "australia": "Sol sobre Australia"
+  }
+}

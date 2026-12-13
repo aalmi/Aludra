@@ -1,0 +1,37 @@
+#!/bin/sh
+# Writes a diagnosis report (aludra-diagnosis-report.txt) onto the photo card or stick when
+# aludra-diagnosis.txt lies there (or DIAGNOSE.txt, the name of the first version).
+# Called with "now": write the report without a trigger file and without waiting.
+. /usr/local/lib/aludra/common.sh
+
+if [ "$1" != now ]; then
+    [ -e /media/card/aludra-diagnosis.txt ] || [ -e /media/card/DIAGNOSE.txt ] || exit 0
+    sleep 60   # let Wi-Fi and drivers finish starting first
+fi
+mountpoint -q /media/card || exit 1
+mkdir -p /run/aludra
+REPORT=/run/aludra/diagnosis-report.txt
+{
+    echo "=== Aludra diagnosis $(date) ==="
+    echo "Contains the addresses of this tablet, the names of the Wi-Fi networks it knows and sees, and log"
+    echo "lines. Before attaching it anywhere public, remove what you do not want to show."
+    echo "--- System";       uname -a; cat /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/product_name /sys/class/dmi/id/bios_version 2>&1
+    echo "--- Drives";       lsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,MOUNTPOINT 2>&1
+    echo "--- Network";      ip -br addr 2>&1; iw dev 2>&1; rfkill list 2>&1 || cat /sys/class/rfkill/*/name /sys/class/rfkill/*/soft /sys/class/rfkill/*/hard 2>&1
+    echo "--- Wi-Fi scan";   for d in /sys/class/net/*/wireless; do [ -d "$d" ] && { wpa_cli -i "$(basename "$(dirname "$d")")" status 2>&1; iw dev "$(basename "$(dirname "$d")")" scan 2>&1 | grep -E "SSID:|freq:|signal:" | head -60; }; done
+    echo "--- SDIO";         for d in /sys/bus/sdio/devices/*; do [ -e "$d" ] && echo "$d $(cat "$d/vendor" "$d/device" 2>/dev/null | tr '\n' ' ') $(basename "$(readlink "$d/driver" 2>/dev/null)")"; done
+    echo "--- USB";          for d in /sys/bus/usb/devices/*; do [ -e "$d/idVendor" ] && echo "$(cat "$d/idVendor"):$(cat "$d/idProduct") $(cat "$d/product" 2>/dev/null)"; done
+    echo "--- ACPI";         for d in /sys/bus/acpi/devices/*; do [ -e "$d" ] && printf '%s ' "${d##*/}"; done; echo
+    echo "--- Input";        cat /sys/class/input/*/name 2>&1
+    echo "--- Screen";       ls /sys/class/backlight/ 2>&1; cat /sys/class/backlight/*/brightness /sys/class/backlight/*/max_brightness 2>&1; cat /sys/class/drm/*/status 2>&1
+    echo "--- Battery";      grep -H . /sys/class/power_supply/*/capacity /sys/class/power_supply/*/status 2>&1
+    echo "--- Modules";      lsmod 2>&1 | awk '{print $1}' | tr '\n' ' '; echo
+    echo "--- Units";        systemctl --failed --no-pager 2>&1; journalctl -b -u aludra-wifi -u aludra-install -u aludra-display -u aludra-card -u aludra -u systemd-networkd --no-pager 2>&1 | tail -120
+    echo "--- Kernel: firmware, Wi-Fi, errors"; dmesg 2>&1 | grep -iE "firmware|rtl|r8723|brcm|wlan|sdio|mmc|i915|backlight|pwm|touch|goodix|silead|error|fail" | tail -150
+} > "$REPORT" 2>&1
+{ echo "--- Known Wi-Fi networks (no passwords), most recently connected first"; ask_service wifi-names 2>&1; } >> "$REPORT"
+{ echo "--- Starts of the service and how the run before ended, newest last"; ask_service starts 2>&1; } >> "$REPORT"
+open_card rw && copy_to_card "$REPORT" aludra-diagnosis-report.txt
+RESULT=$?
+open_card ro 2>/dev/null
+exit $RESULT

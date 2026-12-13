@@ -1,0 +1,112 @@
+#!/bin/sh
+# Mounts the photo card read-only at /media/card (without setuid, device files, execution and
+# symbolic links: CARD_OPTIONS of common.sh).
+# Order: 1. the drive named ALUDRA or FOTOS (labelled_drive), 2. the first memory card or stick
+# with a FAT, exFAT or NTFS file system that belongs neither to the system drive nor to the
+# built-in storage.
+. /usr/local/lib/aludra/common.sh
+
+mountpoint -q /media/card && umount -l /media/card
+mkdir -p /run/aludra
+
+ROOTDISK=$(system_disk)
+
+# Is this drive the built-in eMMC storage (as aludra-install tells it)? Started from the stick,
+# that is not the system drive, and before an installation it holds Windows: its partitions are
+# no photo card.
+built_in() {
+    [ "$(cat "/sys/class/block/$1/device/type" 2>/dev/null)" = MMC ]
+}
+
+# The names of a photo volume: ALUDRA, and FOTOS as sticks written before the rename carry it.
+# Exactly these, in capitals: the system partition of the sealed system is named aludra.
+CARD_LABELS="ALUDRA FOTOS"
+
+# The drive with one of these names. Of two (the stick and a card prepared like it), the one on
+# the system drive: started from the stick, that one carries the trigger of the installation.
+# Otherwise the first by device name. blkid lists them in no fixed order, and the choice must not
+# be chance.
+labelled_drive() {
+    labelled=$(for label in $CARD_LABELS; do
+        blkid -o device -t "LABEL=$label" 2>/dev/null
+    done | sort)
+    for dev in $labelled; do
+        [ "$(lsblk -no PKNAME "$dev" 2>/dev/null | head -n 1)" = "$ROOTDISK" ] && { echo "$dev"; return; }
+    done
+    printf '%s\n' "$labelled" | head -n 1
+}
+
+find_card() {
+    dev=$(labelled_drive)
+    if [ -n "$dev" ]; then echo "$dev"; return; fi
+    lsblk -rno NAME,TYPE,FSTYPE,PKNAME,LABEL | while read -r name kind fs _; do
+        # A drive without a partition table has no PKNAME, and the columns after it shift.
+        # PKNAME and LABEL (the rest of the line) are therefore not read here but asked per device below.
+        case "$kind" in part|disk) ;; *) continue ;; esac
+        case "$fs" in vfat|exfat|ntfs) ;; *) continue ;; esac
+        disk=$(lsblk -no PKNAME "/dev/$name" | head -n 1)
+        [ -n "$disk" ] || disk=$name
+        [ "$disk" = "$ROOTDISK" ] && continue
+        built_in "$disk" && continue
+        case "$(blkid -o value -s LABEL "/dev/$name")" in FRBOOT*|EFI*|ESP*) continue ;; esac
+        echo "/dev/$name"
+        break
+    done
+}
+
+# Is a drive there that does not belong to the system? Only then is it worth waiting for its file
+# system. Not counted: the system drive with its boot and rpmb areas, the built-in storage,
+# partitions (their drive is in the list itself), loop/ram/zram/dm and empty card readers (size 0).
+foreign_drive() {
+    for d in /sys/class/block/*; do
+        [ -e "$d" ] || continue
+        [ -e "$d/partition" ] && continue
+        case "${d##*/}" in
+            loop*|ram*|zram*|dm-*) continue ;;
+            "$ROOTDISK"|"$ROOTDISK"boot[0-9]*|"$ROOTDISK"rpmb) continue ;;
+        esac
+        built_in "${d##*/}" && continue
+        [ "$(cat "$d/size" 2>/dev/null)" = 0 ] && continue
+        return 0
+    done
+    return 1
+}
+
+# Right after switching on, card readers need a moment. Later only a short wait.
+TRIES=4
+[ "$(cut -d. -f1 /proc/uptime)" -lt 60 ] && TRIES=15
+# Without a foreign drive there is no file system that could still be recognised: a second look,
+# for a card the reader is just reporting, is enough. The display and Wi-Fi start only after this.
+TRIES_WITHOUT_DRIVE=2
+
+DEV=""
+i=1
+while :; do
+    DEV=$(find_card)
+    [ -n "$DEV" ] && break
+    limit=$TRIES_WITHOUT_DRIVE
+    foreign_drive && limit=$TRIES
+    [ "$i" -ge "$limit" ] && break
+    i=$((i + 1))
+    sleep 1
+done
+[ -n "$DEV" ] || { echo "No photo card found"; date +%s%N > /run/aludra/card.version; exit 0; }
+
+# The card comes from outside: no setuid programs, device files or executable files from it, and
+# no link on it leads a script of root that writes there elsewhere.
+FS=$(blkid -o value -s TYPE "$DEV")
+OPTIONS=ro,$CARD_OPTIONS
+case "$FS" in
+    ntfs) mount -t ntfs3 -o "$OPTIONS" "$DEV" /media/card ;;
+    *)    mount -o "$OPTIONS" "$DEV" /media/card ;;
+esac
+MOUNTED=$?
+# Said as it is, but the unit does not fail: a card that cannot be read is no fault of the system
+# (systemctl --failed stays empty), and the frame runs on without a card as it does without one.
+if [ "$MOUNTED" = 0 ]; then
+    echo "Photo card: $DEV ($FS)"
+else
+    echo "Photo card: $DEV ($FS) could not be mounted (status $MOUNTED), so there is no photo card" >&2
+fi
+date +%s%N > /run/aludra/card.version
+exit 0

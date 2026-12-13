@@ -1,0 +1,185 @@
+{
+  "id": "example",
+  "name": {
+    "de": "Beispiel",
+    "en": "Example",
+    "es": "Ejemplo",
+    "it": "Esempio",
+    "fr": "Exemple",
+    "ar": "مثال"
+  },
+  "summary": {
+    "de": "Zählt die Tage bis zu einem Tag des Jahres. Die Vorlage für eigene Widgets.",
+    "en": "Counts the days until a day of the year. A template for your own widgets.",
+    "es": "Cuenta los días que faltan para un día del año. La plantilla para widgets propios.",
+    "it": "Conta i giorni che mancano a un giorno dell’anno. Il modello per i tuoi widget.",
+    "fr": "Compte les jours jusqu’à un jour de l’année. Le modèle pour créer vos propres widgets.",
+    "ar": "يعدّ الأيام حتى يوم من أيام السنة. وهو القالب لأدواتك الخاصة."
+  },
+  "icon": {
+    "path": "M7 3v3M17 3v3M4.5 9.5h15M6.5 5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
+    "color": "#5e5ce6"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "shipped": false,
+  "interval_s": 3600,
+  "category": "other",
+  "regions": [],
+  "network": [],
+  "uses": ["language"],
+  "detail": true,
+  "settings": [
+    {
+      "key": "day",
+      "type": "search",
+      "label": {"de": "Tag", "en": "Day", "es": "Día", "it": "Giorno", "fr": "Jour", "ar": "اليوم"},
+      "pattern": "[a-z_]{1,20}",
+      "hint": {
+        "de": "Der Tag, bis zu dem gezählt wird. Zur Wahl stehen einige Feiertage.",
+        "en": "The day to count down to. You can choose from a few holidays.",
+        "es": "El día hasta el que se cuenta. Puedes elegir entre algunos festivos.",
+        "it": "Il giorno fino a cui contare. Puoi scegliere tra alcune feste.",
+        "fr": "Le jour jusqu’auquel on compte. Quelques jours fériés sont proposés.",
+        "ar": "اليوم الذي يتم العدّ حتى وصوله. يمكنك الاختيار من بعض الأعياد."
+      }
+    },
+    {
+      "key": "own",
+      "type": "list",
+      "max": 5,
+      "label": {
+        "de": "Eigene Tage",
+        "en": "Your own days",
+        "es": "Días propios",
+        "it": "I tuoi giorni",
+        "fr": "Mes jours",
+        "ar": "أيام خاصة"
+      },
+      "item": "{name} · {date}",
+      "hint": {
+        "de": "Geburtstage und andere Tage, die jedes Jahr wiederkommen. Sie stehen unter den kommenden Tagen.",
+        "en": "Birthdays and other days that come round every year. They appear in the list of upcoming days.",
+        "es": "Cumpleaños y otros días que se repiten cada año. Aparecen entre los próximos días.",
+        "it": "Compleanni e altri giorni che tornano ogni anno. Compaiono tra i prossimi giorni.",
+        "fr": "Anniversaires et autres jours qui reviennent chaque année. Ils figurent parmi les jours à venir.",
+        "ar": "أعياد الميلاد وأيام أخرى تتكرر كل عام. تظهر ضمن الأيام القادمة."
+      },
+      "fields": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": {"de": "Name", "en": "Name", "es": "Nombre", "it": "Nome", "fr": "Nom", "ar": "الاسم"},
+          "pattern": "[^<>]{1,24}"
+        },
+        {
+          "key": "date",
+          "type": "date",
+          "year": false,
+          "label": {"de": "Datum", "en": "Date", "es": "Fecha", "it": "Data", "fr": "Date", "ar": "التاريخ"}
+        }
+      ]
+    },
+    {
+      "key": "title",
+      "type": "text",
+      "label": {
+        "de": "Überschrift",
+        "en": "Heading",
+        "es": "Título",
+        "it": "Titolo",
+        "fr": "Titre",
+        "ar": "العنوان"
+      },
+      "pattern": "[^<>]{0,24}",
+      "default": "",
+      "hint": {
+        "de": "Steht über der Zahl. Ohne Angabe: „Noch“.",
+        "en": "Shown above the number. If empty: “Countdown”.",
+        "es": "Aparece encima del número. Si lo dejas vacío: «Cuenta atrás».",
+        "it": "Compare sopra il numero. Se vuoto: «Ancora».",
+        "fr": "S’affiche au-dessus du nombre. Par défaut : « Encore ».",
+        "ar": "يظهر فوق الرقم. إذا تُرك فارغًا: «بقي»."
+      },
+      "display_only": true
+    },
+    {
+      "key": "rows",
+      "type": "number",
+      "label": {
+        "de": "Weitere Tage",
+        "en": "Upcoming days",
+        "es": "Más días",
+        "it": "Altri giorni",
+        "fr": "Autres jours",
+        "ar": "أيام أخرى"
+      },
+      "min": 1,
+      "max": 8,
+      "default": 5,
+      "hint": {
+        "de": "So viele kommende Tage listet die große Ansicht.",
+        "en": "How many upcoming days the large view lists.",
+        "es": "Cuántos de los próximos días muestra la vista ampliada.",
+        "it": "Quanti dei prossimi giorni elenca la vista grande.",
+        "fr": "Nombre de jours à venir listés dans la grande vue.",
+        "ar": "عدد الأيام القادمة التي يعرضها العرض الكبير."
+      }
+    },
+    {
+      "key": "weekday",
+      "type": "switch",
+      "label": {
+        "de": "Wochentag zeigen",
+        "en": "Show weekday",
+        "es": "Mostrar día de la semana",
+        "it": "Mostra il giorno della settimana",
+        "fr": "Afficher le jour de la semaine",
+        "ar": "إظهار يوم الأسبوع"
+      },
+      "default": true,
+      "display_only": true
+    },
+    {
+      "key": "unit",
+      "type": "choice",
+      "label": {
+        "de": "Zählen in",
+        "en": "Count in",
+        "es": "Contar en",
+        "it": "Conta in",
+        "fr": "Compter en",
+        "ar": "وحدة العدّ"
+      },
+      "options": [
+        {
+          "value": "days",
+          "label": {"de": "Tagen", "en": "Days", "es": "Días", "it": "Giorni", "fr": "Jours", "ar": "الأيام"}
+        },
+        {
+          "value": "weeks",
+          "label": {
+            "de": "Wochen",
+            "en": "Weeks",
+            "es": "Semanas",
+            "it": "Settimane",
+            "fr": "Semaines",
+            "ar": "الأسابيع"
+          }
+        }
+      ],
+      "default": "days",
+      "display_only": true
+    }
+  ],
+  "messages": {
+    "day": {
+      "de": "Für den Countdown in den Einstellungen einen Tag wählen.",
+      "en": "Choose a day for the countdown in Settings.",
+      "es": "Para la cuenta atrás, elige un día en los ajustes.",
+      "it": "Per il conto alla rovescia, scegli un giorno nelle impostazioni.",
+      "fr": "Choisir un jour dans les réglages du compte à rebours.",
+      "ar": "للعدّ التنازلي اختر يومًا في الإعدادات."
+    }
+  }
+}

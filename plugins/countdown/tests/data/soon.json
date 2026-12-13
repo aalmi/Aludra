@@ -1,0 +1,17 @@
+{
+  "today": "2026-11-25",
+  "entries": [
+    {"name": "Mia", "state": "since", "days": 999, "date": "2024-03-01", "span": {"years": 2, "months": 8, "days": 24, "weeks": 142}, "anniversary": {"years": 3, "date": "2027-03-01", "in_days": 96}, "mark": null, "next": {"unit": "days", "value": 1000, "date": "2026-11-26", "in_days": 1}, "soon": true},
+    {"name": "Sommerurlaub", "state": "until", "days": 227, "date": "2027-07-10", "span": null, "anniversary": null, "mark": null, "next": null, "soon": false},
+    {"name": "Einzug", "state": "since", "days": 2673, "date": "2019-08-01", "span": {"years": 7, "months": 3, "days": 24, "weeks": 381}, "anniversary": {"years": 8, "date": "2027-08-01", "in_days": 249}, "mark": null, "next": {"unit": "days", "value": 3000, "date": "2027-10-18", "in_days": 327}, "soon": false},
+    {"name": "Hochzeit", "state": "since", "days": 4183, "date": "2015-06-13", "span": {"years": 11, "months": 5, "days": 12, "weeks": 597}, "anniversary": {"years": 12, "date": "2027-06-13", "in_days": 200}, "mark": null, "next": {"unit": "years", "value": 12, "date": "2027-06-13", "in_days": 200}, "soon": false}
+  ],
+  "marks": [
+    {"name": "Mia", "unit": "days", "value": 1000, "date": "2026-11-26", "in_days": 1},
+    {"name": "Mia", "unit": "years", "value": 3, "date": "2027-03-01", "in_days": 96},
+    {"name": "Hochzeit", "unit": "years", "value": 12, "date": "2027-06-13", "in_days": 200},
+    {"name": "Einzug", "unit": "days", "value": 3000, "date": "2027-10-18", "in_days": 327},
+    {"name": "Hochzeit", "unit": "days", "value": 5000, "date": "2029-02-19", "in_days": 817},
+    {"name": "Einzug", "unit": "years", "value": 10, "date": "2029-08-01", "in_days": 980}
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "stocks",
+  "name": {
+    "de": "Aktien",
+    "en": "Stocks",
+    "es": "Acciones",
+    "it": "Azioni",
+    "fr": "Actions",
+    "ar": "الأسهم"
+  },
+  "summary": {
+    "de": "Kurs und Tagesänderung deiner Werte.",
+    "en": "Price and daily change of your stocks.",
+    "es": "Cotización y variación diaria de tus valores.",
+    "it": "Quotazione e variazione giornaliera dei tuoi titoli.",
+    "fr": "Cours et variation du jour de vos actions.",
+    "ar": "سعر أسهمك وتغيّره اليومي."
+  },
+  "icon": {"path": "M4 16l5-5 3.5 3.5L20 7M15 7h5v5", "color": "#30d158"},
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 300,
+  "category": "news_money",
+  "coverage": {
+    "de": "Nur US-Börsen",
+    "en": "US exchanges only",
+    "es": "Solo bolsas de EE. UU.",
+    "it": "Solo borse statunitensi",
+    "fr": "Bourses américaines uniquement",
+    "ar": "البورصات الأمريكية فقط"
+  },
+  "regions": [],
+  "network": ["finnhub.io", "api.frankfurter.dev"],
+  "uses": [],
+  "detail": true,
+  "credits": [
+    {
+      "what": {
+        "de": "Kurse",
+        "en": "Prices",
+        "es": "Cotizaciones",
+        "it": "Quotazioni",
+        "fr": "Cours",
+        "ar": "الأسعار"
+      },
+      "source": "Finnhub",
+      "url": "https://finnhub.io/"
+    },
+    {
+      "what": {
+        "de": "Wechselkurs",
+        "en": "Exchange rate",
+        "es": "Tipo de cambio",
+        "it": "Tasso di cambio",
+        "fr": "Taux de change",
+        "ar": "سعر الصرف"
+      },
+      "source": "Europäische Zentralbank, über Frankfurter",
+      "url": "https://frankfurter.dev/"
+    }
+  ],
+  "settings": [
+    {
+      "key": "symbols",
+      "type": "search",
+      "show_value": true,
+      "label": {
+        "de": "Meine Aktien",
+        "en": "My stocks",
+        "es": "Mis acciones",
+        "it": "Le mie azioni",
+        "fr": "Mes actions",
+        "ar": "أسهمي"
+      },
+      "max": 8,
+      "pattern": "[A-Z0-9][A-Z0-9.-]{0,11}"
+    },
+    {
+      "key": "currency",
+      "type": "choice",
+      "label": {
+        "de": "Währung",
+        "en": "Currency",
+        "es": "Moneda",
+        "it": "Valuta",
+        "fr": "Devise",
+        "ar": "العملة"
+      },
+      "options": [
+        {
+          "value": "eur",
+          "label": {"de": "Euro", "en": "Euro", "es": "Euro", "it": "Euro", "fr": "Euro", "ar": "اليورو"}
+        },
+        {
+          "value": "usd",
+          "label": {
+            "de": "US-Dollar",
+            "en": "US dollar",
+            "es": "Dólar EE. UU.",
+            "it": "Dollaro USA",
+            "fr": "Dollar US",
+            "ar": "الدولار الأمريكي"
+          }
+        }
+      ],
+      "default": "eur",
+      "hint": {
+        "de": "Die Börsen liefern US-Dollar. Für Euro wird mit dem Tageskurs der Europäischen Zentralbank umgerechnet.",
+        "en": "Exchanges quote prices in US dollars. For euros, the daily rate of the European Central Bank is used.",
+        "es": "Las bolsas dan los precios en dólares estadounidenses. Para euros se convierte con el tipo de cambio diario del Banco Central Europeo.",
+        "it": "Le borse forniscono i prezzi in dollari USA. Per l’euro si usa il cambio giornaliero della Banca centrale europea.",
+        "fr": "Les bourses fournissent des dollars US. Pour l’euro, la conversion utilise le taux du jour de la Banque centrale européenne.",
+        "ar": "تقدّم البورصات الأسعار بالدولار الأمريكي. للتحويل إلى اليورو يُستخدم سعر الصرف اليومي للبنك المركزي الأوروبي."
+      },
+      "display_only": true
+    },
+    {
+      "key": "key",
+      "type": "secret",
+      "label": {
+        "de": "Zugangsschlüssel",
+        "en": "Access key",
+        "es": "Clave de acceso",
+        "it": "Chiave di accesso",
+        "fr": "Clé d’accès",
+        "ar": "مفتاح الوصول"
+      },
+      "pattern": "[A-Za-z0-9_-]{0,80}",
+      "hint": {
+        "de": "Die Kurse liefert Finnhub. Auf finnhub.io kostenlos registrieren und den Zugangsschlüssel (API key) hier eintragen. Ohne ihn bleibt das Widget leer.",
+        "en": "Prices come from Finnhub. Register for free at finnhub.io and enter the access key (API key) here. Without it, the widget stays empty.",
+        "es": "Las cotizaciones las proporciona Finnhub. Regístrate gratis en finnhub.io e introduce aquí la clave de acceso (API key). Sin ella, el widget se queda vacío.",
+        "it": "Le quotazioni arrivano da Finnhub. Registrati gratis su finnhub.io e inserisci qui la chiave di accesso (API key). Senza chiave il widget resta vuoto.",
+        "fr": "Les cours sont fournis par Finnhub. S’inscrire gratuitement sur finnhub.io et saisir ici la clé d’accès (clé API). Sans elle, le widget reste vide.",
+        "ar": "تأتي الأسعار من Finnhub. سجّل مجانًا في finnhub.io وأدخل مفتاح الوصول (API key) هنا. وبدونه تبقى الأداة فارغة."
+      }
+    }
+  ],
+  "messages": {
+    "key": {
+      "de": "Für Aktienkurse in den Einstellungen den Zugangsschlüssel eintragen.",
+      "en": "Enter the access key for stock prices in Settings.",
+      "es": "Para las cotizaciones, introduce la clave de acceso en los ajustes.",
+      "it": "Per le quotazioni, inserisci la chiave di accesso nelle impostazioni.",
+      "fr": "Saisir la clé d’accès dans les réglages des actions.",
+      "ar": "لأسعار الأسهم أدخل مفتاح الوصول في الإعدادات."
+    },
+    "symbols": {
+      "de": "In den Einstellungen Aktien auswählen.",
+      "en": "Choose stocks in Settings.",
+      "es": "Elige acciones en los ajustes.",
+      "it": "Scegli le azioni nelle impostazioni.",
+      "fr": "Choisir des actions dans les réglages.",
+      "ar": "اختر الأسهم في الإعدادات."
+    },
+    "key_rejected": {
+      "de": "Der Zugangsschlüssel wird nicht angenommen.",
+      "en": "The access key is not accepted.",
+      "es": "No se acepta la clave de acceso.",
+      "it": "La chiave di accesso non viene accettata.",
+      "fr": "La clé d’accès n’est pas acceptée.",
+      "ar": "مفتاح الوصول غير مقبول."
+    }
+  }
+}

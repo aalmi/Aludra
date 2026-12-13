@@ -1,0 +1,28 @@
+{
+  "title": "Wachstumskalender",
+  "marksTitle": "Als Nächstes rund",
+  "today": "Heute",
+  "tomorrow": "Morgen",
+  "yesterday": "Gestern",
+  "leadUntil": "Noch",
+  "leadSince": "Seit",
+  "leadAgo": "Vor",
+  "separator": " · ",
+  "listSeparator": ", ",
+  "amounts": {
+    "days": {
+      "one": "{count} Tag",
+      "other": "{count} Tage"
+    }
+  },
+  "units": {
+    "days": {
+      "one": "Tag",
+      "other": "Tage"
+    }
+  },
+  "inDays": {
+    "one": "in {count} Tag",
+    "other": "in {count} Tagen"
+  }
+}

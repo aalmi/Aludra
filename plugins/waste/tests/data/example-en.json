@@ -1,0 +1,85 @@
+{
+  "street": {
+    "value": "1001",
+    "label": "Example Street"
+  },
+  "collections": [
+    {
+      "date": "2026-06-23",
+      "kinds": [
+        {
+          "name": "General waste",
+          "color": "#8E8E93"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-25",
+      "kinds": [
+        {
+          "name": "Organic waste",
+          "color": "#A2845E"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-26",
+      "kinds": [
+        {
+          "name": "Packaging",
+          "color": "#FFD60A"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "kinds": [
+        {
+          "name": "General waste",
+          "color": "#8E8E93"
+        },
+        {
+          "name": "Paper",
+          "color": "#0A84FF"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "kinds": [
+        {
+          "name": "Organic waste",
+          "color": "#A2845E"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-10",
+      "kinds": [
+        {
+          "name": "Packaging",
+          "color": "#FFD60A"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-14",
+      "kinds": [
+        {
+          "name": "General waste",
+          "color": "#8E8E93"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "kinds": [
+        {
+          "name": "Organic waste",
+          "color": "#A2845E"
+        }
+      ]
+    }
+  ],
+  "fetched": 1782284976
+}

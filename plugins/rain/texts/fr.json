@@ -1,0 +1,29 @@
+{
+  "title": "Radar de pluie",
+  "dry": "Pas de pluie dans l’heure",
+  "lasting": "Pluie continue toute l’heure",
+  "outdated": "Aucune prévision de pluie récente pour le moment.",
+  "comingIn": {
+    "one": "Pluie dans {count} minute",
+    "other": "Pluie dans {count} minutes"
+  },
+  "endingIn": {
+    "one": "Fin de la pluie dans {count} minute",
+    "other": "Fin de la pluie dans {count} minutes"
+  },
+  "strengths": {
+    "light": "Pluie faible",
+    "moderate": "Pluie modérée",
+    "heavy": "Forte pluie"
+  },
+  "moderateMark": "modérée",
+  "heavyMark": "forte",
+  "from": "dès {time}",
+  "until": "jusqu’à {time}",
+  "between": "de {start} à {end}",
+  "peak": "max. {value} mm/h",
+  "separator": " · ",
+  "modelNote": "Issu d’un modèle météo par pas de 15 minutes, pas du radar.",
+  "creditRadar": "Données : Deutscher Wetterdienst (CC BY 4.0), valeurs radar analysées · via Bright Sky",
+  "creditModel": "Données météo : Open-Meteo.com (CC BY 4.0)"
+}

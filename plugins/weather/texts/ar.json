@@ -1,0 +1,59 @@
+{
+  "temperature": "{value}°",
+  "highLow": "العظمى {high} الصغرى {low}",
+  "now": "الآن",
+  "uvLabel": "مؤشر UV اليوم",
+  "airLabel": "جودة الهواء",
+  "pollenLabel": "حبوب اللقاح",
+  "noPollen": "لا يوجد",
+  "uv": "{value}، {level}",
+  "pollen": "{kind}: {level}",
+  "pollenMore": "{kind}: {level} +{more}",
+  "creditForecast": "بيانات الطقس: Open-Meteo.com ‏(CC BY 4.0)",
+  "creditAir": "الهواء وحبوب اللقاح: CAMS ENSEMBLE",
+  "creditSeparator": " · ",
+  "problems": {
+    "unavailable": "لا توجد بيانات طقس حديثة"
+  },
+  "conditions": {
+    "clear": "صافٍ",
+    "mostlyClear": "صافٍ غالبًا",
+    "partlyCloudy": "غائم جزئيًا",
+    "overcast": "غائم",
+    "fog": "ضباب",
+    "drizzle": "رذاذ",
+    "rain": "مطر",
+    "snow": "ثلج",
+    "showers": "زخات مطر",
+    "snowShowers": "زخات ثلج",
+    "thunderstorm": "عاصفة رعدية"
+  },
+  "uvLevels": {
+    "low": "منخفض",
+    "moderate": "متوسط",
+    "high": "مرتفع",
+    "veryHigh": "مرتفع جدًا",
+    "extreme": "شديد"
+  },
+  "airLevels": {
+    "good": "جيدة",
+    "fair": "مقبولة",
+    "moderate": "متوسطة",
+    "poor": "سيئة",
+    "veryPoor": "سيئة جدًا",
+    "extremelyPoor": "سيئة للغاية"
+  },
+  "pollenLevels": {
+    "low": "منخفض",
+    "medium": "متوسط",
+    "high": "مرتفع"
+  },
+  "pollenKinds": {
+    "alder": "جار الماء",
+    "birch": "البتولا",
+    "grass": "الأعشاب",
+    "mugwort": "الشيح",
+    "olive": "الزيتون",
+    "ragweed": "الأمبروسيا"
+  }
+}

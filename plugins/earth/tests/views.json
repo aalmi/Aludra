@@ -1,0 +1,15 @@
+{
+  "views": [
+    {"name": "card"},
+    {"name": "card-night", "data": "night"},
+    {"name": "card-twilight", "data": "twilight"},
+    {"name": "card-no-place", "data": "no-place"},
+    {"name": "large", "open": true},
+    {"name": "large-controls", "open": true, "controls": true},
+    {"name": "large-night", "data": "night", "open": true,
+     "state": {"context": {"place": {"name": "Honolulu", "lat": 21.31, "lon": -157.86}}}},
+    {"name": "large-twilight", "data": "twilight", "open": true,
+     "state": {"context": {"place": {"name": "Cairns", "lat": -16.92, "lon": 145.77}}}},
+    {"name": "large-no-place", "data": "no-place", "open": true, "state": {"context": {"place": null}}}
+  ]
+}

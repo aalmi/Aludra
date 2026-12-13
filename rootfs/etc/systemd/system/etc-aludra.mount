@@ -1,0 +1,17 @@
+# The old place of the settings of Aludra, mounted onto itself so that nothing in it can be run
+# as a program: noexec, nosuid, nodev. Like srv-aludra.mount, which says how writing works
+# through it. Settings and secrets lie on the data area now
+# (/srv/aludra/configuration). What an older version or the migration from before the rename
+# leaves here is moved there by aludra-data.service and the service (data_area.py).
+[Unit]
+Description=Aludra: old place of the settings without programs (/etc/aludra)
+Before=aludra.service aludra-data.service
+
+[Mount]
+What=/etc/aludra
+Where=/etc/aludra
+Type=none
+Options=bind,rw,nosuid,nodev,noexec
+
+[Install]
+WantedBy=local-fs.target

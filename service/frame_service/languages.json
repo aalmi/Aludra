@@ -1,0 +1,8 @@
+[
+  {"code": "de", "name": "Deutsch", "direction": "ltr", "numbering": "latn", "plural": "one_other", "clock": "country"},
+  {"code": "en", "name": "English", "direction": "ltr", "numbering": "latn", "plural": "one_other", "clock": "country"},
+  {"code": "es", "name": "Español", "direction": "ltr", "numbering": "latn", "plural": "one_other", "clock": "country"},
+  {"code": "it", "name": "Italiano", "direction": "ltr", "numbering": "latn", "plural": "one_other", "clock": "country"},
+  {"code": "fr", "name": "Français", "direction": "ltr", "numbering": "latn", "plural": "one_below_two", "clock": "country"},
+  {"code": "ar", "name": "العربية", "direction": "rtl", "numbering": "arab", "plural": "arabic", "clock": "24"}
+]

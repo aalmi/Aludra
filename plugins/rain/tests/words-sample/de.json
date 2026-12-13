@@ -1,0 +1,14 @@
+{
+  "title": "Regenradar",
+  "dry": "Trocken in der nächsten Stunde",
+  "lasting": "Regen hält die nächste Stunde an",
+  "outdated": "Gerade gibt es keine aktuelle Regenvorhersage.",
+  "comingIn": {"one": "Regen in {count} Minute", "other": "Regen in {count} Minuten"},
+  "strengths": {"light": "Leichter Regen"},
+  "moderateMark": "mäßig",
+  "heavyMark": "stark",
+  "separator": " · ",
+  "modelNote": "Aus einem Wettermodell in Schritten von 15 Minuten, nicht vom Radar.",
+  "creditRadar": "Datenbasis: Deutscher Wetterdienst (CC BY 4.0)",
+  "creditModel": "Wetterdaten: Open-Meteo.com (CC BY 4.0)"
+}

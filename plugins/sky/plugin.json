@@ -1,0 +1,44 @@
+{
+  "id": "sky",
+  "name": {
+    "de": "Sonne und Mond",
+    "en": "Sun and moon",
+    "es": "Sol y luna",
+    "it": "Sole e luna",
+    "fr": "Soleil et Lune",
+    "ar": "الشمس والقمر"
+  },
+  "summary": {
+    "de": "Auf- und Untergang von Sonne und Mond und die Mondphase.",
+    "en": "Sunrise, sunset, moonrise, moonset and the phase of the moon.",
+    "es": "La salida y la puesta del sol y de la luna, y la fase lunar.",
+    "it": "Alba e tramonto di sole e luna e la fase lunare.",
+    "fr": "Lever et coucher du soleil et de la lune, et la phase de la lune.",
+    "ar": "شروق الشمس والقمر وغروبهما وطور القمر."
+  },
+  "icon": {"path": "M19.4 14.3A7.7 7.7 0 0 1 9.7 4.6a7.7 7.7 0 1 0 9.7 9.7z", "color": "#ff9f0a"},
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 600,
+  "category": "time_weather",
+  "regions": [],
+  "network": [],
+  "uses": ["place"],
+  "detail": true,
+  "licenses": [
+    {
+      "file": "assets/moon-map.jpg",
+      "what": {
+        "de": "Mondkarte",
+        "en": "Map of the moon",
+        "es": "Mapa de la luna",
+        "it": "Mappa della luna",
+        "fr": "Carte de la Lune",
+        "ar": "خريطة القمر"
+      },
+      "source": "NASA's Scientific Visualization Studio",
+      "url": "https://svs.gsfc.nasa.gov/4720"
+    }
+  ],
+  "settings": []
+}

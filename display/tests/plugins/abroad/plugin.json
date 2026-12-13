@@ -1,0 +1,13 @@
+{
+  "id": "abroad",
+  "name": {"de": "Anderswo", "en": "Elsewhere"},
+  "summary": {"de": "Ein Widget nur für Frankreich.", "en": "A widget for France only."},
+  "icon": {"path": "M4 20V4M4 5h11l-2 4 2 4H4", "color": "#5e5ce6"},
+  "version": "1.0.0",
+  "api": 1,
+  "regions": ["FR"],
+  "network": [],
+  "uses": [],
+  "detail": false,
+  "settings": []
+}

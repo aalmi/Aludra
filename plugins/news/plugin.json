@@ -1,0 +1,530 @@
+{
+  "id": "news",
+  "name": {
+    "de": "Nachrichten",
+    "en": "News",
+    "es": "Noticias",
+    "it": "Notizie",
+    "fr": "Actualités",
+    "ar": "الأخبار"
+  },
+  "summary": {
+    "de": "Schlagzeilen im Wechsel, mit Foto, wo die Quelle es erlaubt.",
+    "en": "Rotating headlines, with a photo where the source allows it.",
+    "es": "Titulares uno tras otro, con foto cuando la fuente lo permite.",
+    "it": "Titoli a rotazione, con foto dove la fonte lo consente.",
+    "fr": "Les gros titres l’un après l’autre, avec photo quand la source le permet.",
+    "ar": "عناوين بالتناوب، مع صورة حين يسمح المصدر بذلك."
+  },
+  "icon": {
+    "path": "M6.5 5h11a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5h-11a2.5 2.5 0 0 1-2.5-2.5v-9a2.5 2.5 0 0 1 2.5-2.5zM8 9.5h8M8 13h8M8 16h4.5",
+    "color": "#ff375f"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 1200,
+  "category": "news_money",
+  "content_languages": ["de", "en", "es", "it", "fr", "ar"],
+  "source_countries": ["DE", "IT", "GB", "FR", "US"],
+  "regions": [],
+  "network": [
+    "www.tagesschau.de",
+    "images.tagesschau.de",
+    "www.heise.de",
+    "images.sportschau.de",
+    "feeds.bbci.co.uk",
+    "ichef.bbci.co.uk",
+    "www.france24.com",
+    "www.ansa.it",
+    "www.adnkronos.com",
+    "www.governo.it",
+    "api.protezionecivile.it",
+    "de.euronews.com",
+    "www.euronews.com",
+    "es.euronews.com",
+    "it.euronews.com",
+    "fr.euronews.com",
+    "arabic.euronews.com",
+    "www.gov.uk",
+    "commission.europa.eu",
+    "unric.org",
+    "www.vie-publique.fr",
+    "feeds.npr.org",
+    "www.whitehouse.gov",
+    "rss.dw.com"
+  ],
+  "uses": ["country", "language"],
+  "detail": true,
+  "credits": [
+    {
+      "what": {
+        "de": "Schlagzeilen, Wirtschaft, Sport, Welt, Wissen, Regionales",
+        "en": "Headlines, business, sport, world, science, regional news",
+        "es": "Titulares, economía, deportes, mundo, ciencia, regional",
+        "it": "Titoli, Economia, Sport, Mondo, Scienza, Regione",
+        "fr": "À la une, Économie, Sport, Monde, Sciences, Région",
+        "ar": "أبرز العناوين، الاقتصاد، الرياضة، العالم، العلوم، الأخبار المحلية"
+      },
+      "source": "tagesschau.de",
+      "url": "https://www.tagesschau.de/"
+    },
+    {
+      "what": {"de": "Tech", "en": "Tech", "es": "Tecnología", "it": "Tech", "fr": "Tech", "ar": "تقنية"},
+      "source": "heise online",
+      "url": "https://www.heise.de/"
+    },
+    {
+      "what": {
+        "de": "Arabisch",
+        "en": "Arabic",
+        "es": "Árabe",
+        "it": "Arabo",
+        "fr": "Arabe",
+        "ar": "بالعربية"
+      },
+      "source": "BBC News عربي",
+      "url": "https://www.bbc.com/arabic"
+    },
+    {
+      "what": {
+        "de": "Arabisch",
+        "en": "Arabic",
+        "es": "Árabe",
+        "it": "Arabo",
+        "fr": "Arabe",
+        "ar": "بالعربية"
+      },
+      "source": "France 24",
+      "url": "https://www.france24.com/ar/"
+    },
+    {
+      "what": {
+        "de": "Schlagzeilen",
+        "en": "Headlines",
+        "es": "Titulares",
+        "it": "Titoli",
+        "fr": "À la une",
+        "ar": "أبرز العناوين"
+      },
+      "source": "ANSA",
+      "url": "https://www.ansa.it/"
+    },
+    {
+      "what": {
+        "de": "Schlagzeilen",
+        "en": "Headlines",
+        "es": "Titulares",
+        "it": "Titoli",
+        "fr": "À la une",
+        "ar": "أبرز العناوين"
+      },
+      "source": "Adnkronos",
+      "url": "https://www.adnkronos.com/"
+    },
+    {
+      "what": {
+        "de": "Mitteilungen der Regierung",
+        "en": "Government news",
+        "es": "Noticias del Gobierno",
+        "it": "Notizie del Governo",
+        "fr": "Actualités du gouvernement",
+        "ar": "أخبار الحكومة"
+      },
+      "source": "Governo italiano (governo.it)",
+      "licence": "CC BY 3.0",
+      "url": "https://www.governo.it/"
+    },
+    {
+      "what": {
+        "de": "Mitteilungen des Zivilschutzes",
+        "en": "Civil protection news",
+        "es": "Noticias de protección civil",
+        "it": "Notizie della Protezione Civile",
+        "fr": "Actualités de la protection civile",
+        "ar": "أخبار الحماية المدنية"
+      },
+      "source": "Dipartimento della Protezione Civile",
+      "licence": "CC BY 4.0",
+      "url": "https://www.protezionecivile.gov.it/it/"
+    },
+    {
+      "what": {
+        "de": "Schlagzeilen in sechs Sprachen",
+        "en": "Headlines in six languages",
+        "es": "Titulares en seis idiomas",
+        "it": "Titoli in sei lingue",
+        "fr": "À la une en six langues",
+        "ar": "أبرز العناوين بست لغات"
+      },
+      "source": "Euronews",
+      "url": "https://www.euronews.com/"
+    },
+    {
+      "what": {
+        "de": "Mitteilungen der Regierung",
+        "en": "Government news",
+        "es": "Noticias del Gobierno",
+        "it": "Notizie del Governo",
+        "fr": "Actualités du gouvernement",
+        "ar": "أخبار الحكومة"
+      },
+      "source": "GOV.UK",
+      "licence": "Open Government Licence v3.0",
+      "url": "https://www.gov.uk/"
+    },
+    {
+      "what": {
+        "de": "Nachrichten der Europäischen Kommission",
+        "en": "European Commission news",
+        "es": "Noticias de la Comisión Europea",
+        "it": "Notizie della Commissione europea",
+        "fr": "Actualités de la Commission européenne",
+        "ar": "أخبار المفوضية الأوروبية"
+      },
+      "source": "European Commission",
+      "licence": "© European Union, CC BY 4.0",
+      "url": "https://commission.europa.eu/"
+    },
+    {
+      "what": {
+        "de": "Nachrichten der Vereinten Nationen",
+        "en": "United Nations news",
+        "es": "Noticias de las Naciones Unidas",
+        "it": "Notizie delle Nazioni Unite",
+        "fr": "Actualités des Nations unies",
+        "ar": "أخبار الأمم المتحدة"
+      },
+      "source": "UNRIC (UN Information)",
+      "url": "https://unric.org/"
+    },
+    {
+      "what": {
+        "de": "Nachrichten der Regierung",
+        "en": "Government news",
+        "es": "Noticias del Gobierno",
+        "it": "Notizie del Governo",
+        "fr": "Actualités du gouvernement",
+        "ar": "أخبار الحكومة"
+      },
+      "source": "vie-publique.fr",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://www.vie-publique.fr/"
+    },
+    {
+      "what": {
+        "de": "Schlagzeilen",
+        "en": "Headlines",
+        "es": "Titulares",
+        "it": "Titoli",
+        "fr": "À la une",
+        "ar": "أبرز العناوين"
+      },
+      "source": "NPR",
+      "url": "https://www.npr.org/"
+    },
+    {
+      "what": {
+        "de": "Mitteilungen der Regierung",
+        "en": "Government news",
+        "es": "Noticias del Gobierno",
+        "it": "Notizie del Governo",
+        "fr": "Actualités du gouvernement",
+        "ar": "أخبار الحكومة"
+      },
+      "source": "The White House",
+      "url": "https://www.whitehouse.gov/"
+    },
+    {
+      "what": {
+        "de": "Schlagzeilen in vier Sprachen",
+        "en": "Headlines in four languages",
+        "es": "Titulares en cuatro idiomas",
+        "it": "Titoli in quattro lingue",
+        "fr": "À la une en quatre langues",
+        "ar": "أبرز العناوين بأربع لغات"
+      },
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/"
+    }
+  ],
+  "settings": [
+    {
+      "key": "sources",
+      "type": "search",
+      "max": 8,
+      "browse": true,
+      "pattern": "[a-z0-9][a-z0-9-]{0,39}",
+      "label": {"de": "Quellen", "en": "Sources", "es": "Fuentes", "it": "Fonti", "fr": "Sources", "ar": "المصادر"},
+      "hint": {
+        "de": "Bis zu acht Quellen. Zuerst stehen die für dein Land und deine Sprache. Unter jeder steht, was ihre Bedingungen erlauben.",
+        "en": "Up to eight sources. Those for your country and language come first. Below each one it says what its terms allow.",
+        "es": "Hasta ocho fuentes. Primero aparecen las de tu país y tu idioma. Debajo de cada una se indica lo que permiten sus condiciones.",
+        "it": "Fino a otto fonti. Prima compaiono quelle per il tuo paese e la tua lingua. Sotto ognuna è indicato cosa consentono le sue condizioni.",
+        "fr": "Jusqu’à huit sources. Celles de votre pays et de votre langue viennent en premier. Sous chacune figure ce que ses conditions autorisent.",
+        "ar": "حتى ثمانية مصادر. تظهر أولًا مصادر بلدك ولغتك. وتحت كل مصدر ما تسمح به شروطه."
+      }
+    },
+    {
+      "key": "own_sources",
+      "type": "list",
+      "max": 5,
+      "check": true,
+      "item": "{name}",
+      "label": {
+        "de": "Eigene Quellen",
+        "en": "Your own sources",
+        "es": "Fuentes propias",
+        "it": "Fonti personali",
+        "fr": "Vos propres sources",
+        "ar": "مصادرك الخاصة"
+      },
+      "hint": {
+        "de": "Bis zu fünf Feeds (RSS oder Atom) deiner Wahl. Sie stehen bei den Schlagzeilen, immer als Text ohne Foto. Aludra prüft nicht, was sie bringen.",
+        "en": "Up to five feeds (RSS or Atom) of your choice. They appear with the headlines, always as text without a photo. Aludra does not review what they bring.",
+        "es": "Hasta cinco feeds (RSS o Atom) que tú elijas. Aparecen con los titulares, siempre como texto sin foto. Aludra no revisa lo que traen.",
+        "it": "Fino a cinque feed (RSS o Atom) a tua scelta. Compaiono tra i titoli, sempre come testo senza foto. Aludra non controlla cosa contengono.",
+        "fr": "Jusqu’à cinq flux (RSS ou Atom) de votre choix. Ils apparaissent avec les gros titres, toujours en texte sans photo. Aludra ne vérifie pas leur contenu.",
+        "ar": "حتى خمس خلاصات (RSS أو Atom) من اختيارك. تظهر مع أبرز العناوين، دائمًا كنص بلا صورة. لا يراجع Aludra ما تحتويه."
+      },
+      "fields": [
+        {
+          "key": "address",
+          "type": "url",
+          "network": true,
+          "label": {
+            "de": "Adresse des Feeds",
+            "en": "Feed address",
+            "es": "Dirección del feed",
+            "it": "Indirizzo del feed",
+            "fr": "Adresse du flux",
+            "ar": "عنوان الخلاصة"
+          },
+          "hint": {
+            "de": "Aludra ruft diese Adresse selbst ab, etwa alle 20 Minuten. Die Seite sieht dabei die Adresse deines Internetanschlusses. Fotos lädt Aludra von dort nie.",
+            "en": "Aludra fetches this address itself, about every 20 minutes. The site sees the address of your internet connection. Aludra never loads photos from there.",
+            "es": "Aludra consulta esta dirección por sí mismo, más o menos cada 20 minutos. El sitio ve la dirección de tu conexión a internet. Aludra nunca carga fotos de allí.",
+            "it": "Aludra consulta questo indirizzo da solo, circa ogni 20 minuti. Il sito vede l’indirizzo della tua connessione a Internet. Aludra non carica mai foto da lì.",
+            "fr": "Aludra consulte cette adresse lui-même, environ toutes les 20 minutes. Le site voit l’adresse de votre connexion Internet. Aludra n’y charge jamais de photos.",
+            "ar": "يجلب Aludra هذا العنوان بنفسه، كل 20 دقيقة تقريبًا. يرى الموقع عنوان اتصالك بالإنترنت. لا يحمّل Aludra أي صور من هناك."
+          }
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "label": {
+            "de": "Name",
+            "en": "Name",
+            "es": "Nombre",
+            "it": "Nome",
+            "fr": "Nom",
+            "ar": "الاسم"
+          },
+          "hint": {
+            "de": "Leer gelassen, nimmt Aludra den Namen aus dem Feed.",
+            "en": "Left empty, Aludra takes the name from the feed.",
+            "es": "Si lo dejas vacío, Aludra toma el nombre del feed.",
+            "it": "Se lo lasci vuoto, Aludra prende il nome dal feed.",
+            "fr": "Laissé vide, Aludra reprend le nom du flux.",
+            "ar": "إذا تركته فارغًا، يأخذ Aludra الاسم من الخلاصة."
+          }
+        },
+        {
+          "key": "language",
+          "type": "choice",
+          "follows_language": true,
+          "label": {
+            "de": "Sprache des Feeds",
+            "en": "Feed language",
+            "es": "Idioma del feed",
+            "it": "Lingua del feed",
+            "fr": "Langue du flux",
+            "ar": "لغة الخلاصة"
+          },
+          "options": [
+            {
+              "value": "de",
+              "label": {
+                "de": "Deutsch",
+                "en": "Deutsch",
+                "es": "Deutsch",
+                "it": "Deutsch",
+                "fr": "Deutsch",
+                "ar": "Deutsch"
+              }
+            },
+            {
+              "value": "en",
+              "label": {
+                "de": "English",
+                "en": "English",
+                "es": "English",
+                "it": "English",
+                "fr": "English",
+                "ar": "English"
+              }
+            },
+            {
+              "value": "es",
+              "label": {
+                "de": "Español",
+                "en": "Español",
+                "es": "Español",
+                "it": "Español",
+                "fr": "Español",
+                "ar": "Español"
+              }
+            },
+            {
+              "value": "it",
+              "label": {
+                "de": "Italiano",
+                "en": "Italiano",
+                "es": "Italiano",
+                "it": "Italiano",
+                "fr": "Italiano",
+                "ar": "Italiano"
+              }
+            },
+            {
+              "value": "fr",
+              "label": {
+                "de": "Français",
+                "en": "Français",
+                "es": "Français",
+                "it": "Français",
+                "fr": "Français",
+                "ar": "Français"
+              }
+            },
+            {
+              "value": "ar",
+              "label": {
+                "de": "العربية",
+                "en": "العربية",
+                "es": "العربية",
+                "it": "العربية",
+                "fr": "العربية",
+                "ar": "العربية"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category",
+      "type": "choice",
+      "label": {
+        "de": "Kategorie",
+        "en": "Category",
+        "es": "Categoría",
+        "it": "Categoria",
+        "fr": "Catégorie",
+        "ar": "الفئة"
+      },
+      "options": [
+        {
+          "value": "headlines",
+          "label": {
+            "de": "Schlagzeilen",
+            "en": "Headlines",
+            "es": "Titulares",
+            "it": "Titoli",
+            "fr": "À la une",
+            "ar": "أبرز العناوين"
+          }
+        },
+        {
+          "value": "world",
+          "label": {"de": "Welt", "en": "World", "es": "Mundo", "it": "Mondo", "fr": "Monde", "ar": "العالم"}
+        },
+        {
+          "value": "business",
+          "label": {
+            "de": "Wirtschaft",
+            "en": "Business",
+            "es": "Economía",
+            "it": "Economia",
+            "fr": "Économie",
+            "ar": "اقتصاد"
+          }
+        },
+        {
+          "value": "tech",
+          "label": {"de": "Tech", "en": "Tech", "es": "Tecnología", "it": "Tech", "fr": "Tech", "ar": "تقنية"}
+        },
+        {
+          "value": "sports",
+          "label": {"de": "Sport", "en": "Sport", "es": "Deportes", "it": "Sport", "fr": "Sport", "ar": "رياضة"}
+        },
+        {
+          "value": "science",
+          "label": {"de": "Wissen", "en": "Science", "es": "Ciencia", "it": "Scienza", "fr": "Sciences", "ar": "علوم"}
+        },
+        {
+          "value": "regional",
+          "label": {"de": "Region", "en": "Regional", "es": "Región", "it": "Regione", "fr": "Région", "ar": "محلي"}
+        }
+      ],
+      "default": "headlines",
+      "hint": {
+        "de": "Angeboten werden die Kategorien der gewählten Quellen. Lässt sich auch direkt im großen Nachrichten-Widget wechseln.",
+        "en": "Shows the categories of the chosen sources. You can also switch them in the large news widget.",
+        "es": "Se ofrecen las categorías de las fuentes elegidas. También se puede cambiar directamente en el widget de noticias ampliado.",
+        "it": "Vengono proposte le categorie delle fonti scelte. Puoi cambiare categoria anche direttamente nella vista grande del widget Notizie.",
+        "fr": "Les catégories des sources choisies sont proposées. Elle se change aussi directement dans la grande vue du widget Actualités.",
+        "ar": "تُعرض فئات المصادر المختارة. ويمكن تغييرها أيضًا مباشرةً في العرض الكبير لأداة الأخبار."
+      }
+    }
+  ],
+  "messages": {
+    "sources": {
+      "de": "In den Einstellungen die Nachrichtenquellen wählen.",
+      "en": "Choose the news sources in Settings.",
+      "es": "Elige las fuentes de noticias en los ajustes.",
+      "it": "Scegli le fonti delle notizie nelle impostazioni.",
+      "fr": "Choisir les sources d’actualités dans les réglages.",
+      "ar": "اختر مصادر الأخبار في الإعدادات."
+    },
+    "own_not_allowed": {
+      "de": "Diese Adresse darf Aludra nicht abrufen.",
+      "en": "Aludra may not fetch this address.",
+      "es": "Aludra no puede consultar esta dirección.",
+      "it": "Aludra non può consultare questo indirizzo.",
+      "fr": "Aludra ne peut pas consulter cette adresse.",
+      "ar": "لا يُسمح لـ Aludra بجلب هذا العنوان."
+    },
+    "own_redirected": {
+      "de": "Dieser Feed leitet auf eine andere Adresse um. Trag die Adresse ein, bei der er wirklich liegt.",
+      "en": "This feed redirects to another address. Enter the address where it really is.",
+      "es": "Este feed redirige a otra dirección. Escribe la dirección donde se encuentra realmente.",
+      "it": "Questo feed rimanda a un altro indirizzo. Inserisci l’indirizzo dove si trova davvero.",
+      "fr": "Ce flux renvoie vers une autre adresse. Saisissez l’adresse où il se trouve vraiment.",
+      "ar": "هذا الموجز يحوّل إلى عنوان آخر. أدخل العنوان الذي يوجد عليه فعلًا."
+    },
+    "own_too_large": {
+      "de": "Dieser Feed ist zu groß (höchstens 1 MB).",
+      "en": "This feed is too large (1 MB at most).",
+      "es": "Este feed es demasiado grande (1 MB como máximo).",
+      "it": "Questo feed è troppo grande (al massimo 1 MB).",
+      "fr": "Ce flux est trop volumineux (1 Mo au maximum).",
+      "ar": "هذه الخلاصة كبيرة جدًا (1 ميغابايت على الأكثر)."
+    },
+    "own_unreachable": {
+      "de": "Unter dieser Adresse antwortet gerade niemand.",
+      "en": "Nothing answers at this address right now.",
+      "es": "Ahora no responde nada en esta dirección.",
+      "it": "Al momento a questo indirizzo non risponde nessuno.",
+      "fr": "Rien ne répond à cette adresse pour le moment.",
+      "ar": "لا يستجيب أي شيء على هذا العنوان حاليًا."
+    },
+    "own_no_feed": {
+      "de": "Unter dieser Adresse liegt kein Feed (RSS oder Atom).",
+      "en": "There is no feed (RSS or Atom) at this address.",
+      "es": "En esta dirección no hay ningún feed (RSS o Atom).",
+      "it": "A questo indirizzo non c’è un feed (RSS o Atom).",
+      "fr": "Il n’y a pas de flux (RSS ou Atom) à cette adresse.",
+      "ar": "لا توجد خلاصة (RSS أو Atom) على هذا العنوان."
+    }
+  }
+}

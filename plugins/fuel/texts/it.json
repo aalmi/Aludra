@@ -1,0 +1,41 @@
+{
+  "fuels": {
+    "e5": "Benzina E5",
+    "e10": "Benzina E10",
+    "diesel": "Diesel"
+  },
+  "fuelsShort": {
+    "e5": "E5",
+    "e10": "E10",
+    "diesel": "Diesel"
+  },
+  "unnamed": "Distributore",
+  "closed": "chiuso",
+  "closedShort": "chiuso",
+  "noPrice": "–",
+  "distance": "{value} km",
+  "distanceClosed": "{distance} · chiuso",
+  "nameAndDistance": "{name} · {distance}",
+  "separator": " · ",
+  "chartNow": "Ora",
+  "chartHigh": "Max",
+  "chartLow": "Min",
+  "chartCaption": "{name}, ultime 24 ore",
+  "noCourse": "L’andamento dei prezzi compare appena ci sono prezzi registrati.",
+  "orders": {
+    "price": "per prezzo",
+    "distance": "per distanza"
+  },
+  "credit": "Prezzi: Tankerkönig (MTS-K), CC BY 4.0 · tankerkoenig.de",
+  "problems": {
+    "key_rejected": "La chiave di accesso non viene accettata.",
+    "refused": "Al momento Tankerkönig non accetta richieste.",
+    "unavailable": "Al momento i prezzi del carburante non sono disponibili."
+  },
+  "loading": "Caricamento dei prezzi…",
+  "nothingNearby": "Nessun distributore trovato nei dintorni.",
+  "cheapest": "{fuel}, prezzo più basso",
+  "noneOpen": "Al momento nessun distributore con {fuel} è aperto.",
+  "allStations": {"one": "Un distributore", "other": "Tutti i {count} distributori"},
+  "shownRange": "{first}–{last} di {count}"
+}
