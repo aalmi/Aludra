@@ -72,10 +72,11 @@ Plug the stick into the Mac and find its name:
 diskutil list external
 ```
 
-It appears as `/dev/disk4` or similar. Write the system and arm the stick for installation:
+It appears as `/dev/disk4` or `/dev/disk5`, the number is different on every Mac. Replace `diskN` in the
+commands below with the name of **your** stick, and check the size in the list first. Write the system and arm the stick for installation:
 
 ```sh
-sudo ./write-stick.sh disk4 install
+sudo ./write-stick.sh diskN install
 ```
 
 The whole stick is overwritten. The script shows name and size of the disk and writes only after
@@ -92,7 +93,7 @@ For the sealed system with signed updates ([updates.md](updates.md)), build it a
 
 ```sh
 build/run.sh sealed
-sudo ./write-stick.sh disk4 sealed install
+sudo ./write-stick.sh diskN sealed install
 ```
 
 ## Install on the tablet

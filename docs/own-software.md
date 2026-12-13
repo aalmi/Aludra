@@ -62,7 +62,7 @@ A name of your own belongs to a changed version that you pass on to others
 Write the stick as in [getting-started.md](getting-started.md#write-the-stick):
 
 ```sh
-sudo ./write-stick.sh disk4 sealed install
+sudo ./write-stick.sh diskN sealed install
 ```
 
 A tablet that already runs Aludra is erased by the installer of the sealed system only when the

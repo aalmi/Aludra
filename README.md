@@ -89,12 +89,13 @@ git clone https://github.com/aalmi/Aludra.git
 cd Aludra
 build/run.sh
 diskutil list external
-sudo ./write-stick.sh disk4 install
+sudo ./write-stick.sh diskN install
 ```
 
 ![The six steps: build the image, write the USB stick, add your Wi-Fi (optional), plug the stick into the tablet, wait about 6 minutes, the frame is ready and you pair your phone](docs/images/install.webp)
 
-**Installing erases the tablet completely, Windows included.** All steps, options and the files
+`diskN` is the name of your USB stick in the list (for example `disk4`, different on every Mac).
+Check the size before you type it. **Installing erases the tablet completely, Windows included.** All steps, options and the files
 on the card: [docs/getting-started.md](docs/getting-started.md).
 
 ## Documentation

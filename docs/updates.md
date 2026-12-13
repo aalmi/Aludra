@@ -18,7 +18,7 @@ Write it to a stick with the word `sealed` and install it as described in
 
 ```sh
 build/run.sh sealed
-sudo ./write-stick.sh disk4 sealed install
+sudo ./write-stick.sh diskN sealed install
 ```
 
 The installer of the sealed system erases a tablet that already holds Aludra only when the stick
