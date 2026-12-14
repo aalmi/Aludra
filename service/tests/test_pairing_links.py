@@ -79,6 +79,11 @@ class LinksTest(unittest.TestCase):
             self.assertEqual(self.links.redeem(opened.token), NO_LINK)
         compare.assert_called_once_with(opened.token.encode(), opened.token.encode())
 
+    def test_a_new_link_never_reports_more_than_its_lifetime(self) -> None:
+        for now in (4194080.523953197, 1048569.2025532842, 1000.0):
+            self.clock.now = now
+            self.assertEqual(self.links.open().remaining_ms, LINK_LIFETIME_S * 1000, now)
+
     def test_the_link_ends_after_five_minutes(self) -> None:
         opened = self.links.open()
         self.clock.now += LINK_LIFETIME_S - 0.001

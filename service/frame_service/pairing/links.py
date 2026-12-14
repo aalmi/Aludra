@@ -14,7 +14,6 @@ device in the network end the link of the owner.
 from __future__ import annotations
 
 import hmac
-import math
 import secrets
 import threading
 import time
@@ -64,7 +63,9 @@ class PairingLinks:
             now = self._clock()
             self._token = secrets.token_urlsafe(TOKEN_BYTES)
             self._ends = now + LINK_LIFETIME_S
-            opened = Opened(self._token, math.ceil((self._ends - now) * 1000))
+            # not computed from the clock: the difference of two large floats can come out a
+            # little above the lifetime and round up to a millisecond more than it
+            opened = Opened(self._token, LINK_LIFETIME_S * 1000)
         self.changed()
         return opened
 
