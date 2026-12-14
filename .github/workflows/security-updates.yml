@@ -7,8 +7,8 @@
 #      security update on beta is due for automatic promotion to stable after 3 days.
 #   2. refresh-and-promote (contents: write, no signing key): extends the 30-day expires date on
 #      stable.json and beta.json and promotes eligible security updates to stable.
-#   3. verify-security (read-only): updates only DEBIAN_SNAPSHOT in build/pins.env (asserting
-#      Aludra code is unchanged), runs ./check and build/vm-check.sh.
+#   3. verify-security (read-only): updates only DEBIAN_SNAPSHOT in build/pins.env and its copy
+#      in check.yml (asserting Aludra code is unchanged), runs ./check and build/vm-check.sh.
 #   4. publish-security (environment: release-security restricted to main, contents: write): builds
 #      PUBLIC=1 reproducibly, signs the bundle with UPDATE_SIGNING_KEY and UPDATE_SIGNING_CERT,
 #      publishes the GitHub Release and updates beta.json.
@@ -144,8 +144,12 @@ jobs:
         run: |
           PUBLIC=1 bash build/check-update-keys.sh build/sealed/rootfs/usr/local/share/aludra/rauc
           python3 -B build/release_security.py apply-snapshot --pins build/pins.env --snapshot "$SNAPSHOT"
-          changed=$(git diff --name-only)
-          [ "$changed" = "build/pins.env" ] || { echo "error: only build/pins.env may change, got: $changed" >&2; exit 1; }
+          # The tests run in the Debian state of build/pins.env and tests/build/test_workflow.py
+          # wants check.yml to name the same one, so the copy in the working tree follows it
+          # here. Nothing of this is committed.
+          sed -i "s/^\( *DEBIAN_SNAPSHOT: \).*/\1$SNAPSHOT/" .github/workflows/check.yml
+          changed=$(git diff --name-only | sort | tr '\n' ' ')
+          [ "$changed" = ".github/workflows/check.yml build/pins.env " ] || { echo "error: only the Debian state may change, got: $changed" >&2; exit 1; }
           python -m pip install "ruff==$(./check --pinned ruff)" "mypy==$(./check --pinned mypy)" \
             "reuse[charset-normalizer]==$(./check --pinned reuse)"
           npm ci --ignore-scripts --no-audit --no-fund
@@ -263,6 +267,7 @@ jobs:
       - name: Open notification issue
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.assess.outputs.version }}
           REASON: ${{ needs.assess.outputs.reason }}
           PROMOTED: ${{ needs.assess.outputs.promote_security }}
