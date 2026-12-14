@@ -141,7 +141,9 @@ class ScreenOffTest(unittest.TestCase):
             time.sleep(0.1)  # the press waits until the watch has switched as it decided
             go_on.set()
             presser.join(timeout=5)
-            self.assertTrue(self.lit(), "the press came last and stands")
+            # The watcher writes the file of the backlight too, and a write empties it for a
+            # moment: it is read only once the watcher has ended.
             stop.set()
             watcher.join(timeout=5)
+            self.assertTrue(self.lit(), "the press came last and stands")
         self.assertEqual(self.screen.mode(), ON)
