@@ -37,7 +37,7 @@ ohne Abo.
 - Ein versiegeltes System mit zwei Plätzen (A/B): Signierte Updates (RAUC) werden auf den Platz
   geschrieben, der nicht läuft, und das Tablet startet das vorige System wieder, wenn das neue nicht
   hochkommt. `aludra-backup` sichert Fotos und Einstellungen auf den Stick, bevor dessen Installer
-  ein älteres System ersetzt. Gebaut und in einer virtuellen Maschine getestet, noch nicht
+  ein älteres System ersetzt. Gebaut und in einer virtuellen Maschine getestet, erstes Beta
   veröffentlicht ([docs/updates.md](docs/updates.md), englisch).
 - Ein eigener Bau mit eigenen Schlüsseln und Updates kann auch auf einem Tablet laufen
   ([docs/own-software.md](docs/own-software.md), englisch).
@@ -85,8 +85,11 @@ Flash-Programm wie Odin Aludra dort installieren, und der Prozessor ist ARM. War
 
 ## Schnellstart
 
-Es gibt noch keine Veröffentlichung, das Image baust du selbst. Du brauchst Docker, git und einen
-Mac, um den USB-Stick zu schreiben.
+Das erste Beta, [0.1.0~beta1](https://github.com/aalmi/Aludra/releases/tag/v0.1.0-beta1), ist
+veröffentlicht. Die Dateien sind signiert und haben Prüfsummen (`SHA256SUMS`), dazu kommen das
+Update-Bündel, die Paketliste und der Quelltext der Debian-Pakete. Das Installationsimage dort ist
+für virtuelle Maschinen und zum Prüfen des Baus gedacht. Für einen Stick baust du das Image vorerst
+selbst, du brauchst also Docker, git und einen Mac, um den USB-Stick zu schreiben.
 
 ```sh
 git clone https://github.com/aalmi/Aludra.git

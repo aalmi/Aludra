@@ -34,7 +34,7 @@ the time, the weather and a few more things you choose. No cloud, no account, no
 - A sealed system with two slots (A/B): signed updates (RAUC) are written to the slot that is not
   running, and the tablet starts the previous system again if the new one does not come up.
   `aludra-backup` saves photos and settings to the stick before its installer replaces an older
-  system. Built and tested in a virtual machine, not released yet
+  system. Built and tested in a virtual machine, first Beta released
   ([docs/updates.md](docs/updates.md)).
 - Your own build, with your own keys and updates, can run on a tablet too
   ([docs/own-software.md](docs/own-software.md)).
@@ -81,8 +81,11 @@ take: [docs/getting-started.md](docs/getting-started.md#other-hardware). Another
 
 ## Quick start
 
-There is no release yet, so you build the image yourself. You need Docker, git and a Mac to
-write the USB stick.
+The first Beta, [0.1.0~beta1](https://github.com/aalmi/Aludra/releases/tag/v0.1.0-beta1), is out.
+Its files are signed and come with checksums (`SHA256SUMS`), the update bundle, the package list and
+the source of the Debian packages. The whole-disk install image in it is meant for virtual machines
+and for checking the build. For a stick you still build the image yourself for now, so you need
+Docker, git and a Mac to write the USB stick.
 
 ```sh
 git clone https://github.com/aalmi/Aludra.git
