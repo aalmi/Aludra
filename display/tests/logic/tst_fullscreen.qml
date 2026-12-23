@@ -125,7 +125,8 @@ Harness {
             compare(photos.width, width, "the photo keeps its size, it is not read anew");
             stage.close();
             tryCompare(stage, "spread", 1);
-            verify(!stage.bar.visible && photos.visible && stage.photoClock.visible);
+            // `compare` takes 0.99999 for 1 already: the bar goes with the last step.
+            tryVerify(() => !stage.bar.visible && photos.visible && stage.photoClock.visible);
         }
 
         function test_button_leads_in_and_out() {
