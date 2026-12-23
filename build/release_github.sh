@@ -7,6 +7,7 @@
 #   upload-channels <dir>
 #   sign-in-container <system> <roothash> <version> <factory-keys> <out-bundle>
 #   verify-channel-bundle <factory-keys> <bundle-url>
+#   check-released-line <new-tag> <main-commit>
 #   publish-release <tag> <version> <notes> <bundle> <install-img> <packages> <sources> <pins>
 set -euo pipefail
 
@@ -113,6 +114,23 @@ check_asset_limit() {
     done
 }
 
+# A security update is built from the branch `released`: the code of the last release and the
+# repairs its build needs. Refuses to build when that branch holds another release than the one
+# the new tag continues, or other workflow files than main (GitHub then refuses the release).
+check_released_line() {
+    local tag=$1 main=$2 wanted found
+    wanted=${tag%-sec*}
+    [ "$wanted" != "$tag" ] || fail "$tag is not the tag of a security update"
+    found=$(git -C "$repo" describe --tags --match 'v[0-9]*' --exclude '*-sec*' --abbrev=0 HEAD) ||
+        fail "the branch released holds no release"
+    [ "$found" = "$wanted" ] ||
+        fail "the branch released holds $found, the update continues $wanted (docs/updates.md)"
+    git -C "$repo" diff --quiet "$main" HEAD -- .github/workflows ||
+        fail "the workflow files of released and main differ (docs/updates.md)"
+    echo "released: $found and these commits since:"
+    git -C "$repo" log --oneline "$found..HEAD"
+}
+
 publish_release() {
     local tag=$1 version=$2 notes=$3 bundle=$4 install_img=$5 packages=$6 sources=$7 pins=$8
     local stage asset_ver install_xz
@@ -143,6 +161,7 @@ case "$cmd" in
     upload-channels) [ $# = 1 ] || fail "upload-channels <dir>"; upload_channels "$1" ;;
     sign-in-container) [ $# = 5 ] || fail "sign-in-container <sys> <hash> <ver> <keys> <out>"; sign_in_container "$@" ;;
     verify-channel-bundle) [ $# = 2 ] || fail "verify-channel-bundle <keys> <url>"; verify_channel_bundle "$@" ;;
+    check-released-line) [ $# = 2 ] || fail "check-released-line <new-tag> <main-commit>"; check_released_line "$@" ;;
     publish-release) [ $# = 8 ] || fail "publish-release <tag> <ver> <notes> <bundle> <img> <pkg> <src> <pins>"; publish_release "$@" ;;
     *) fail "unknown command: ${cmd:-<none>}" ;;
 esac
