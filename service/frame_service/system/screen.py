@@ -22,7 +22,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from .. import journal
+from .. import day_window, journal
 from ..device import Display, matches
 from ..settings import SettingsStore
 from .clocks import Clocks
@@ -42,10 +42,7 @@ def is_night(core: Mapping[str, Any], now: time.struct_time | None = None) -> bo
     start, end = core["night_from"], core["night_until"]
     if not core["night_enabled"] or start == end:
         return False
-    moment = now or time.localtime()
-    current = f"{moment.tm_hour:02d}:{moment.tm_min:02d}"
-    inside = start <= current < end if start < end else (current >= start or current < end)
-    return bool(inside)
+    return day_window.inside(start, end, now or time.localtime())
 
 
 class Screen:

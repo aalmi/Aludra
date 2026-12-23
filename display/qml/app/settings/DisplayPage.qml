@@ -1,4 +1,3 @@
-pragma ComponentBehavior: Bound
 import QtQuick
 import Frame
 
@@ -14,37 +13,7 @@ SettingsPage {
     readonly property int brightness: edits.coreValue("brightness", device.brightness ?? 100)
     readonly property int rotation: edits.coreValue("rotation", device.rotation ?? 0)
     readonly property int brightnessStep: 5
-    readonly property int nightStepMinutes: 30
-    readonly property int minutesPerDay: 1440
     readonly property alias brightnessRow: brightnessRow
-
-    // A time of day `minutes` later (or earlier), running over midnight.
-    function shifted(time: string, minutes: int): string {
-        const parts = time.split(":").map(Number);
-        const total = ((parts[0] * 60 + parts[1] + minutes) % minutesPerDay + minutesPerDay) % minutesPerDay;
-        return Texts.twoDigits(Math.floor(total / 60)) + ":" + Texts.twoDigits(total % 60);
-    }
-
-    component TimeRow: ListRow {
-        id: timeRow
-
-        required property string key
-        required property string stored
-        readonly property string time: root.edits.coreValue(key, stored)
-
-        present: root.nightOn
-        tappable: false
-        value: Texts.timeOfDay(time)
-        valueColor: Style.colorTextPrimary
-        valueMinWidth: Style.stepperValueMinWidth
-
-        Stepper {
-            objectName: "stepper"
-            onStepped: direction => root.edits.change({
-                    [timeRow.key]: root.shifted(timeRow.time, direction * root.nightStepMinutes)
-                })
-        }
-    }
 
     title: Texts.sectionDisplay
 
@@ -85,14 +54,18 @@ SettingsPage {
 
         TimeRow {
             objectName: "nightFrom"
+            present: root.nightOn
             title: Texts.nightFrom
+            edits: root.edits
             key: "night_from"
             stored: root.night.from ?? "23:00"
         }
 
         TimeRow {
             objectName: "nightUntil"
+            present: root.nightOn
             title: Texts.nightUntil
+            edits: root.edits
             key: "night_until"
             stored: root.night.until ?? "07:00"
         }

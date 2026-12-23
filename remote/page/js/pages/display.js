@@ -1,46 +1,11 @@
 // Section "Anzeige & Helligkeit": brightness, night rest, rotation.
-import { clock } from "../formats.js";
-import { twoDigits } from "../frame_time.js";
-import { group, heading, note, row, slider, sliderEndIcon, stepper, stepperValue, switchRow } from "../parts.js";
+import { group, heading, note, row, slider, sliderEndIcon, switchRow } from "../parts.js";
 import { T } from "../texts.js";
+import { timeRow } from "./time_row.js";
 
 const BRIGHTNESS = { min: 5, max: 100, step: 5 };
-const NIGHT_STEP_MINUTES = 30;
-const DAY_MINUTES = 24 * 60;
 const QUARTER_TURN = 90;
 const FULL_TURN = 360;
-const NIGHT_KEYS = { from: "night_from", until: "night_until" };
-
-// "23:00 Uhr": a time of the night rest ("23:00") as the language writes it.
-function timeOfDay(time) {
-  const [hour, minute] = time.split(":").map(Number);
-  return T.timeOfDay({ time: clock({ hour, minute }) });
-}
-
-// "23:00" half an hour earlier or later. Runs over midnight.
-function shifted(time, direction) {
-  const [hours, minutes] = time.split(":").map(Number);
-  const total = (hours * 60 + minutes + direction * NIGHT_STEP_MINUTES + DAY_MINUTES) % DAY_MINUTES;
-  return `${twoDigits(Math.floor(total / 60))}:${twoDigits(total % 60)}`;
-}
-
-function nightTime(app, end, title) {
-  const key = NIGHT_KEYS[end];
-  const now = () => app.edits.coreValue(key, app.state.device.night_rest[end]);
-  const step = direction => () => app.edits.change({ [key]: shifted(now(), direction) });
-  return row({
-    key,
-    title,
-    trailing: [
-      stepperValue(timeOfDay(now())),
-      stepper({
-        label: title,
-        less: { glyph: T.glyphLess, label: T.halfHourEarlier, step: step(-1) },
-        more: { glyph: T.glyphMore, label: T.halfHourLater, step: step(+1) },
-      }),
-    ],
-  });
-}
 
 function brightness(app) {
   const { device } = app.state;
@@ -75,8 +40,8 @@ function view(app) {
     group(
       { key: "night" },
       switchRow({ title: T.nightRest, on: night, onchange: on => edits.change({ night_enabled: on }) }),
-      night ? nightTime(app, "from", T.nightFrom) : null,
-      night ? nightTime(app, "until", T.nightUntil) : null,
+      night ? timeRow(app, { key: "night_from", title: T.nightFrom, stored: () => app.state.device.night_rest.from }) : null,
+      night ? timeRow(app, { key: "night_until", title: T.nightUntil, stored: () => app.state.device.night_rest.until }) : null,
     ),
     note(T.nightHint),
     group({ key: "rotation" }, row({ title: T.rotateScreen, value: T.degrees({ value: rotation }), onclick: turn })),
