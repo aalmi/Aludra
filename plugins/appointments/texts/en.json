@@ -1,0 +1,21 @@
+{
+  "title": "Family calendar",
+  "allDay": "All day",
+  "untitled": "No title",
+  "nothing": "No appointments in the next 30 days.",
+  "loading": "Loading appointments …",
+  "until": "until {end}",
+  "silent": "Cannot be read: {name}",
+  "denied": "{name}: There is no longer a calendar at this address. Enter the new address in Settings.",
+  "stale": "{name}: cannot be read right now, last updated {asOf}",
+  "partly": "{name}: Some appointments cannot be read exactly. They may be missing or stand in the wrong place.",
+  "shownRange": "{first}–{last} of {count}",
+  "separator": " · ",
+  "nothingReadable": "No readable appointments in the next 30 days.",
+  "unreadable": "{name}: Aludra cannot read this calendar.",
+  "cut": "There are more appointments. These are the next {count}.",
+  "moreToday": {
+    "one": "{count} more today",
+    "other": "{count} more today"
+  }
+}

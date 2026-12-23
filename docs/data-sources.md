@@ -62,6 +62,11 @@ Notes on the table:
   each address itself, every 20 minutes, so the site sees the address of your internet connection.
   Only https addresses with a name on the internet are taken, never one in your home network or
   on the frame itself, and an own feed is always shown as text: no picture is loaded from it.
+- **Your calendars.** The [family calendar](../plugins/appointments/README.md) fetches up to five
+  addresses you enter, every 30 minutes, and sends nothing but the request. So the provider of a
+  calendar, which you chose, sees the address of your internet connection. The same rules hold as
+  for your own feeds: https only, and never an address in your home network. Whoever knows the
+  address of a calendar can read it, so the frame keeps it as a secret and never shows it again.
 - **Bin collection.** No terms of regio iT could be found, so nothing allows the requests and
   nothing forbids them. The plugin ships switched off and says so when you turn it on.
 - **Keys.** Finnhub and Tankerkönig each want a key of your own, free at the time of writing. It

@@ -1,0 +1,17 @@
+{
+  "calendars": [
+    {"name": "Familie", "colour": "green", "id": "1159e750d202", "state": "ok", "as_of": 1782288576, "partly": false}
+  ],
+  "cut": false,
+  "events": [
+    {"title": "Termin 1", "place": null, "starts": 1782291600, "ends": 1782294300, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Termin 2", "place": null, "starts": 1782295200, "ends": 1782297900, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Termin 3", "place": null, "starts": 1782298800, "ends": 1782301500, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Termin 4", "place": null, "starts": 1782302400, "ends": 1782305100, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Termin 5", "place": null, "starts": 1782306000, "ends": 1782308700, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Termin 6", "place": null, "starts": 1782309600, "ends": 1782312300, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Termin 7", "place": null, "starts": 1782313200, "ends": 1782315900, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Termin 8", "place": null, "starts": 1782316800, "ends": 1782319500, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Termin 9", "place": null, "starts": 1782320400, "ends": 1782323100, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0}
+  ]
+}

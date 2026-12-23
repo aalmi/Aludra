@@ -1,0 +1,18 @@
+{
+  "calendars": [
+    {"name": "Familie", "colour": "green", "id": "1159e750d202", "state": "ok", "as_of": 1782288576, "partly": false}
+  ],
+  "cut": false,
+  "events": [
+    {"title": "Geburtstag Oma", "place": null, "starts": null, "ends": null, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Zahnarzt Mia", "place": "Praxis am Markt, Musterstadt", "starts": 1782306000, "ends": 1782308700, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Elternabend", "place": "Grundschule", "starts": 1782318600, "ends": 1782324000, "first_day": "2026-06-24", "last_day": "2026-06-24", "calendar": 0},
+    {"title": "Fußball Jonas", "place": "Sportplatz", "starts": 1782399600, "ends": 1782403200, "first_day": "2026-06-25", "last_day": "2026-06-25", "calendar": 0},
+    {"title": "Zelten am See", "place": null, "starts": null, "ends": null, "first_day": "2026-06-27", "last_day": "2026-06-28", "calendar": 0},
+    {"title": "Müllabfuhr vorbereiten", "place": null, "starts": 1782802800, "ends": 1782804600, "first_day": "2026-06-30", "last_day": "2026-06-30", "calendar": 0},
+    {"title": "Fußball Jonas", "place": "Sportplatz", "starts": 1783004400, "ends": 1783008000, "first_day": "2026-07-02", "last_day": "2026-07-02", "calendar": 0},
+    {"title": "Fußball Jonas", "place": "Sportplatz", "starts": 1783609200, "ends": 1783612800, "first_day": "2026-07-09", "last_day": "2026-07-09", "calendar": 0},
+    {"title": "Fußball Jonas", "place": "Sportplatz", "starts": 1784214000, "ends": 1784217600, "first_day": "2026-07-16", "last_day": "2026-07-16", "calendar": 0},
+    {"title": "Fußball Jonas", "place": "Sportplatz", "starts": 1784818800, "ends": 1784822400, "first_day": "2026-07-23", "last_day": "2026-07-23", "calendar": 0}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Calendario familiar",
+  "allDay": "Todo el día",
+  "untitled": "Sin título",
+  "nothing": "No hay citas en los próximos 30 días.",
+  "loading": "Cargando las citas…",
+  "until": "hasta {end}",
+  "silent": "No se puede consultar: {name}",
+  "denied": "{name}: en esta dirección ya no hay ningún calendario. Escribe la nueva dirección en los ajustes.",
+  "stale": "{name}: ahora no se puede consultar, última actualización {asOf}",
+  "partly": "{name}: algunas citas no se pueden leer con exactitud. Pueden faltar o aparecer en un momento equivocado.",
+  "shownRange": "{first}–{last} de {count}",
+  "separator": " · ",
+  "nothingReadable": "No hay citas legibles en los próximos 30 días.",
+  "unreadable": "{name}: Aludra no puede leer este calendario.",
+  "cut": "Hay más citas. Aquí están las próximas {count}.",
+  "moreToday": {
+    "one": "{count} más hoy",
+    "other": "{count} más hoy"
+  }
+}

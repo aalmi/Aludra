@@ -1,0 +1,278 @@
+{
+  "id": "appointments",
+  "name": {
+    "de": "Familienkalender",
+    "en": "Family calendar",
+    "es": "Calendario familiar",
+    "it": "Calendario di famiglia",
+    "fr": "Calendrier familial",
+    "ar": "تقويم العائلة"
+  },
+  "summary": {
+    "de": "Die nächsten Termine aus euren Kalendern, nach Tagen geordnet.",
+    "en": "The next appointments from your calendars, day by day.",
+    "es": "Las próximas citas de vuestros calendarios, día a día.",
+    "it": "I prossimi appuntamenti dei vostri calendari, giorno per giorno.",
+    "fr": "Les prochains rendez-vous de vos calendriers, jour par jour.",
+    "ar": "المواعيد القادمة من تقاويمكم، يومًا بيوم."
+  },
+  "icon": {
+    "path": "M6.5 5.5h11a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5h-11a2.5 2.5 0 0 1-2.5-2.5v-9a2.5 2.5 0 0 1 2.5-2.5zM4 10h16M8 3.5v4M16 3.5v4M8 13.5h4M8 16.5h7",
+    "color": "#ff3b30"
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "interval_s": 1800,
+  "category": "home",
+  "regions": [],
+  "network": [],
+  "uses": [],
+  "detail": true,
+  "settings": [
+    {
+      "key": "calendars",
+      "type": "list",
+      "max": 5,
+      "check": true,
+      "item": "{name}",
+      "label": {
+        "de": "Kalender",
+        "en": "Calendars",
+        "es": "Calendarios",
+        "it": "Calendari",
+        "fr": "Calendriers",
+        "ar": "التقاويم"
+      },
+      "hint": {
+        "de": "Bis zu fünf Kalender. Aludra liest sie nur und ändert nichts. Titel, Ort und Zeit der Termine stehen auf dem Rahmen, wo jeder im Raum sie sieht.",
+        "en": "Up to five calendars. Aludra only reads them and changes nothing. Title, place and time of the appointments are shown on the frame, where everyone in the room can see them.",
+        "es": "Hasta cinco calendarios. Aludra solo los lee y no cambia nada. El título, el lugar y la hora de las citas aparecen en el marco, a la vista de todos en la habitación.",
+        "it": "Fino a cinque calendari. Aludra li legge soltanto e non cambia nulla. Titolo, luogo e ora degli appuntamenti compaiono sulla cornice, visibili a chiunque sia nella stanza.",
+        "fr": "Jusqu’à cinq calendriers. Aludra les lit seulement et ne modifie rien. Le titre, le lieu et l’heure des rendez-vous s’affichent sur le cadre, à la vue de tous dans la pièce.",
+        "ar": "حتى خمسة تقاويم. يقرأها Aludra فقط ولا يغيّر شيئًا. يظهر عنوان الموعد ومكانه ووقته على الإطار أمام كل من في الغرفة."
+      },
+      "fields": [
+        {
+          "key": "address",
+          "type": "url",
+          "network": true,
+          "secret": true,
+          "label": {
+            "de": "Adresse des Kalenders",
+            "en": "Calendar address",
+            "es": "Dirección del calendario",
+            "it": "Indirizzo del calendario",
+            "fr": "Adresse du calendrier",
+            "ar": "عنوان التقويم"
+          },
+          "hint": {
+            "de": "Die Adresse im iCal-Format. Google: Einstellungen des Kalenders, „Privatadresse im iCal-Format“. Apple: Kalender teilen, „Öffentlicher Kalender“. Outlook: Kalender veröffentlichen, Link „ICS“. Wer die Adresse kennt, kann den Kalender lesen. Aludra zeigt sie deshalb nie wieder an.",
+            "en": "The address in iCal format. Google: settings of the calendar, “Secret address in iCal format”. Apple: share the calendar, “Public Calendar”. Outlook: publish the calendar, “ICS” link. Anyone who knows the address can read the calendar, so Aludra never shows it again.",
+            "es": "La dirección en formato iCal. Google: ajustes del calendario, «Dirección secreta en formato iCal». Apple: compartir el calendario, «Calendario público». Outlook: publicar el calendario, enlace «ICS». Quien conoce la dirección puede leer el calendario, por eso Aludra no la vuelve a mostrar.",
+            "it": "L’indirizzo in formato iCal. Google: impostazioni del calendario, «Indirizzo segreto in formato iCal». Apple: condividi il calendario, «Calendario pubblico». Outlook: pubblica il calendario, link «ICS». Chi conosce l’indirizzo può leggere il calendario, perciò Aludra non lo mostra più.",
+            "fr": "L’adresse au format iCal. Google : paramètres de l’agenda, « Adresse secrète au format iCal ». Apple : partager le calendrier, « Calendrier public ». Outlook : publier le calendrier, lien « ICS ». Quiconque connaît l’adresse peut lire le calendrier, Aludra ne l’affiche donc plus jamais.",
+            "ar": "العنوان بتنسيق iCal. في Google: إعدادات التقويم، «العنوان السري بتنسيق iCal». في Apple: مشاركة التقويم، «تقويم عام». في Outlook: نشر التقويم، رابط «ICS». من يعرف العنوان يستطيع قراءة التقويم، لذلك لا يعرضه Aludra مرة أخرى."
+          }
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "pattern": "[^<>]{0,30}",
+          "label": {
+            "de": "Name",
+            "en": "Name",
+            "es": "Nombre",
+            "it": "Nome",
+            "fr": "Nom",
+            "ar": "الاسم"
+          },
+          "hint": {
+            "de": "Leer gelassen, nimmt Aludra den Namen aus dem Kalender.",
+            "en": "Left empty, Aludra takes the name from the calendar.",
+            "es": "Si lo dejas vacío, Aludra toma el nombre del calendario.",
+            "it": "Se lo lasci vuoto, Aludra prende il nome dal calendario.",
+            "fr": "Laissé vide, Aludra reprend le nom du calendrier.",
+            "ar": "إذا تركته فارغًا، يأخذ Aludra الاسم من التقويم."
+          }
+        },
+        {
+          "key": "colour",
+          "type": "choice",
+          "default": "blue",
+          "label": {
+            "de": "Farbe",
+            "en": "Colour",
+            "es": "Color",
+            "it": "Colore",
+            "fr": "Couleur",
+            "ar": "اللون"
+          },
+          "options": [
+            {
+              "value": "blue",
+              "label": {
+                "de": "Blau",
+                "en": "Blue",
+                "es": "Azul",
+                "it": "Blu",
+                "fr": "Bleu",
+                "ar": "أزرق"
+              }
+            },
+            {
+              "value": "green",
+              "label": {
+                "de": "Grün",
+                "en": "Green",
+                "es": "Verde",
+                "it": "Verde",
+                "fr": "Vert",
+                "ar": "أخضر"
+              }
+            },
+            {
+              "value": "orange",
+              "label": {
+                "de": "Orange",
+                "en": "Orange",
+                "es": "Naranja",
+                "it": "Arancione",
+                "fr": "Orange",
+                "ar": "برتقالي"
+              }
+            },
+            {
+              "value": "red",
+              "label": {
+                "de": "Rot",
+                "en": "Red",
+                "es": "Rojo",
+                "it": "Rosso",
+                "fr": "Rouge",
+                "ar": "أحمر"
+              }
+            },
+            {
+              "value": "purple",
+              "label": {
+                "de": "Violett",
+                "en": "Purple",
+                "es": "Morado",
+                "it": "Viola",
+                "fr": "Violet",
+                "ar": "بنفسجي"
+              }
+            },
+            {
+              "value": "teal",
+              "label": {
+                "de": "Türkis",
+                "en": "Teal",
+                "es": "Turquesa",
+                "it": "Turchese",
+                "fr": "Turquoise",
+                "ar": "فيروزي"
+              }
+            },
+            {
+              "value": "yellow",
+              "label": {
+                "de": "Gelb",
+                "en": "Yellow",
+                "es": "Amarillo",
+                "it": "Giallo",
+                "fr": "Jaune",
+                "ar": "أصفر"
+              }
+            },
+            {
+              "value": "pink",
+              "label": {
+                "de": "Pink",
+                "en": "Pink",
+                "es": "Rosa",
+                "it": "Rosa",
+                "fr": "Rose",
+                "ar": "وردي"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "messages": {
+    "calendars": {
+      "de": "Für den Familienkalender in den Einstellungen einen Kalender eintragen.",
+      "en": "Add a calendar for the family calendar in Settings.",
+      "es": "Para el calendario familiar, añade un calendario en los ajustes.",
+      "it": "Per il calendario di famiglia, inserisci un calendario nelle impostazioni.",
+      "fr": "Ajouter un calendrier dans les réglages du calendrier familial.",
+      "ar": "لتقويم العائلة أضف تقويمًا في الإعدادات."
+    },
+    "not_allowed": {
+      "de": "Diese Adresse darf Aludra nicht abrufen.",
+      "en": "Aludra may not fetch this address.",
+      "es": "Aludra no puede consultar esta dirección.",
+      "it": "Aludra non può consultare questo indirizzo.",
+      "fr": "Aludra ne peut pas consulter cette adresse.",
+      "ar": "لا يُسمح لـ Aludra بجلب هذا العنوان."
+    },
+    "redirected": {
+      "de": "Dieser Kalender leitet auf eine andere Adresse um. Trag die Adresse ein, bei der er wirklich liegt.",
+      "en": "This calendar redirects to another address. Enter the address where it really is.",
+      "es": "Este calendario redirige a otra dirección. Escribe la dirección donde se encuentra realmente.",
+      "it": "Questo calendario rimanda a un altro indirizzo. Inserisci l’indirizzo dove si trova davvero.",
+      "fr": "Ce calendrier renvoie vers une autre adresse. Saisissez l’adresse où il se trouve vraiment.",
+      "ar": "هذا التقويم يحوّل إلى عنوان آخر. أدخل العنوان الذي يوجد عليه فعلًا."
+    },
+    "too_large": {
+      "de": "Dieser Kalender ist zu groß (höchstens 6 MB).",
+      "en": "This calendar is too large (6 MB at most).",
+      "es": "Este calendario es demasiado grande (6 MB como máximo).",
+      "it": "Questo calendario è troppo grande (al massimo 6 MB).",
+      "fr": "Ce calendrier est trop volumineux (6 Mo au maximum).",
+      "ar": "هذا التقويم كبير جدًا (6 ميغابايت على الأكثر)."
+    },
+    "denied": {
+      "de": "Der Anbieter gibt unter dieser Adresse keinen Kalender heraus. Prüfe, ob sie vollständig ist und noch gilt.",
+      "en": "The provider does not hand out a calendar at this address. Check that it is complete and still valid.",
+      "es": "El proveedor no entrega ningún calendario en esta dirección. Comprueba que esté completa y siga siendo válida.",
+      "it": "Il fornitore non fornisce alcun calendario a questo indirizzo. Controlla che sia completo e ancora valido.",
+      "fr": "Le fournisseur ne donne aucun calendrier à cette adresse. Vérifiez qu’elle est complète et toujours valable.",
+      "ar": "لا يقدّم المزوّد تقويمًا على هذا العنوان. تأكد من أنه كامل وما زال صالحًا."
+    },
+    "unreachable": {
+      "de": "Unter dieser Adresse antwortet gerade niemand.",
+      "en": "Nothing answers at this address right now.",
+      "es": "Ahora no responde nada en esta dirección.",
+      "it": "Al momento a questo indirizzo non risponde nessuno.",
+      "fr": "Rien ne répond à cette adresse pour le moment.",
+      "ar": "لا يستجيب أي شيء على هذا العنوان حاليًا."
+    },
+    "web_page": {
+      "de": "Das ist eine Webseite, kein Kalender. Gesucht ist die Adresse im iCal-Format.",
+      "en": "This is a web page, not a calendar. What is needed is the address in iCal format.",
+      "es": "Esto es una página web, no un calendario. Se necesita la dirección en formato iCal.",
+      "it": "Questa è una pagina web, non un calendario. Serve l’indirizzo in formato iCal.",
+      "fr": "C’est une page web, pas un calendrier. Il faut l’adresse au format iCal.",
+      "ar": "هذه صفحة ويب وليست تقويمًا. المطلوب هو العنوان بتنسيق iCal."
+    },
+    "no_calendar": {
+      "de": "Unter dieser Adresse liegt kein Kalender (iCal).",
+      "en": "There is no calendar (iCal) at this address.",
+      "es": "En esta dirección no hay ningún calendario (iCal).",
+      "it": "A questo indirizzo non c’è un calendario (iCal).",
+      "fr": "Il n’y a pas de calendrier (iCal) à cette adresse.",
+      "ar": "لا يوجد تقويم (iCal) على هذا العنوان."
+    },
+    "unreadable": {
+      "de": "Diesen Kalender kann Aludra nicht lesen. Er ist zu umfangreich oder fehlerhaft.",
+      "en": "Aludra cannot read this calendar. It is too extensive or faulty.",
+      "es": "Aludra no puede leer este calendario. Es demasiado extenso o tiene errores.",
+      "it": "Aludra non riesce a leggere questo calendario. È troppo esteso o contiene errori.",
+      "fr": "Aludra ne peut pas lire ce calendrier. Il est trop volumineux ou contient des erreurs.",
+      "ar": "لا يستطيع Aludra قراءة هذا التقويم. إنه كبير جدًا أو فيه أخطاء."
+    }
+  }
+}

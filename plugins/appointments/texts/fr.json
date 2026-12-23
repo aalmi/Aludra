@@ -1,0 +1,21 @@
+{
+  "title": "Calendrier familial",
+  "allDay": "Toute la journée",
+  "untitled": "Sans titre",
+  "nothing": "Aucun rendez-vous dans les 30 prochains jours.",
+  "loading": "Chargement des rendez-vous…",
+  "until": "jusqu’à {end}",
+  "silent": "Impossible à consulter : {name}",
+  "denied": "{name} : il n’y a plus de calendrier à cette adresse. Saisissez la nouvelle adresse dans les réglages.",
+  "stale": "{name} : impossible à consulter pour le moment, mis à jour {asOf}",
+  "partly": "{name} : certains rendez-vous ne sont pas lisibles avec précision. Ils peuvent manquer ou être mal placés.",
+  "shownRange": "{first}–{last} sur {count}",
+  "separator": " · ",
+  "nothingReadable": "Aucun rendez-vous lisible dans les 30 prochains jours.",
+  "unreadable": "{name} : Aludra ne peut pas lire ce calendrier.",
+  "cut": "Il y a d’autres rendez-vous. Voici les {count} prochains.",
+  "moreToday": {
+    "one": "{count} de plus aujourd’hui",
+    "other": "{count} de plus aujourd’hui"
+  }
+}

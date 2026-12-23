@@ -1,0 +1,21 @@
+{
+  "title": "Calendario di famiglia",
+  "allDay": "Tutto il giorno",
+  "untitled": "Senza titolo",
+  "nothing": "Nessun appuntamento nei prossimi 30 giorni.",
+  "loading": "Caricamento degli appuntamenti…",
+  "until": "fino a {end}",
+  "silent": "Non consultabile: {name}",
+  "denied": "{name}: a questo indirizzo non c’è più un calendario. Inserisci il nuovo indirizzo nelle impostazioni.",
+  "stale": "{name}: al momento non consultabile, aggiornato {asOf}",
+  "partly": "{name}: alcuni appuntamenti non si leggono con precisione. Possono mancare o essere al posto sbagliato.",
+  "shownRange": "{first}–{last} di {count}",
+  "separator": " · ",
+  "nothingReadable": "Nessun appuntamento leggibile nei prossimi 30 giorni.",
+  "unreadable": "{name}: Aludra non riesce a leggere questo calendario.",
+  "cut": "Ci sono altri appuntamenti. Qui ci sono i prossimi {count}.",
+  "moreToday": {
+    "one": "{count} altro oggi",
+    "other": "{count} altri oggi"
+  }
+}

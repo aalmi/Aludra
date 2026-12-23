@@ -1,0 +1,20 @@
+{
+  "settings": {
+    "calendars": [
+      {"address": "kept:0123456789abcdef0123456789abcdef", "name": "Familie", "colour": "green"},
+      {"address": "kept:fedcba9876543210fedcba9876543210", "name": "Arbeit", "colour": "blue"}
+    ]
+  },
+  "views": [
+    {"name": "card"},
+    {"name": "card-busy", "data": "busy"},
+    {"name": "card-nothing", "data": "nothing"},
+    {"name": "card-denied", "data": "denied"},
+    {"name": "card-outage", "data": "nothing", "status": "stale"},
+    {"name": "large", "open": true},
+    {"name": "large-controls", "open": true, "controls": true},
+    {"name": "large-single", "data": "single", "open": true},
+    {"name": "large-nothing", "data": "nothing", "open": true},
+    {"name": "large-stale", "data": "stale", "open": true}
+  ]
+}

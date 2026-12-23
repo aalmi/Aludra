@@ -21,6 +21,14 @@ pictures of the tablet and the phone page, and the check on the device is still 
 - The full screen can follow a schedule, for example photos only in the evening. The button of the
   control bar then counts until the next change.
 
+### Family calendar
+
+- A new widget shows the next appointments of up to five calendars, day by day: Google, Apple,
+  Outlook, Nextcloud and every other calendar with an address in iCal format. It only reads.
+- The address of a calendar is a secret. It is stored apart from the other settings and never shown
+  again, neither on the tablet nor on the phone page.
+- Not tried with a real calendar on the device yet.
+
 ### Country and availability
 
 - The frame asks once for its country, after the language and before the question for place

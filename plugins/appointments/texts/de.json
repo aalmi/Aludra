@@ -1,0 +1,21 @@
+{
+  "title": "Familienkalender",
+  "allDay": "Ganztägig",
+  "untitled": "Ohne Titel",
+  "nothing": "Keine Termine in den nächsten 30 Tagen.",
+  "loading": "Die Termine werden geladen …",
+  "until": "bis {end}",
+  "silent": "Nicht abrufbar: {name}",
+  "denied": "{name}: Unter der Adresse gibt es keinen Kalender mehr. Trag in den Einstellungen die neue Adresse ein.",
+  "stale": "{name}: gerade nicht abrufbar, Stand {asOf}",
+  "partly": "{name}: Einige Termine lassen sich nicht genau lesen. Sie können fehlen oder falsch stehen.",
+  "shownRange": "{first}–{last} von {count}",
+  "separator": " · ",
+  "nothingReadable": "Keine lesbaren Termine in den nächsten 30 Tagen.",
+  "unreadable": "{name}: Aludra kann diesen Kalender nicht lesen.",
+  "cut": "Es gibt mehr Termine. Hier stehen die nächsten {count}.",
+  "moreToday": {
+    "one": "{count} weiterer heute",
+    "other": "{count} weitere heute"
+  }
+}
