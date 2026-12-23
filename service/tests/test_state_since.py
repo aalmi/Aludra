@@ -20,7 +20,8 @@ class UnchangedTest(unittest.TestCase):
     def setUp(self) -> None:
         folder = temp_dir(self)
         with mock.patch.dict(os.environ, {"ALUDRA_TEST": str(folder)}):
-            self.state = App(Paths.from_environment()).state
+            self.app = App(Paths.from_environment())
+        self.state = self.app.state
 
     def not_built(self) -> Any:
         """Return a patch under which building the state fails the test."""
@@ -54,6 +55,20 @@ class UnchangedTest(unittest.TestCase):
         later = time.monotonic() + FRESH_S
         with mock.patch.object(time, "monotonic", return_value=later):
             self.assertFalse(self.state.unchanged(str(revision)))
+
+    def test_a_schedule_of_the_full_screen_raises_the_revision_by_itself(self) -> None:
+        """Nobody changes a setting at the edge: the event stream and `since` tell of it."""
+        self.app.settings.change_core({"fullscreen": True, "fullscreen_schedule": True})
+        seen = []
+        for clock in ("17:59", "18:00", "22:59", "23:00"):
+            moment = time.strptime(f"2026-12-23 {clock}", "%Y-%m-%d %H:%M")
+            with mock.patch.object(time, "localtime", return_value=moment):
+                state = self.state.current()
+            seen.append((state["slideshow"]["fullscreen_now"], state["revision"]))
+        first = seen[0][1]
+        self.assertEqual(
+            seen, [(False, first), (True, first + 1), (True, first + 1), (False, first + 2)]
+        )
 
 
 if __name__ == "__main__":

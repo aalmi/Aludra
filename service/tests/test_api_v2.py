@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import socket
+import time
 from typing import Any
 
 from service.tests.api_support import ApiCase
@@ -41,7 +42,7 @@ DEVICE: dict[str, Any] = {
 WIFI = {"present", "connected", "ssid", "signal", "address", "known"}
 SLIDESHOW = {"interval_s", "shuffle", "fit", "caption", "transition", "photos", "pinned"}
 FULLSCREEN = {"fullscreen": True, "fullscreen_zoom": False, "fullscreen_clock": True}
-SLIDESHOW |= set(FULLSCREEN)
+SLIDESHOW |= {*FULLSCREEN, "fullscreen_now", "fullscreen_schedule"}
 SLIDESHOW |= {"place_names", "suggestions"}
 OWN_PLACE_SERVICE = "https://orte.example.org/nominatim/reverse"
 PLUGIN: dict[str, Any] = {
@@ -98,6 +99,9 @@ BAD_SETTINGS: dict[str, Any] = {
     "brightness": 101,
     "rotation": 45,
     "night_from": "25:00",
+    "fullscreen_from": "25:00",
+    "fullscreen_now": "yes",
+    "fullscreen_held": None,
     "main": "nothing",
     "country": "at",
     "language": "deutsch",
@@ -256,6 +260,20 @@ class SettingsTest(ApiCase):
         self.assertEqual(state["context"]["place"], None)
         without_place = wait_until(lambda: self.plugin("weather")["status"] == "setup", timeout=10)
         self.assertTrue(without_place, self.plugin("weather"))
+
+    def test_button_of_the_full_screen_leaves_the_schedule(self) -> None:
+        hour = time.localtime().tm_hour
+        window = {"from": f"{(hour - 2) % 24:02d}:00", "until": f"{(hour + 3) % 24:02d}:00"}
+        schedule = {f"fullscreen_{end}": value for end, value in window.items()}
+        wanted = {"fullscreen": True, "fullscreen_schedule": True, **schedule}
+        _, state = self.post("/api/v2/settings", wanted)
+        self.assertEqual(state["slideshow"]["fullscreen_schedule"], {"enabled": True, **window})
+        self.assertTrue(state["slideshow"]["fullscreen_now"])
+        _, state = self.post("/api/v2/settings", {"fullscreen_now": False})
+        self.assertFalse(state["slideshow"]["fullscreen_now"])
+        self.assertTrue(state["slideshow"]["fullscreen"], "the choice stays")
+        _, state = self.post("/api/v2/settings", {"fullscreen_schedule": False})
+        self.assertTrue(state["slideshow"]["fullscreen_now"])
 
     def test_bad_values_change_nothing(self) -> None:
         before = self.unchanging(self.state())

@@ -84,6 +84,8 @@
   "fullscreenZoom": "Effet de zoom",
   "fullscreenClock": "Afficher l’heure",
   "fullscreenHint": "Les photos occupent tout l’écran, sans les widgets. Touchez la photo pour afficher le dock avec les widgets et les réglages.",
+  "fullscreenSchedule": "Selon un horaire",
+  "fullscreenScheduleHint": "Pendant cette plage horaire, les photos occupent tout l’écran, le reste du temps les widgets sont visibles. Le bouton de plein écran qui apparaît en touchant la photo vaut jusqu’au prochain changement.",
   "fillScreen": "Remplir l’écran",
   "fillScreenHint": "Rogne les bords au lieu d’afficher des bandes noires.",
   "caption": "Date et lieu de prise de vue",

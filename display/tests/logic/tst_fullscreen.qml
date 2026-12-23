@@ -142,6 +142,25 @@ Harness {
             }
         }
 
+        // The clock of the mock stands in the morning.
+        function test_schedule_decides_and_the_button_goes_over_it() {
+            begin({
+                "fullscreen_schedule": {
+                    "enabled": true,
+                    "from": "21:00",
+                    "until": "04:00"
+                }
+            });
+            verify(!stage.fullscreen && stage.bar.visible, "not at this time of the day");
+            for (const wanted of [true, false]) {
+                stage.controls.show();
+                tryCompare(stage.controlBar, "opacity", 1);
+                mouseClick(findChild(stage.controlBar, "fullscreenButton"));
+                tryCompare(stage, "fullscreen", wanted);
+                verify(harness.serviceState.slideshow.fullscreen, "the choice in the settings stays");
+            }
+        }
+
         function test_time_is_shown_and_follows_the_minute() {
             begin({
                 "fullscreen_clock": true

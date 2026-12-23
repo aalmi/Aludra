@@ -41,8 +41,8 @@ Item {
     readonly property bool cover: settings.fit === "cover"
     readonly property bool captions: settings.caption ?? true
     readonly property bool crossfade: settings.transition ?? true
-    // The photos use the whole screen. The zoom and the time over them count only there.
-    readonly property bool fullscreen: settings.fullscreen ?? false
+    // The photos use the whole screen right now (switch, schedule and button). The zoom and the time over them count only there.
+    readonly property bool fullscreen: settings.fullscreen_now ?? false
     readonly property bool zooms: fullscreen && (settings.fullscreen_zoom ?? true)
     readonly property bool showsTime: fullscreen && (settings.fullscreen_clock ?? false)
     readonly property int interval: Math.max(Style.slideshowMinInterval, (settings.interval_s ?? 10) * 1000)

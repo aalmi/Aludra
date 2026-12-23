@@ -95,6 +95,8 @@
   "fullscreenZoom": "Zoom effect",
   "fullscreenClock": "Show the time",
   "fullscreenHint": "The photos use the whole screen, without the widgets. Tap the photo to show the dock with the widgets and the settings.",
+  "fullscreenSchedule": "On a schedule",
+  "fullscreenScheduleHint": "During this time the photos use the whole screen, otherwise the widgets are shown. The full screen button that appears after a tap on the photo counts until the next change.",
   "fillScreen": "Fill screen",
   "fillScreenHint": "Crops the edges instead of showing black bars.",
   "showCaption": "Date and place taken",

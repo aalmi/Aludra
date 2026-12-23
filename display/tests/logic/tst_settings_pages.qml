@@ -112,6 +112,25 @@ Harness {
             compare(harness.serviceState.slideshow.fullscreen_zoom, false);
         }
 
+        function test_fullscreen_schedule_shows_its_times() {
+            openAt({
+                "state": {
+                    "slideshow": {
+                        "fullscreen": true
+                    }
+                }
+            }, "slideshow");
+            verify(!hasPart("fullscreenFrom") && !hasPart("fullscreenUntil"));
+            tap("fullscreenSchedule");
+            tryVerify(() => hasPart("fullscreenFrom") && hasPart("fullscreenUntil"));
+            compare(part("fullscreenFrom").value, "18:00 Uhr");
+            const stepper = findChild(part("fullscreenFrom"), "stepper");
+            stepper.stepped(-1);
+            compare(part("fullscreenFrom").value, "17:30 Uhr");
+            tryVerify(() => harness.serviceState.slideshow.fullscreen_schedule.from === "17:30");
+            compare(harness.serviceState.slideshow.fullscreen_schedule.enabled, true);
+        }
+
         function test_changes_of_one_moment_are_sent_together() {
             openAt({}, "slideshow");
             tap("shuffle");

@@ -12,7 +12,7 @@ import functools
 import time
 from typing import Any
 
-from display.tests import mock_checks, mock_settings
+from display.tests import mock_checks, mock_fullscreen, mock_settings
 from service.frame_service import countries
 from service.frame_service.api_v2.plugin_listing import listing
 from service.frame_service.plugins.availability import misfit
@@ -51,7 +51,8 @@ def listed(plugin: dict[str, Any], context: dict[str, Any], scenario: dict[str, 
 
 
 def completed(state: dict[str, Any], scenario: dict[str, Any]) -> dict[str, Any]:
-    """Fill in what the state says of the country and what each plugin entry lists, in place."""
+    """Fill in the full screen, the country and what each plugin entry lists, in place."""
+    mock_fullscreen.completed(state["slideshow"], state["time"]["now"])
     context = state["context"]
     code, language = context.get("country", "DE"), context.get("language", "de")
     context["country_name"] = countries.name(code, language)

@@ -45,6 +45,11 @@ await check("Vollbild on: both appear, the zoom on, the time off", async () => [
 await page.press("Zoom-Effekt");
 await page.press("Uhrzeit anzeigen");
 await check("... and the frame holds all three", async () => (show => [show.fullscreen, show.fullscreen_zoom, show.fullscreen_clock].join())(await slideshow()), "true,false,true");
+await check("Vollbild without a schedule: no times", () => page.rows(), rows => rows.includes("Nach Zeitplan") && !rows.includes("Von") && !rows.includes("Bis"));
+await page.press("Nach Zeitplan");
+await check("... with one: from and until", async () => [(await page.row("Von")).value, (await page.row("Bis")).value].join(), "18:00 Uhr,23:00 Uhr");
+await check("... and the note tells of it", () => page.texts(".page .note"), notes => notes[0].startsWith("In dieser Zeit nutzen die Fotos"));
+await check("... and the frame holds it", async () => (await slideshow()).fullscreen_schedule, show => show.enabled && show.from === "18:00" && show.until === "23:00");
 const sentBefore = page.requestsTo("/api/v2/settings", "POST").length;
 // Changes of one moment go out together. The moment is made long: on a busy machine three
 // presses of the test take longer than the 350 ms of the page.

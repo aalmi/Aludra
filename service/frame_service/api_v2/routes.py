@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import functools
+import time
 from pathlib import Path
 from typing import Any, Callable
 
-from .. import journal, net
+from .. import fullscreen, journal, net
 from ..plugins import pausing
 from ..plugins.catalog import CatalogEntry
 from ..plugins.errors import SearchBusyError, SearchError, UnknownPluginError
@@ -76,7 +77,8 @@ def post_settings(request: Request, body: dict[str, Any]) -> None:
         return
     # Brightness and time zone follow (App._settings_changed). Plugins that no longer run
     # where the frame stands are switched off in the same write, and back on (plugins.pausing).
-    app.settings.change_core(core, functools.partial(pausing.follow, app.plugins.catalog))
+    follow = functools.partial(pausing.follow, app.plugins.catalog)
+    app.settings.change_core(core, follow, functools.partial(fullscreen.chosen, at=time.time()))
     request.send_json(state_for(request))
 
 

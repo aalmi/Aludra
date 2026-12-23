@@ -201,7 +201,7 @@ class World:
             elif path != "/api/v2/settings":
                 answer = mock_settings.act(path, body, self.sections, self.scenario)
             else:
-                answer = mock_settings.apply_settings(self.sections, body, self.plugins)
+                answer = mock_settings.apply_settings(self.sections, body, self.plugins, NOW)
         self.announce()
         time.sleep(float(self.scenario.get("answer_s", {}).get(path, 0)))
         return answer

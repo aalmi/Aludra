@@ -18,6 +18,8 @@ pictures of the tablet and the phone page, and the check on the device is still 
 - On the whole screen every photo slowly zooms in or out while it stands, for a minute at most. The
   zoom can be switched off. The load it puts on the Winpad X9 has not been measured yet.
 - The time can be shown over the photos. It is off at first.
+- The full screen can follow a schedule, for example photos only in the evening. The button of the
+  control bar then counts until the next change.
 
 ### Country and availability
 

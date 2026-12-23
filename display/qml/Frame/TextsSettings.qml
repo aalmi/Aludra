@@ -43,6 +43,8 @@ TextsWidgets {
     readonly property string fullscreenZoom: words.fullscreenZoom
     readonly property string fullscreenClock: words.fullscreenClock
     readonly property string fullscreenHint: words.fullscreenHint
+    readonly property string fullscreenSchedule: words.fullscreenSchedule
+    readonly property string fullscreenScheduleHint: words.fullscreenScheduleHint
     readonly property string fillScreen: words.fillScreen
     readonly property string fillScreenHint: words.fillScreenHint
     readonly property string caption: words.caption

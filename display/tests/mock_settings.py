@@ -12,6 +12,7 @@ from typing import Any
 from display.tests import (
     mock_checks,
     mock_entry_check,
+    mock_fullscreen,
     mock_pairing,
     mock_update,
     mock_values,
@@ -34,6 +35,10 @@ SETTINGS: dict[str, tuple[str, ...]] = {
     "fullscreen": ("slideshow", "fullscreen"),
     "fullscreen_zoom": ("slideshow", "fullscreen_zoom"),
     "fullscreen_clock": ("slideshow", "fullscreen_clock"),
+    "fullscreen_schedule": ("slideshow", "fullscreen_schedule", "enabled"),
+    "fullscreen_from": ("slideshow", "fullscreen_schedule", "from"),
+    "fullscreen_until": ("slideshow", "fullscreen_schedule", "until"),
+    "fullscreen_now": ("slideshow", "fullscreen_held"),  # see mock_fullscreen
     "bar_side": ("layout", "bar_side"),
     "main": ("layout", "main"),
     "brightness": ("device", "brightness"),
@@ -246,7 +251,7 @@ def merge(target: dict[str, Any], changes: dict[str, Any]) -> None:
 
 
 def apply_settings(
-    sections: dict[str, Any], body: dict[str, Any], plugins: list[dict[str, Any]]
+    sections: dict[str, Any], body: dict[str, Any], plugins: list[dict[str, Any]], now: int
 ) -> Answer | None:
     """Put the settings of a POST /api/v2/settings into the state, in the form the service stores.
 
@@ -261,6 +266,7 @@ def apply_settings(
     core.pop("language_decided", None)  # kept by the service as `language.ask` above
     if core.pop("country_decided", False):
         sections["context"]["country_ask"] = False
+    core = mock_fullscreen.chosen(sections["slideshow"], core, now)
     for key, value in core.items():
         *way, last = SETTINGS[key]
         target = sections

@@ -84,6 +84,8 @@
   "fullscreenZoom": "Zoom-Effekt",
   "fullscreenClock": "Uhrzeit anzeigen",
   "fullscreenHint": "Die Fotos nutzen den ganzen Bildschirm, ohne Widgets. Ein Tipp auf das Foto zeigt das Dock mit den Widgets und den Einstellungen.",
+  "fullscreenSchedule": "Nach Zeitplan",
+  "fullscreenScheduleHint": "In dieser Zeit nutzen die Fotos den ganzen Bildschirm, sonst sind die Widgets zu sehen. Der Vollbild-Knopf nach einem Tipp auf das Foto gilt bis zum nächsten Wechsel.",
   "fillScreen": "Bildschirm ausfüllen",
   "fillScreenHint": "Schneidet Ränder ab, statt schwarze Balken zu zeigen.",
   "caption": "Aufnahmedatum und Ort",

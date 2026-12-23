@@ -103,10 +103,10 @@ Item {
         });
     }
 
-    // The photos on the whole screen, or beside the bar again.
+    // The photos on the whole screen, or beside the bar again. With a schedule until its next change.
     function setFullscreen(on: bool) {
         post("/api/v2/settings", {
-            "fullscreen": on
+            "fullscreen_now": on
         });
     }
 

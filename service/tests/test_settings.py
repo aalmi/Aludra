@@ -33,6 +33,13 @@ VALUES: dict[str, tuple[tuple[Any, ...], tuple[Any, ...]]] = {
     "fullscreen": ((True, False), (1, "yes", None)),
     "fullscreen_zoom": ((True, False), (0, "", None)),
     "fullscreen_clock": ((True, False), (1, "on", None)),
+    "fullscreen_schedule": ((True, False), (1, "on", None)),
+    "fullscreen_from": (("00:00", "18:30"), ("24:00", "8:00", "", None)),
+    "fullscreen_until": (("00:00", "23:59"), ("23:60", "07:00\n", 7, None)),
+    "fullscreen_held": (
+        (None, {"on": True, "until": 5}),
+        ({}, {"on": 1, "until": 5}, {"on": True, "until": 5.0}, {"on": True, "until": True}, []),
+    ),
     "rotation": ((0, 90, 180, 270), (45, 360, -90, "90", 90.0, True, None)),
     "brightness": ((5, 40, 100), (4, 101, 0, "40", 40.5, True, None)),
     "night_enabled": ((True, False), (1, "on", None)),
@@ -84,8 +91,9 @@ class CheckedTest(unittest.TestCase):
         # the pinned photo has a route of its own, a decision about place names, the language or
         # the country follows its setting, and the service pauses plugins itself
         internal = {"pinned_photo", "place_names_decided", "language_decided"}
-        internal |= {"country_decided", "country_paused"}
-        self.assertEqual(sorted({*ACCEPTED, *internal}), sorted(DEFAULTS))
+        internal |= {"country_decided", "country_paused", "fullscreen_held"}
+        asked = {"fullscreen_now"}  # stored as `fullscreen` or `fullscreen_held` (fullscreen.py)
+        self.assertEqual(sorted({*ACCEPTED, *internal} - asked), sorted(DEFAULTS))
         for key, value in DEFAULTS.items():
             self.assertEqual(checked(key, value), value, key)
 

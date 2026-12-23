@@ -16,7 +16,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Callable
 
-from . import countries, files, languages, settings_format
+from . import countries, files, fullscreen, languages, settings_format
 from .document_store import Document, DocumentStore
 from .system import time_zone
 from .write_window import WriteWindow
@@ -47,6 +47,8 @@ PLACE_SERVICE = re.compile(
 CONTROL_CHARACTERS = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]")
 
 Check = Callable[[Any], Any]
+# Works out the values to set: (values asked for, core before) -> values.
+Complete = Callable[[Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]]
 # What else changes with the core in the same write: (core before, core after, document).
 Follow = Callable[[dict[str, Any], dict[str, Any], Document], None]
 
@@ -63,10 +65,7 @@ def defaults(rotation: int) -> dict[str, Any]:
         "fit": "contain",
         "caption": True,
         "transition": True,
-        # The photos on the whole screen, without the bar. The zoom and the time count only there.
-        "fullscreen": False,
-        "fullscreen_zoom": True,
-        "fullscreen_clock": False,
+        **fullscreen.DEFAULTS,
         "rotation": rotation,
         "brightness": 100,
         "night_enabled": False,
@@ -157,6 +156,15 @@ def _time_zone(value: Any) -> str:
     return str(value)
 
 
+def _held(value: Any) -> dict[str, Any] | None:
+    """Check what the button of the full screen asked for: None, or `on` and `until` (Unix)."""
+    if value is None:
+        return None
+    _require(isinstance(value, dict) and set(value) == {"on", "until"})
+    _require(isinstance(value["until"], int) and not isinstance(value["until"], bool))
+    return {"on": _switch(value["on"]), "until": value["until"]}
+
+
 def _pinned_photo(value: Any) -> str:
     """Check the name of the pinned photo: '<internal|card>:<path below its directory>'."""
     _require(isinstance(value, str) and len(value) <= PINNED_MAX)
@@ -174,6 +182,10 @@ CHECKS: dict[str, Check] = {
     "fullscreen": _switch,
     "fullscreen_zoom": _switch,
     "fullscreen_clock": _switch,
+    "fullscreen_schedule": _switch,
+    "fullscreen_from": lambda value: _text(value, 5, TIME_OF_DAY),
+    "fullscreen_until": lambda value: _text(value, 5, TIME_OF_DAY),
+    "fullscreen_held": _held,
     "rotation": lambda value: _whole(value, ROTATIONS),
     "brightness": lambda value: _whole(value, BRIGHTNESS),
     "night_enabled": _switch,
@@ -268,7 +280,10 @@ class SettingsStore(DocumentStore):
         return {**self._defaults, **document["core"]}
 
     def change_core(
-        self, values: Mapping[str, Any], follow: Follow | None = None
+        self,
+        values: Mapping[str, Any],
+        follow: Follow | None = None,
+        complete: Complete | None = None,
     ) -> tuple[dict[str, Any], dict[str, Any]]:
         """Set core settings. Returns the core (before, after).
 
@@ -276,11 +291,13 @@ class SettingsStore(DocumentStore):
         Nothing is stored then. A value that is set to what already holds is no change: a
         default stays a default until something else is chosen. `follow(before, after,
         document)` may change the document further in the same write (plugins.pausing).
+        `complete(values, before)` returns the values to set, where they depend on what holds.
         """
-        good = {key: checked(key, value) for key, value in values.items()}
 
         def choose(document: Document) -> None:
             holds = self.core_of(document)
+            asked = values if complete is None else complete(values, holds)
+            good = {key: checked(key, value) for key, value in asked.items()}
             chosen = {key: value for key, value in good.items() if holds[key] != value}
             document["core"].update(chosen)
             if follow is not None:

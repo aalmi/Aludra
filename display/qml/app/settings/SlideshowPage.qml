@@ -12,6 +12,8 @@ SettingsPage {
     readonly property list<int> durations: [5, 10, 15, 30, 60, 120, 300, 600, 1800, 3600]
     readonly property int interval: edits.coreValue("interval_s", stored.interval_s ?? 10)
     readonly property bool fullscreen: edits.coreValue("fullscreen", stored.fullscreen ?? false) === true
+    readonly property var schedule: stored.fullscreen_schedule ?? ({})
+    readonly property bool scheduled: fullscreen && edits.coreValue("fullscreen_schedule", schedule.enabled ?? false) === true
     readonly property alias durationRow: durationRow
 
     // The step of the slider for a duration that need not be one of the steps: the closest, of
@@ -98,11 +100,37 @@ SettingsPage {
             on: root.edits.coreValue("fullscreen_clock", root.stored.fullscreen_clock ?? false) === true
             onTapped: root.flip("fullscreen_clock", root.stored.fullscreen_clock ?? false)
         }
+
+        SwitchRow {
+            objectName: "fullscreenSchedule"
+            present: root.fullscreen
+            title: Texts.fullscreenSchedule
+            on: root.scheduled
+            onTapped: root.flip("fullscreen_schedule", root.schedule.enabled ?? false)
+        }
+
+        TimeRow {
+            objectName: "fullscreenFrom"
+            present: root.scheduled
+            title: Texts.nightFrom
+            edits: root.edits
+            key: "fullscreen_from"
+            stored: root.schedule.from ?? "18:00"
+        }
+
+        TimeRow {
+            objectName: "fullscreenUntil"
+            present: root.scheduled
+            title: Texts.nightUntil
+            edits: root.edits
+            key: "fullscreen_until"
+            stored: root.schedule.until ?? "23:00"
+        }
     }
 
     ListNote {
         width: parent.width
-        text: Texts.fullscreenHint
+        text: root.scheduled ? Texts.fullscreenScheduleHint : Texts.fullscreenHint
     }
 
     ListGroup {
