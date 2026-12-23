@@ -63,7 +63,7 @@ counts until the next restart is kept in memory (`/run`, `/tmp`, `/var`).
 | Place | Content |
 |---|---|
 | `/srv/aludra/configuration/settings.json` | what the user chose: core settings under the names of the API, plugins with their settings, their order |
-| `/srv/aludra/configuration/secrets.json` | the known Wi-Fi networks with passwords and the `secret` settings of plugins. Nothing in it is sent to a surface |
+| `/srv/aludra/configuration/secrets.json` | the known Wi-Fi networks with passwords and the hidden settings of plugins (`secret`, lists with a secret address). No password and no secret address in it is sent to a surface |
 | `/srv/aludra/photos/`, `thumbs/`, `meta/`, `cache/`, `incoming/` | uploaded photos, their thumbnails, capture data and captions, shrunk copies, uploads in progress |
 | `/srv/aludra/paired-devices.json` | the paired phones and computers with the hash of their token, never the token |
 | `/srv/aludra/plugins/` | plugins the user added |

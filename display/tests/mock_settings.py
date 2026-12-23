@@ -139,6 +139,7 @@ def _described_setting(raw: dict[str, Any], reveals: list[str]) -> dict[str, Any
         "browse": raw["type"] == "search" and raw.get("browse") is True,
         "show_value": raw["type"] == "search" and raw.get("show_value") is True,
         "check": raw["type"] == "list" and raw.get("check") is True,
+        "secret": raw["type"] == "url" and raw.get("secret") is True,
         "follows_language": raw["type"] == "choice" and raw.get("follows_language") is True,
     }
 
@@ -302,13 +303,14 @@ def change_plugin(
     refused = mock_values.unfit(settings, body.get("settings", {}))
     if refused is not None:
         return error(400, "invalid_setting", f"Diese Angabe passt nicht. ({refused})")
-    if mock_values.twice(settings, body.get("settings", {})):
+    if mock_values.unknown_handle(settings, body.get("settings", {}), entry["settings"]):
+        return error(400, "address_not_allowed", "Diese Adresse darf Aludra nicht abrufen.")
+    changes = mock_values.shown(settings, body.get("settings", {}))
+    if mock_values.twice(settings, changes):
         return error(400, "address_duplicate", "Diese Adresse steht schon in der Liste.")
     if "enabled" in body:
         entry["enabled"] = body["enabled"]
-    secrets = {setting["key"] for setting in settings if setting["type"] == "secret"}
-    for key, value in body.get("settings", {}).items():
-        entry["settings"][key] = bool(value) if key in secrets else value
+    entry["settings"].update(changes)
     entry["allow"].update(body.get("allow", {}))
     if "position" in body:
         plugins.remove(entry)
@@ -354,7 +356,9 @@ def act(  # noqa: PLR0911 - one answer for each kind of address
         return mock_pairing.act(path, body, pairing, scenario)
     if checked := mock_entry_check.CHECK.match(path):
         language = sections["context"]["language"]
-        return mock_entry_check.check(manifest(checked.group(1)), body, language)
+        found = [one for one in sections["plugins"] if one["id"] == checked.group(1)]
+        stored = found[0]["settings"] if found else {}
+        return mock_entry_check.check(manifest(checked.group(1)), body, stored, language)
     if path == "/api/v2/device":
         if device.get("screen") != "off":  # switched off with the button: only the button helps
             device["night"] = body.get("action") == "sleep"

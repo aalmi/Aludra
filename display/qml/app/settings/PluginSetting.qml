@@ -28,6 +28,9 @@ Column {
     readonly property string key: spec.key
     readonly property string label: host.localized(spec.label)
     property bool inPlace: false
+    // The handle of a stored secret address (`secret`). It never comes back itself: the field stays
+    // empty and says so, and left empty it keeps the stored one.
+    property string kept: ""
     property var value: edits.pluginValue(plugin, key)
     readonly property var options: (spec.options ?? []).map(option => ({
                 "value": option.value,
@@ -146,11 +149,11 @@ Column {
             active: root.form === "field"
             sourceComponent: FieldRow {
                 objectName: "field"
-                field.placeholder: root.label
+                field.placeholder: root.kept === "" ? root.label : Texts.stored
                 field.maximumLength: root.spec.type === "url" ? root.urlLimit : 200
                 field.address: root.spec.type === "url"
-                field.onEdited: root.set(field.text)
-                Component.onCompleted: field.text = typeof root.value === "string" ? root.value : ""
+                field.onEdited: root.set(field.text.trim() === "" && root.kept !== "" ? root.kept : field.text)
+                Component.onCompleted: field.text = typeof root.value === "string" && root.value !== root.kept ? root.value : ""
             }
         }
 
@@ -261,6 +264,12 @@ Column {
     ListNote {
         width: parent.width
         text: root.host.localized(root.spec.hint)
+    }
+
+    ListNote {
+        objectName: "kept"
+        width: parent.width
+        text: root.kept === "" ? "" : Texts.secretStoredHint
     }
 
     ListNote {

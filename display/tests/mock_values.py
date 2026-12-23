@@ -13,7 +13,7 @@ import datetime
 import re
 from typing import Any
 
-from service.frame_service.plugins import addresses
+from service.frame_service.plugins import addresses, hidden
 
 DAY = re.compile(r"([0-9]{4})-([0-9]{2})-([0-9]{2})")
 DAY_OF_YEAR = re.compile(r"()([0-9]{2})-([0-9]{2})")
@@ -93,7 +93,9 @@ def _is_switch(_raw: dict[str, Any], value: Any) -> bool:
     return isinstance(value, bool)
 
 
-def _is_url(_raw: dict[str, Any], value: Any) -> bool:
+def _is_url(raw: dict[str, Any], value: Any) -> bool:
+    if raw.get("secret") and is_handle(value):
+        return True
     try:
         addresses.checked(value)
     except addresses.AddressError:
@@ -116,6 +118,49 @@ def fits(raw: dict[str, Any], value: Any) -> bool:
     """Say whether the real service would take this value for a field of a list or a date."""
     check = CHECKS.get(raw["type"])
     return check is None or check(raw, value)  # the other types are taken as they come
+
+
+def is_handle(value: Any) -> bool:
+    """Say whether a value stands for a stored secret address (service: plugins/hidden.py)."""
+    return isinstance(value, str) and value.startswith(hidden.HANDLE)
+
+
+def unknown_handle(
+    settings: list[dict[str, Any]], changes: dict[str, Any], stored: dict[str, Any]
+) -> bool:
+    """Say whether a change names a secret address by a handle that is not in the stored list."""
+    for raw in settings:
+        secret = [field["key"] for field in raw.get("fields", []) if field.get("secret")]
+        if not secret:
+            continue
+        known = [entry[key] for entry in stored.get(raw["key"], []) for key in secret]
+        given = [entry[key] for entry in changes.get(raw["key"], []) for key in secret]
+        if any(is_handle(value) and value not in known for value in given):
+            return True
+    return False
+
+
+def _shown(raw: dict[str, Any], entry: dict[str, Any]) -> dict[str, Any]:
+    secret = [field["key"] for field in raw.get("fields", []) if field.get("secret")]
+    return {
+        key: hidden.handle(value) if key in secret and not is_handle(value) else value
+        for key, value in entry.items()
+    }
+
+
+def shown(settings: list[dict[str, Any]], changes: dict[str, Any]) -> dict[str, Any]:
+    """Return changed settings as the state shows them: of a secret only that it is there."""
+    described = {raw["key"]: raw for raw in settings}
+    result: dict[str, Any] = {}
+    for key, value in changes.items():
+        raw = described.get(key, {"type": ""})
+        if raw["type"] == "secret":
+            result[key] = bool(value)
+        elif raw["type"] == "list":
+            result[key] = [_shown(raw, entry) for entry in value]
+        else:
+            result[key] = value
+    return result
 
 
 def twice(settings: list[dict[str, Any]], changes: dict[str, Any]) -> bool:

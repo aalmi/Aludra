@@ -127,7 +127,7 @@ class PluginWorker:
         live = self._live()
         changed = inputs.fingerprint != self._tried_fingerprint
         if self._pace.due() or changed or (live and self._live_wait() <= 0):
-            if self._needs_network() and not self._online():
+            if self._needs_network(inputs) and not self._online():
                 self._postpone(inputs)
                 return self._pace.seconds_left()
             gap_left = self._gap_left()
@@ -170,14 +170,17 @@ class PluginWorker:
             return 0.0
         return self._started + manifest.min_gap_s - self._clock()
 
-    def _needs_network(self) -> bool:
+    def _needs_network(self, inputs: Inputs) -> bool:
         """Tell whether a fetch is pointless without a way into the network.
 
         A data part that names hosts but also works without them (`network_optional`) is
-        called anyway. It reads `request["online"]` and reports `incomplete`.
+        called anyway. It reads `request["online"]` and reports `incomplete`. One whose only
+        hosts are those the user named waits once there is one.
         """
         manifest = self._entry.manifest
-        return bool(manifest and manifest.network and not manifest.network_optional)
+        if manifest is None or manifest.network_optional:
+            return False
+        return bool(manifest.network or values.own_hosts(manifest, inputs.settings))
 
     def _postpone(self, inputs: Inputs) -> None:
         """Without a way into the network the fetch is not even tried.

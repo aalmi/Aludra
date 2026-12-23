@@ -47,6 +47,9 @@ class Declarations(unittest.TestCase):
     def test_network_optional_needs_hosts(self) -> None:
         self.assertTrue(parsed(True, network=["a.example.org"], network_optional=True))
         self.assertFalse(parsed(True).network_optional)
+        field = {"key": "address", "type": "url", "network": True}
+        own = [{"key": "feeds", "type": "list", "max": 2, "fields": [field]}]
+        self.assertTrue(parsed(True, settings=own, network_optional=True).network_optional)
         self.refused("network_optional needs hosts under network", network_optional=True)
         self.refused("network_optional must be true or false", network_optional="yes")
 

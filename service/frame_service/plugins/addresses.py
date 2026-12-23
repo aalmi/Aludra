@@ -25,6 +25,8 @@ ADDRESS_MAX = 500
 HTTPS_PORT = 443
 # An address that names no scheme is taken as https: "example.org/feed".
 SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://")
+# How calendars are handed out to be subscribed to: the same address, fetched over https.
+WEBCAL = re.compile(r"webcals?://", re.IGNORECASE)
 # The last part of a name on the internet is letters, or the ASCII form of letters of another
 # script. Digits there would make an address of the name (`127.1`, `1.2.3.0x4`).
 TOP_LABEL = re.compile(r"[a-z]{2,63}|xn--[a-z0-9-]{1,59}")
@@ -67,6 +69,7 @@ def checked(value: Any) -> str:
         raise AddressError(UNUSABLE)
     if any(character.isspace() for character in text) or "\\" in text:
         raise AddressError(NOT_ALLOWED)  # read differently by different programs
+    text = WEBCAL.sub("https://", text, count=1) if WEBCAL.match(text) else text
     if not SCHEME.match(text):
         text = "https://" + text
     try:

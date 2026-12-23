@@ -20,7 +20,12 @@ const NEW = "new";
 // page was entered. By this it is found again when the list changes from elsewhere. `position`:
 // where the entry will stand after "Sichern", from 0. `left`: the page is on its way back.
 // `checking`: the frame fetches the address of the entry (a list with `check`).
-const local = { draft: {}, original: "", title: "", position: 0, problem: "", today: null, left: false, sending: false, checking: false };
+// `kept`: field -> value the entry had when the page was entered (a stored secret address is
+// only a handle, it stands for the address until another one is typed).
+// Every visit has an object of its own: an answer of the frame that comes after another entry was
+// opened finds the one it belongs to.
+const fresh = () => ({ draft: {}, kept: {}, original: "", title: "", position: 0, problem: "", today: null, left: false, sending: false, checking: false });
+let local = fresh();
 
 const indexOf = ({ which }) => (which === NEW ? -1 : Number(which));
 
@@ -43,13 +48,14 @@ function enter(app, params) {
   const { spec } = params;
   const index = indexOf(params);
   const entry = index < 0 ? null : entriesOf(app, params)[index];
+  local = fresh();
   local.today = frameNow(app);
-  local.draft = {};
   for (const field of spec.fields) local.draft[field.key] = startValue(app, field, entry);
+  local.kept = { ...local.draft };
   // An entry that is not there (an address of yesterday) has nothing to be found again by.
   local.original = entry ? JSON.stringify(entry) : null;
   local.title = index < 0 ? T.newEntry : entryTitle(spec, entry, index + 1, app.language);
-  Object.assign(local, { position: Math.max(0, index), problem: "", left: false, sending: false, checking: false });
+  local.position = Math.max(0, index);
 }
 
 function leave(app) {
@@ -84,45 +90,63 @@ function cleaned(spec) {
 
 // The entry as the frame checked it, for a list with `check`. An entry that did not change (only
 // moved) is not fetched again.
-async function checked(app, { id, spec }, entry) {
-  if (spec.check !== true || JSON.stringify(entry) === local.original) return entry;
-  local.checking = true;
+async function checked(app, { id, spec }, entry, visit) {
+  if (spec.check !== true || JSON.stringify(entry) === visit.original) return entry;
+  visit.checking = true;
   app.render();
   try {
     const answer = await post(`/api/v2/plugins/${encodeURIComponent(id)}/check`, { key: spec.key, entry }, { timeout: TIMING.checkTimeout });
     return answer.entry;
   } finally {
-    local.checking = false;
+    visit.checking = false;
   }
 }
 
+// Hands the whole list to the frame. From then on the page does not follow its own change.
+function store(app, { id, spec }, entries, visit) {
+  return app.edits.alone(id, async () => {
+    const asked = app.connection.ticket();
+    const state = await post(`/api/v2/plugins/${encodeURIComponent(id)}`, { settings: { [spec.key]: entries } });
+    visit.left = true;
+    app.connection.accept(state, asked);
+  });
+}
+
 function save(app, params) {
-  const { id, spec } = params;
+  const { spec } = params;
   const here = app.here();
+  const visit = local;
   return app.run("save-setting", async () => {
-    const index = indexOf(params);
-    const others = entriesOf(app, params).filter((other, at) => at !== index);
-    const place = index < 0 ? others.length : Math.min(local.position, others.length);
+    const started = indexOf(params);
+    const adding = started < 0;
     let added = cleaned(spec);
-    local.problem = "";
-    local.sending = true;
+    let place;
+    visit.problem = "";
+    visit.sending = true;
     try {
-      added = await checked(app, params, added);
-      await app.edits.alone(id, async () => {
-        const asked = app.connection.ticket();
-        const state = await post(`/api/v2/plugins/${encodeURIComponent(id)}`, { settings: { [spec.key]: [...others.slice(0, place), added, ...others.slice(place)] } });
-        local.left = true;
-        app.connection.accept(state, asked);
-      });
+      added = await checked(app, params, added, visit);
+      // Only now: the list may have changed from elsewhere while the frame fetched the address.
+      const entries = entriesOf(app, params);
+      const index = adding ? -1 : entries.findIndex(entry => JSON.stringify(entry) === visit.original);
+      if (!adding && index < 0) {
+        visit.left = true;
+        app.backFrom(here);
+        return;
+      }
+      const wanted = visit.position === started ? index : visit.position;
+      const others = entries.filter((other, at) => at !== index);
+      place = adding ? others.length : Math.min(wanted, others.length);
+      await store(app, params, [...others.slice(0, place), added, ...others.slice(place)], visit);
     } catch (error) {
       // Stands below the fields, where the user can correct them.
-      local.problem = error.message;
+      visit.problem = error.message;
       return;
     } finally {
-      local.sending = false;
+      visit.sending = false;
     }
-    if (index < 0) app.overlay.notify(T.entryAdded({ name: entryTitle(spec, added, place + 1, app.language) }));
-    app.backFrom(here);
+    if (adding) app.overlay.notify(T.entryAdded({ name: entryTitle(spec, added, place + 1, app.language) }));
+    // Opened anew meanwhile, the entry has a page of its own, which follows the change.
+    if (visit === local) app.backFrom(here);
   });
 }
 
@@ -172,6 +196,7 @@ function view(app, params) {
     },
     today: local.today,
     focused: adding && field === firstText,
+    kept: adding || field.secret !== true ? "" : local.kept[field.key],
   });
   const submit = event => {
     event.preventDefault();

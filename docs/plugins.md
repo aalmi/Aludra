@@ -55,7 +55,7 @@ settings show the reason.
 | `icon` | `{"path": ..., "color": "#rrggbb"}`, a line drawing on 24 × 24 as an SVG path |
 | `interval_s` | seconds between fetches, 60 to one year, only with `source.py`. Without it `fetch` runs at the start, when its inputs change and when it asks with `next_s` |
 | `live_interval_s`, `min_gap_s` | optional. The interval while the large view is open on the device (at least 10, below `interval_s`, needs `"detail": true`), and the least gap between two fetches, whatever asks for them |
-| `network` | hosts the data part may ask: `api.example.org`, `*.example.org`, `*-api.example.org`. Empty means no network. With `"network_optional": true` the data part is also called while the device is offline |
+| `network` | hosts the data part may ask: `api.example.org`, `*.example.org`, `*-api.example.org`. Empty means no network, except for the addresses the user enters in a `url` field with `network`. A plugin with hosts of either kind waits while the device is offline. With `"network_optional": true` its data part is called then as well |
 | `uses` | what the plugin gets from the frame: `place`, `country`, `language`, `night`, and what the user can allow per plugin: `photos`, `current_photo`, `attention`, `slideshow` |
 | `settings` | up to 40 settings. Both settings pages are generated from them |
 | `messages` | sentences the data part names by key when a setting is missing: `{"place": {"en": "..."}}` |
@@ -88,7 +88,10 @@ calls `check(request)` of the data part with `request["key"]` and `request["entr
 part may then reach only the hosts of that entry. Return `{"entry": {...}}` (the entry, completed
 where you like, with every address unchanged) or `{"refused": "<key>"}` with a key of `messages`.
 Such an address field has no `default`, and a list whose fields open hosts has no default entries:
-only the user opens a host. The same address twice in one list is refused. A `choice` field of a
+only the user opens a host. With `"secret": true` on the field the address is a secret, such as the
+private address of a calendar: the data part gets it, the surfaces and the display part only see a
+placeholder, and `item` must not name the field. Never put it into `data` or the log. The same
+address twice in one list is refused. A `choice` field of a
 list with `"follows_language": true` starts a new entry at the language of the frame where that is
 one of its options.
 

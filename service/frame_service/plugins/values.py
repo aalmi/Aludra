@@ -12,7 +12,7 @@ import re
 from typing import Any
 
 from ..settings import CONTROL_CHARACTERS
-from . import addresses
+from . import addresses, hidden
 from .manifest import Manifest
 from .patterns import TEXT_MAX
 from .setting_specs import SettingSpec
@@ -196,9 +196,12 @@ def complete(manifest: Manifest, stored: dict[str, Any]) -> dict[str, Any]:
 
 
 def public(manifest: Manifest, values: dict[str, Any]) -> dict[str, Any]:
-    """Return the values as a surface may see them: a secret only says whether it is set."""
-    secret = {spec.key for spec in manifest.settings if spec.type == "secret"}
-    return {key: bool(value) if key in secret else value for key, value in values.items()}
+    """Return the values as a surface may see them: a secret says whether it is set (hidden.py)."""
+    specs = {spec.key: spec for spec in manifest.settings}
+    return {
+        key: hidden.masked(specs[key], value) if key in specs else value
+        for key, value in values.items()
+    }
 
 
 def own_hosts(manifest: Manifest, settings: dict[str, Any]) -> tuple[str, ...]:

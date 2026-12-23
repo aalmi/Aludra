@@ -3,7 +3,8 @@
 Nothing is fetched. `check` answers as the plugin `news` would for an address that holds a
 feed, with the name of the feed where none was typed. An address with "kein-feed" in it holds
 none, one with "langsam" in it takes three seconds. The stand-in service of the display
-(display/tests/mock_entry_check.py) gives the same answers.
+(display/tests/mock_entry_check.py) gives the same answers. The list `private` holds addresses
+that are secret (`secret`): they never come back to a surface.
 """
 
 from __future__ import annotations

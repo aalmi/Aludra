@@ -1,7 +1,7 @@
 """The plugin manager: the one door to plugins for the rest of the service.
 
 It knows the catalog, keeps what the user chose (on or off, settings, order) in the
-settings store and the values of `secret` settings in the secret store, runs a worker per
+settings store and the hidden settings (hidden.py) in the secret store, runs a worker per
 data part and answers searches. Nothing in here knows a plugin by name.
 """
 
@@ -23,10 +23,11 @@ from ..supervisor import Supervisor
 from ..write_window import WriteWindow
 from . import values
 from .catalog import BUILTIN, CatalogEntry, read_catalog
-from .changes import checked_change
+from .changes import checked_changes, current
 from .declarations import ASKED_FIRST, CONTEXT_FIELDS, PERMISSIONS
 from .errors import EntryRefusedError, SearchBusyError, SearchError, UnknownPluginError
 from .executor import Executor, Job, Outcome
+from .hidden import answered, restored_entry
 from .kept import KeptStore
 from .manifest import Manifest
 from .photo_access import Access
@@ -142,15 +143,9 @@ class PluginManager:
 
     def _choice(self, document: Document, manifest: Manifest) -> tuple[bool, dict[str, Any]]:
         chosen = document["plugins"].get(manifest.id)
-        chosen = chosen if isinstance(chosen, dict) else {}
-        stored, secrets = chosen.get("settings"), self._secrets.of_plugin(manifest.id)
-        # The secret store holds the values of `secret` settings (and whatever the import of
-        # older files could not tell from one). The settings file wins where both name a key,
-        # but not for a `secret`: a text that became one keeps its old value there.
-        hidden = {spec.key for spec in manifest.settings if spec.type == "secret"} & set(secrets)
-        merged = {**secrets, **(stored if isinstance(stored, dict) else {})}
-        merged |= {key: secrets[key] for key in hidden}
-        return chosen.get("enabled") is True, values.complete(manifest, merged)
+        enabled = isinstance(chosen, dict) and chosen.get("enabled") is True
+        secrets = {manifest.id: self._secrets.of_plugin(manifest.id)}
+        return enabled, current(manifest, document["plugins"], secrets)
 
     def _inputs(self, manifest: Manifest) -> Inputs:
         document = self._store.get()
@@ -259,15 +254,12 @@ class PluginManager:
         Every part is optional. Raises UnknownPluginError or values.InvalidValueError
         before anything is stored.
         """
-        checked = {
-            name: checked_change(self._usable(name)[1], change) for name, change in changes.items()
-        }
-        secret = {name: change.pop("secrets") for name, change in checked.items()}
+        manifests = {name: self._usable(name)[1] for name in changes}
+        checked: dict[str, dict[str, Any]] = {}
 
         def keep_secrets(document: Document) -> None:
-            for name, found in secret.items():
-                if found:
-                    document["plugins"].setdefault(name, {}).update(found)
+            chosen = self._store.get()["plugins"]
+            checked.update(checked_changes(manifests, changes, chosen, document["plugins"]))
 
         def apply(document: Document) -> None:
             for name, change in checked.items():
@@ -289,6 +281,8 @@ class PluginManager:
             chosen["enabled"] = change["enabled"]
         if change.get("settings"):
             chosen["settings"] = {**chosen.get("settings", {}), **change["settings"]}
+        for key in change["moved"] & set(chosen.get("settings", {})):
+            del chosen["settings"][key]  # it was no secret once, now it lies with them
         if "allow" in change:
             chosen["allow"] = {**chosen.get("allow", {}), **change["allow"]}
         if "position" in change:
@@ -324,7 +318,8 @@ class PluginManager:
         spec = next((spec for spec in manifest.settings if spec.key == key), None)
         if spec is None or not spec.check or not entry.has_source:
             raise UnknownPluginError(f"{identifier}.{key}")
-        checked = values.checked_entry(spec, given)
+        held = self._choice(self._store.get(), manifest)[1][key]
+        checked = values.checked_entry(spec, restored_entry(spec, given, held))
         hosts = values.entry_hosts(spec, checked)
         outcome = self._ask(entry, manifest, "check", {"key": key, "entry": checked}, hosts)
         try:
@@ -333,7 +328,7 @@ class PluginManager:
             raise SearchError(outcome.error or str(error)) from error
         if refused is not None:
             raise EntryRefusedError(refused, refused)
-        return found or checked
+        return answered(spec, given, found or checked)
 
     def _ask(
         self,

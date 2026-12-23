@@ -38,6 +38,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from display.tests import mock_checks, mock_listing, mock_photos, mock_settings, mock_views
 from display.tests.mock_base import BASE, NOW, REFERENCE_CAST
+from display.tests.mock_entry_check import delay_s
 from display.tests.mock_events import EventLog
 from display.tests.mock_wifi import networks as wifi_networks
 
@@ -46,7 +47,6 @@ REPO = HERE.parents[1]
 DEFAULT_PORT = 18042
 MAX_BODY = 1_000_000
 HOLD_LIMIT_S = 30  # how long a scenario with `hold_state` lets a question about the state hang
-# What a POST to an address the scenario refuses gets.
 REFUSED = mock_checks.error(HTTPStatus.SERVICE_UNAVAILABLE, "busy", "Das geht gerade nicht.")
 PHOTO_DETAILS = re.compile(r"^/api/v2/photos/(\d{24})$")
 PHOTO_IMAGE = re.compile(r"^/api/v2/photos/0{22}(\d\d)/image$")
@@ -191,19 +191,19 @@ class World:
             self.calls.append({"path": path, "body": body})
             self.revision += 1
             answer = None
-            plugin = PLUGIN_POST.match(path)
             if path == "/api/v2/slideshow":
                 self.sections["slideshow"]["pinned"] = body.get("pinned")
-            elif plugin:
-                context = self.sections["context"]
-                answer = mock_listing.refusal(self.plugins, plugin.group(1), body, context)
-                answer = answer or mock_settings.change_plugin(self.plugins, plugin.group(1), body)
+            elif plugin := PLUGIN_POST.match(path):
+                named = (self.plugins, plugin.group(1), body)
+                refused = mock_listing.refusal(*named, self.sections["context"])
+                answer = refused or mock_settings.change_plugin(*named)
             elif path != "/api/v2/settings":
-                answer = mock_settings.act(path, body, self.sections, self.scenario)
+                known = {**self.sections, "plugins": self.plugins}
+                answer = mock_settings.act(path, body, known, self.scenario)
             else:
                 answer = mock_settings.apply_settings(self.sections, body, self.plugins, NOW)
         self.announce()
-        time.sleep(float(self.scenario.get("answer_s", {}).get(path, 0)))
+        time.sleep(delay_s(path, body, self.scenario))
         return answer
 
     def countries(self) -> tuple[int, Any]:

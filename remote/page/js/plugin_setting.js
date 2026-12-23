@@ -110,16 +110,20 @@ function recordRows(app, spec, at) {
 }
 
 // A text that is typed in place: a field in the row, the name of the setting as placeholder.
+// A stored secret address (`secret`) never comes back: the field stays empty and says so, and
+// left empty it keeps the stored one (`at.kept`, its handle).
 function fieldRow(spec, label, at) {
+  const value = at.read() || "";
+  const kept = at.kept || "";
   const input = {
-    value: at.read() || "",
-    placeholder: label,
+    value: value === kept ? "" : value,
+    placeholder: kept ? T.stored : label,
     "aria-label": label,
     maxlength: TEXT_MAX,
     enterkeyhint: "done",
     "data-autofocus": at.focused ? "true" : null,
     // Typing draws nothing anew: the field holds what was typed.
-    oninput: event => at.typed(event.target.value),
+    oninput: event => at.typed(event.target.value.trim() === "" && kept ? kept : event.target.value),
     ...(spec.type === "url" ? URL_INPUT : {}),
   };
   return h("div", { class: "row has-field" }, field(input));
@@ -154,6 +158,7 @@ function part(app, spec, at) {
     HEADED.includes(form) ? heading(label) : null,
     group(form === "list" ? { key, ...radioGroupProps(label) } : { key }, rows),
     note(localized(spec.hint, app.language)),
+    note(at.kept ? T.secretStoredHint : ""),
     note(spec.reveals ? T.secretRevealed : ""),
   ];
 }
@@ -169,5 +174,6 @@ export function settingPart(app, entry, spec, link) {
 
 // The part for one field of a list entry, set in place. `at`: {read(), set(value), today (the
 // day of the frame, {year, month, day}), typed(text) (a text was typed, nothing needs to be
-// drawn for it), focused (the field of a text gets the focus)}.
+// drawn for it), focused (the field of a text gets the focus), kept (the handle of a stored
+// secret address)}.
 export const fieldPart = (app, spec, at) => part(app, spec, { ...at, inPlace: true });

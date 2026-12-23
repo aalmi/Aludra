@@ -139,6 +139,66 @@ Harness {
             }
         }
 
+        // An address that is a secret comes back only as a handle. The page says that one is
+        // stored, and the entry is renamed without typing it again.
+        function test_a_secret_address_is_never_shown_and_survives_a_new_name() {
+            openFeeding();
+            tap("setting:private/add");
+            tryCompare(sheet.stack, "depth", 3);
+            tryVerify(() => hasPart("setting:address"));
+            compare(part("setting:address/field").field.placeholder, "Private Adresse");
+            compare(part("setting:address/kept").text, "");
+            attempt("https://cal.example.org/token-4711/basic.ics");
+            tryCompare(sheet.stack, "depth", 2, 8000);
+            const handle = harness.serviceState.plugin("feeding").settings.private[0].address;
+            verify(handle.startsWith("kept:"), handle);
+            tap("setting:private/item:0");
+            tryCompare(sheet.stack, "depth", 3);
+            const field = part("setting:address/field").field;
+            compare(field.text, "", "the address is not shown");
+            compare(field.placeholder, "Gespeichert");
+            compare(part("setting:address/kept").text, "Ein Wert ist gespeichert. Zum Ändern einen neuen eintragen.");
+            mouseClick(field, 20, field.height / 2);
+            type("x");
+            compare(page.draft.address, "x");
+            pressKey("backspace");
+            compare(page.draft.address, handle, "typed and cleared again it stays");
+            const name = part("setting:name/field").field;
+            mouseClick(name, 20, name.height / 2);
+            tryVerify(() => name.active);
+            name.clear();
+            type("familie");
+            scrollTo(page.saveButton);
+            mouseClick(page.saveButton);
+            tryCompare(sheet.stack, "depth", 2, 8000);
+            const stored = harness.serviceState.plugin("feeding").settings.private;
+            compare(stored.length, 1);
+            compare(stored[0].address, handle);
+            compare(stored[0].name.toLowerCase(), "familie");
+        }
+
+        // While the service fetches the address, another device turns the list round.
+        function test_an_entry_moved_during_its_check_replaces_itself() {
+            const feed = name => ({
+                        "address": "https://blog.example.org/" + name,
+                        "name": name,
+                        "language": "de"
+                    });
+            openFeeding([feed("eins"), feed("zwei")]);
+            tap("setting:feeds/item:0");
+            tryCompare(sheet.stack, "depth", 3);
+            attempt("https://blog.example.org/langsam");
+            tryVerify(() => page.checking);
+            harness.actions.post("/api/v2/plugins/feeding", {
+                "settings": {
+                    "feeds": [feed("zwei"), feed("eins")]
+                }
+            });
+            tryCompare(sheet.stack, "depth", 2, 8000);
+            const stored = harness.serviceState.plugin("feeding").settings.feeds;
+            compare(stored.map(entry => entry.address), ["https://blog.example.org/zwei", "https://blog.example.org/langsam"]);
+        }
+
         function test_an_entry_saved_unchanged_is_not_fetched_again() {
             const feed = {
                 "address": "https://blog.example.org/feed",

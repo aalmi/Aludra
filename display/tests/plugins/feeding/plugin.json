@@ -81,6 +81,37 @@
           "follows_language": true
         }
       ]
+    },
+    {
+      "key": "private",
+      "type": "list",
+      "max": 2,
+      "check": true,
+      "item": "{name}",
+      "label": {
+        "de": "Private Adressen",
+        "en": "Private addresses"
+      },
+      "fields": [
+        {
+          "key": "address",
+          "type": "url",
+          "network": true,
+          "secret": true,
+          "label": {
+            "de": "Private Adresse",
+            "en": "Private address"
+          }
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "label": {
+            "de": "Name",
+            "en": "Name"
+          }
+        }
+      ]
     }
   ],
   "messages": {

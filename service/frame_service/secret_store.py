@@ -2,8 +2,8 @@
 
 Two sections: `wifi` (the known networks, a list of `ssid`, `password`, `hidden`,
 `last_connected`, see `known_networks.py`) and `plugins` (per plugin the values of its settings
-of type `secret`). Nothing else holds a secret, and no password in here is ever sent to a
-surface.
+of type `secret` and of its lists with a secret address, see `plugins/hidden.py`). Nothing else
+holds a secret, and neither a password nor a secret address in here is ever sent to a surface.
 
 One more value once the network of the card's Wi-Fi file was forgotten on the device:
 `card_wifi_forgotten`, the mark of that file (`card_files.wifi_mark`, no password). A file with

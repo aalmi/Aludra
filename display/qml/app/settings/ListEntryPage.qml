@@ -28,6 +28,9 @@ SettingsPage {
     property string original: ""
     // Field -> value as they stand on the page.
     property var draft: ({})
+    // Field -> value the entry had when the page was entered. A stored secret address is only a
+    // handle: it stands for the address until another one is typed.
+    property var stored: ({})
     // Where the entry will stand after "Sichern", from 0.
     property int position: 0
     property string problem: ""
@@ -100,6 +103,17 @@ SettingsPage {
 
     // Sends the whole list with the entry at its place.
     function store(added: var) {
+        // The list may have changed from elsewhere while the service fetched the address.
+        if (!adding) {
+            const found = entries.findIndex(entry => JSON.stringify(entry) === original);
+            if (found < 0) {
+                leave();
+                return;
+            }
+            if (position === index)
+                position = found;
+            index = found;
+        }
         const others = entries.filter((other, at) => at !== index);
         const place = adding ? others.length : position;
         host.client.post("/api/v2/plugins/" + encodeURIComponent(pluginId), {
@@ -152,6 +166,7 @@ SettingsPage {
         for (const field of spec.fields)
             start[field.key] = adding ? startValue(field) : entries[index][field.key];
         draft = start;
+        stored = start;
         original = adding ? "" : JSON.stringify(entries[index]);
         position = adding ? entries.length : index;
         ready = true;
@@ -174,6 +189,7 @@ SettingsPage {
             spec: modelData
             inPlace: true
             value: root.draft[modelData.key]
+            kept: root.adding || modelData.secret !== true ? "" : root.stored[modelData.key]
             onEdited: value => root.setField(modelData.key, value)
         }
     }

@@ -52,6 +52,8 @@ class SettingSpec:
     show_value: bool = False
     # url (a field): the data part may reach the host of the address, on port 443 (addresses.py)
     network: bool = False
+    # url (a field): the address is a secret, no surface ever gets it back (hidden.py)
+    secret: bool = False
     # list: the data part checks a new or changed entry before it is stored (`check()`)
     check: bool = False
     # choice (a field): a new entry starts with the language of the frame where it is an option
@@ -135,12 +137,14 @@ def _fields(raw: Any, key: str, where: str) -> tuple[SettingSpec, ...]:
 
 def _item(raw: Any, fields: tuple[SettingSpec, ...], where: str) -> str:
     if raw is None:
-        return "{" + fields[0].key + "}"  # without a pattern the first field is the row
+        raw = "{" + fields[0].key + "}"  # without a pattern the first field is the row
     plain = isinstance(raw, str) and 0 < len(raw) <= ITEM_MAX and raw.isprintable()
     _require(plain, f"{where}: item must be a text of at most {ITEM_MAX} characters")
     known = {spec.key for spec in fields}
+    hidden = {spec.key for spec in fields if spec.secret}
     for name in ITEM_FIELD.findall(raw):
         _require(name in known, f"{where}: item names the unknown field {name!r}")
+        _require(name not in hidden, f"{where}: item names the secret field {name!r}")
     return str(raw)
 
 
@@ -216,6 +220,7 @@ def _setting(raw: Any, owner: str | None = None) -> SettingSpec:
         browse=_browse(raw, kind, where),
         show_value=_show_value(raw, kind, where),
         network=_flag(raw, "network", kind == "url", where, "a url field"),
+        secret=_flag(raw, "secret", kind == "url", where, "a url field"),
         check=_flag(raw, "check", kind == "list", where, "a list"),
         follows_language=_flag(
             raw, "follows_language", kind == "choice" and owner is not None, where, "a choice field"

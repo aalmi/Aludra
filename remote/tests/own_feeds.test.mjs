@@ -48,6 +48,51 @@ await check("the same address a second time: not stored twice", async () => [awa
 await page.load("widgets/p:feeding/s:feeds:new");
 await check("a new entry starts with the language of the frame", async () => (await page.row("Deutsch")).checked, "true");
 
+// An address that is a secret (`secret`): stored, it comes back only as a handle.
+const SECRET = "https://cal.example.org/token-4711/basic.ics";
+const hidden = async () => (await plugin("feeding")).settings.private;
+const addressField = () => page.js("(f => [f.value, f.placeholder].join('|'))(document.querySelector('.page input'))");
+await page.load("widgets/p:feeding/s:private:new");
+await page.type("Private Adresse", SECRET);
+await page.press("Hinzufügen");
+await check("a secret address is stored and comes back as a handle", async () => (await hidden()).map(entry => entry.address.slice(0, 5)).join(), "kept:", { timeout: 8000 });
+const handle = (await hidden())[0].address;
+await ok("... the state never holds it", !JSON.stringify(await plugin("feeding")).includes("token-4711"));
+await page.load("widgets/p:feeding/s:private:0");
+await check("its page says that one is stored and does not show it", addressField, "|Gespeichert");
+await check("... and how to change it", async () => (await page.texts(".page .note")).join("|"), notes => notes.includes("Zum Ändern einen neuen eintragen."));
+await page.type("Name", "Familie");
+await page.press("Sichern");
+await check("renamed without typing it again, the address stays", async () => JSON.stringify(await hidden()), JSON.stringify([{ address: handle, name: "Familie" }]), { timeout: 8000 });
+await page.load("widgets/p:feeding/s:private:0");
+await page.type("Gespeichert", "x");
+await page.type("Gespeichert", "");
+await page.press("Sichern");
+await check("typed and cleared again, the stored one stays", async () => [await page.title(), (await hidden())[0].address === handle].join("|"), "Eigene Feeds|true", { timeout: 8000 });
+await page.load("widgets/p:feeding/s:private:0");
+await page.type("Gespeichert", "https://cal.example.org/other/basic.ics");
+await page.press("Sichern");
+await check("another address replaces it", async () => (await hidden()).map(entry => entry.address !== handle && entry.address.startsWith("kept:")).join(), "true", { timeout: 8000 });
+
+// While the frame fetches an address, another device moves the entries: nothing gets lost.
+const [first] = await hidden();
+await post("/api/v2/plugins/feeding", { settings: { private: [first, { address: "https://cal.example.org/langsam.ics", name: "Zweiter" }] } });
+await page.load("widgets/p:feeding/s:private:0");
+await page.type("Gespeichert", "https://cal.example.org/langsam-neu.ics");
+await page.press("Sichern");
+await check("the frame is fetching", async () => (await page.texts(".page .note")).join("|"), notes => notes.includes("wird geprüft"));
+await post("/api/v2/plugins/feeding", { settings: { private: [(await hidden())[1], first] } });
+await check("the entry moved meanwhile, the other one is still there", async () => (await hidden()).map(entry => [entry.name, entry.address === first.address].join()).join("|"), "Zweiter,false|Familie,false", { timeout: 12000 });
+
+// While the frame fetches the address of one entry, the page of another one is opened.
+const [second, family] = await hidden();
+await page.load("widgets/p:feeding/s:private:1");
+await page.type("Gespeichert", "https://cal.example.org/langsam-drei.ics");
+await page.press("Sichern");
+await check("the frame is fetching again", async () => (await page.texts(".page .note")).join("|"), notes => notes.includes("wird geprüft"));
+await page.go("widgets/p:feeding/s:private:0");
+await check("the change reaches its own entry, not the one that is open", async () => (await hidden()).map(entry => [entry.name, entry.address === second.address, entry.address === family.address].join()).join("|"), "Zweiter,true,false|Familie,false,false", { timeout: 12000 });
+
 await post("/api/v2/settings", { language: "it" });
 await page.load("widgets/p:feeding/s:feeds:new");
 await check("... in Italian, Italiano", async () => [(await page.row("Italiano")).checked, (await page.row("Deutsch")).checked].join(), "true,false", { timeout: 8000 });

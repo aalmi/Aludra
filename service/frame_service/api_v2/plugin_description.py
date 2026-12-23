@@ -30,6 +30,7 @@ def described_setting(spec: SettingSpec, revealed: tuple[str, ...] = ()) -> dict
         "browse": spec.browse,
         "show_value": spec.show_value,
         "check": spec.check,
+        "secret": spec.secret,
         "follows_language": spec.follows_language,
     }
 

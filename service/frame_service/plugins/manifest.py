@@ -202,7 +202,8 @@ def _declared(raw: dict[str, Any], manifest: Manifest) -> Manifest:
     """Add what the plugin declares beyond its settings (modules `declarations`, `listing`)."""
     optional = raw.get("network_optional", False)
     _require(isinstance(optional, bool), "network_optional must be true or false")
-    _require(manifest.network or not optional, "network_optional needs hosts under network")
+    own = any(field.network for spec in manifest.settings for field in spec.fields)
+    _require(manifest.network or own or not optional, "network_optional needs hosts under network")
     secrets = {spec.key for spec in manifest.settings if spec.type == "secret"}
     try:
         return replace(

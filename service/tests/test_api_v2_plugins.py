@@ -52,9 +52,10 @@ class PluginRouteTest(ApiCase):
         self.assertEqual(set(described["summary"]), {"de", "en", "es", "it", "fr", "ar"})
         self.assertEqual(set(described["icon"]), {"path", "color"})
         setting = {"key", "type", "label", "default", "options", "min", "max", "pattern"}
-        new_names = ("year", "fields", "item", "browse", "show_value", "check", "follows_language")
+        new_names = {"year", "fields", "item", "browse", "show_value", "check", "secret"}
+        new_names |= {"display_only", "hint", "reveals", "follows_language"}
         for entry in described["settings"]:
-            self.assertEqual(set(entry), setting | {"display_only", "hint", "reveals", *new_names})
+            self.assertEqual(set(entry), setting | new_names)
             self.assertIs(entry["reveals"], False)
             self.assertIsInstance(entry["hint"], dict)
         kinds = {entry["key"]: entry["type"] for entry in described["settings"]}
