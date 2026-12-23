@@ -7,11 +7,13 @@
 #      security update on beta is due for automatic promotion to stable after 3 days.
 #   2. refresh-and-promote (contents: write, no signing key): extends the 30-day expires date on
 #      stable.json and beta.json and promotes eligible security updates to stable.
-#   3. verify-security (read-only): updates only DEBIAN_SNAPSHOT in build/pins.env and its copy
-#      in check.yml (asserting Aludra code is unchanged), runs ./check and build/vm-check.sh.
+#   3. verify-security (read-only): checks out the branch `released` (the code of the last release,
+#      so that nothing on main reaches a device before a release), updates only DEBIAN_SNAPSHOT in
+#      build/pins.env and its copy in check.yml, runs ./check and build/vm-check.sh.
 #   4. publish-security (environment: release-security restricted to main, contents: write): builds
-#      PUBLIC=1 reproducibly, signs the bundle with UPDATE_SIGNING_KEY and UPDATE_SIGNING_CERT,
-#      publishes the GitHub Release and updates beta.json.
+#      the commit that was verified with PUBLIC=1 reproducibly, signs the bundle with
+#      UPDATE_SIGNING_KEY and UPDATE_SIGNING_CERT, publishes the GitHub Release and updates
+#      beta.json.
 #   5. stop-beta (workflow_dispatch action=stop, contents: write): stops a pending security update
 #      on Beta before the 3-day promotion to stable.
 #   6. notify (issues: write): informs the publisher on release, promotion or failure.
@@ -122,10 +124,24 @@ jobs:
     if: ${{ needs.assess.outputs.build_security == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    outputs:
+      commit: ${{ steps.line.outputs.commit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/heads/released
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: The branch released holds the release this update continues
+        id: line
+        env:
+          TAG: ${{ needs.assess.outputs.tag }}
+          MAIN: ${{ github.sha }}
+        run: |
+          bash build/release_github.sh check-released-line "$TAG" "$MAIN"
+          commit=$(git rev-parse HEAD)
+          printf 'commit=%s\n' "$commit" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -182,7 +198,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ needs.verify-security.outputs.commit }}
           persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -191,11 +207,14 @@ jobs:
 
       - name: Apply snapshot commit locally and build PUBLIC=1 sealed image
         env:
+          VERIFIED: ${{ needs.verify-security.outputs.commit }}
           PUBLIC: "1"
           SNAPSHOT: ${{ needs.assess.outputs.snapshot }}
           SYSTEM_VERSION: ${{ needs.assess.outputs.version }}
           UPDATE_SOURCE: ${{ needs.assess.outputs.update_source }}
         run: |
+          # Without a commit the checkout would have taken main.
+          [ "$(git rev-parse HEAD)" = "$VERIFIED" ] || { echo "error: not the verified commit" >&2; exit 1; }
           python3 -B build/release_security.py apply-snapshot --pins build/pins.env --snapshot "$SNAPSHOT"
           changed=$(git diff --name-only)
           [ "$changed" = "build/pins.env" ] || { echo "error: only build/pins.env may change" >&2; exit 1; }
@@ -212,7 +231,7 @@ jobs:
           VERSION: ${{ needs.assess.outputs.version }}
           BUNDLE_NAME: ${{ needs.assess.outputs.bundle_name }}
           REPO: ${{ github.repository }}
-          RELEASE_TARGET: ${{ github.sha }}
+          RELEASE_TARGET: ${{ needs.verify-security.outputs.commit }}
           UPDATE_SIGNING_CERT: ${{ secrets.UPDATE_SIGNING_CERT }}
           UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
         run: |

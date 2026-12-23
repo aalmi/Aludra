@@ -147,10 +147,27 @@ Two workflows publish updates as GitHub releases and maintain the channel files.
   moves the beta version to `stable.json`.
 - `.github/workflows/security-updates.yml` runs daily. It compares the released package list with
   the Debian security archive and builds a security update at most once a week, at once for
-  urgent or exploited issues. Only the Debian snapshot changes in such a build, which runs in the
-  environment `release-security`. The update goes to beta and moves to stable by itself after
-  three days unless stopped with `action=stop`. The same run renews `expires` of both channels
-  (30 days).
+  urgent or exploited issues. Such a build takes the code of the branch `released`, never that
+  of `main`, and changes only the Debian snapshot. It runs in the environment
+  `release-security`. The update goes to beta and moves to stable by itself after three days
+  unless stopped with `action=stop`. The same run renews `expires` of both channels (30 days).
+
+The branch `released` holds the code of the last release and the repairs its build needs, so new
+features on `main` reach a device with a release only. The publisher keeps it up to date:
+
+- Before setting the tag of a release, merge `released` into `main`. Once the release is
+  published, move `released` forward to that tag.
+- These go to both branches, onto `released` with `git cherry-pick`: every change below
+  `.github/workflows`, a repair the build or its checks need, and new certificates or a new
+  revocation list in `build/sealed/rootfs/usr/local/share/aludra/rauc`.
+- Never merge `main` into `released` between releases, that would bring the new features along.
+- After a new release was stopped on beta, `released` is ahead of stable, and the security run
+  refuses to build. Go back with `git revert` of the new commits and publish the result as a new
+  version, or publish a repaired one.
+
+Before it builds, the security run checks that `released` belongs to the release it continues and
+has the workflow files of `main` (GitHub refuses the release otherwise). It lists the commits
+since that release in its log.
 
 Nothing is published when a build or check fails. `build/release-dry-run.sh` runs the same
 scripts locally with throwaway keys and no network traffic.

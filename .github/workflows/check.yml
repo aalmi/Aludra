@@ -1,4 +1,4 @@
-# Runs ./check for every pull request and every push to main.
+# Runs ./check for every pull request and every push to main or released.
 # Needs no secrets and may only read the repository. Every action is pinned by its commit. The
 # versions of ruff, mypy and shellcheck are pinned in ./check, those of eslint in
 # package-lock.json, the Debian container in build/pins.env (tests/build/test_run_script.py
@@ -7,7 +7,7 @@ name: check
 
 on:
   push:
-    branches: [main]
+    branches: [main, released]
   pull_request:
 
 permissions:

@@ -8,6 +8,7 @@ and the behavior of build/release_github.sh against stand-ins.
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -178,6 +179,26 @@ class ReleaseWorkflowsTest(CheckCase):
             why=GITHUB,
         )
 
+    def test_security_update_is_built_from_the_released_branch(self) -> None:
+        jobs = split_jobs(SECURITY_WF.read_text(encoding="utf-8"))[1]
+        verify, publish = jobs["verify-security"], jobs["publish-security"]
+        guard = verify.find('check-released-line "$TAG" "$MAIN"')
+        self.check_text(
+            "verify-security checks out released with its tags and looks at it before the build",
+            "ref: refs/heads/released\n          fetch-depth: 0\n" in verify
+            and 0 < guard < verify.find("build/run.sh"),
+            why=GITHUB,
+        )
+        verified = "${{ needs.verify-security.outputs.commit }}\n"
+        self.check_text(
+            "publish-security builds and tags the commit that was verified, not main",
+            f"ref: {verified}" in publish
+            and f"RELEASE_TARGET: {verified}" in publish
+            and '"$(git rev-parse HEAD)" = "$VERIFIED"' in publish
+            and "github.sha" not in publish,
+            why=GITHUB,
+        )
+
     def test_no_untrusted_expression_interpolation_in_shell(self) -> None:
         bad = re.compile(r"\$\{\{\s*(?:inputs\.|github\.ref_name|github\.event\.)")
         for path in (RELEASE_WF, SECURITY_WF):
@@ -204,6 +225,64 @@ class ReleaseWorkflowsTest(CheckCase):
                 hits,
                 why=GITHUB,
             )
+
+
+class ReleasedLineTest(ScriptCase):
+    """check-released-line of build/release_github.sh in a repository of its own."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        shutil.copy(REPO / "build/pins.env", self.project / "build/pins.env")
+        shutil.copy(HELPER, self.project / "build/release_github.sh")
+        self.workflow = self.project / ".github/workflows/a.yml"
+        self.workflow.parent.mkdir(parents=True)
+        self.workflow.write_text("name: a\n")
+        self.git("init", "--quiet", "--initial-branch=main")
+        self.commit("release")
+        self.git("tag", "v1.3")
+        self.git("branch", "released")
+
+    def git(self, *arguments: str) -> None:
+        """Run git in the project, without the settings of the person running the tests."""
+        settings = ("user.name=T", "user.email=t@localhost", "commit.gpgsign=false")
+        options = [part for setting in settings for part in ("-c", setting)]
+        nowhere = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}
+        command = ["git", "-C", str(self.project), *options, *arguments]
+        subprocess.run(command, check=True, capture_output=True, env=nowhere)
+
+    def commit(self, message: str) -> None:
+        self.git("add", "--all")
+        self.git("commit", "--quiet", "--allow-empty", "--message", message)
+
+    def status(self, tag: str) -> int:
+        """Run the check on released, as the workflow does."""
+        self.git("checkout", "--quiet", "released")
+        script = self.project / "build/release_github.sh"
+        return self.run_bash(script, "check-released-line", tag, "main")
+
+    def test_the_line_of_the_release_passes(self) -> None:
+        self.commit("feature on main")
+        self.git("checkout", "--quiet", "released")
+        self.commit("repair")
+        self.git("tag", "v1.3-sec20261201")
+        self.git("tag", "channels")
+        self.check("a later update of the same release", self.status("v1.3-sec20261208.2") == 0)
+
+    def test_another_release_is_refused(self) -> None:
+        self.commit("feature on main")
+        self.git("tag", "v1.4-beta1")
+        status = self.status("v1.4-beta1-sec20261208")
+        self.check("released was not moved", status != 0 and "holds v1.3" in self.output)
+        self.git("reset", "--quiet", "--hard", "v1.4-beta1")
+        self.check("... passes once it was", self.status("v1.4-beta1-sec20261208") == 0)
+        self.check("... and no longer for the old one", self.status("v1.3-sec20261208") != 0)
+        self.check("only the tag of a security update", self.status("v1.4-beta1") != 0)
+
+    def test_other_workflow_files_than_main_are_refused(self) -> None:
+        self.workflow.write_text("name: b\n")
+        self.commit("workflow on main")
+        status = self.status("v1.3-sec20261208")
+        self.check("they differ", status != 0 and "workflow files" in self.output, self.output)
 
 
 class ReleaseGithubHelperTest(ScriptCase):
