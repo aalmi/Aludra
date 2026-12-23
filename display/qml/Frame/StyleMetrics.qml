@@ -44,6 +44,10 @@ StyleFonts {
     readonly property real cardPaddingHorizontal: 16
     readonly property real captionInsetSide: 20
     readonly property real captionInsetBottom: 16
+    // The time over the photos on the whole screen: from the edges, and before "AM" and "PM".
+    readonly property real photoClockInsetSide: 24
+    readonly property real photoClockInsetTop: 20
+    readonly property real photoClockHalfGap: 6
     readonly property real captionSecondaryOpacity: 0.92
     readonly property real emptyPadding: 32
     readonly property real emptySpacing: 10

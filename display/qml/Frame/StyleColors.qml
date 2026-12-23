@@ -57,6 +57,7 @@ QtObject {
     readonly property color colorShadowFloating: "#88000000"
     readonly property color colorCaptionShadow: "#bb000000"
     readonly property color colorCaptionGlow: "#aa000000"
+    readonly property color colorPhotoClockGlow: "#cc000000"
     readonly property color colorPhotoCardLabelShadow: "#cc000000"
     readonly property color colorTransparent: "transparent"
 }

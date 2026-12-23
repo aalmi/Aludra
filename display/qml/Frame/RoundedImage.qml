@@ -8,6 +8,10 @@ Item {
     property url source
     property bool cover: false
     property real radius: Style.radiusPhoto
+    // Shows only the part of the picture that is left when it is enlarged this many times towards
+    // `towards` (0..1 of the shown part). The place on the screen stays. Needs shaders.
+    property real zoom: 1
+    property point towards: Qt.point(0.5, 0.5)
     // Radii clockwise from top left. Defaults to `radius` everywhere.
     property vector4d radii: Qt.vector4d(radius, radius, radius, radius)
     // Width / height of the picture if it is known before loading. 0 = unknown.
@@ -19,8 +23,9 @@ Item {
     // Rectangle the picture occupies inside this item.
     readonly property rect painted: cover || !ready ? Qt.rect(0, 0, width, height) : Qt.rect((width - image.implicitWidth * fitScale) / 2, (height - image.implicitHeight * fitScale) / 2, image.implicitWidth * fitScale, image.implicitHeight * fitScale)
     readonly property real boxAspect: height > 0 ? width / height : 1
-    // Part of the texture that is shown (x, y, width, height in 0..1).
-    readonly property vector4d textureRect: !cover ? Qt.vector4d(0, 0, 1, 1) : aspect > boxAspect ? Qt.vector4d((1 - boxAspect / aspect) / 2, 0, boxAspect / aspect, 1) : Qt.vector4d(0, (1 - aspect / boxAspect) / 2, 1, aspect / boxAspect)
+    // Part of the texture that is shown (x, y, width, height in 0..1), before and after the zoom.
+    readonly property vector4d textureRect: Qt.vector4d(wholeRect.x + wholeRect.z * (1 - 1 / zoom) * towards.x, wholeRect.y + wholeRect.w * (1 - 1 / zoom) * towards.y, wholeRect.z / zoom, wholeRect.w / zoom)
+    readonly property vector4d wholeRect: !cover ? Qt.vector4d(0, 0, 1, 1) : aspect > boxAspect ? Qt.vector4d((1 - boxAspect / aspect) / 2, 0, boxAspect / aspect, 1) : Qt.vector4d(0, (1 - aspect / boxAspect) / 2, 1, aspect / boxAspect)
 
     // Size to decode at, in screen pixels. Qt fits the picture into this size. A picture that fills
     // the box has to be at least as large as the box in both directions.

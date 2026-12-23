@@ -181,6 +181,9 @@ const OWN_VIEWS = [
     view("home-photo-only-fill", {"photo": 1}, {"plugins": ALL_OFF, "state": FILL}),
     view("home-photo-no-caption", {"photo": 2}, {"plugins": ALL_OFF, "state": {"slideshow": {"caption": false}}}),
     view("home-fill", {"front": "news", "photo": 3}, {"state": FILL}),
+    // No reference picture: the photos on the whole screen, with the time over them.
+    view("fullscreen-clock", {"photo": 3, "paused": true}, {"state": {"slideshow": {"fullscreen": true, "fullscreen_clock": true, "fit": "cover"}}}),
+    view("fullscreen-clock-controls", {"photo": 1, "paused": true, "controls": true}, {"state": {"slideshow": {"fullscreen": true, "fullscreen_clock": true}}}),
     view("home-photo-suggested", {"photo": 0, "suggested": true, "paused": true}, {"plugins": ALL_OFF, "state": suggesting(3, "Heute vor 3 Jahren")}),
     view("home-suggested-long-line", {"front": "news", "photo": 3, "suggested": true, "paused": true}, {"state": suggesting(2, "Heute vor zwölf Jahren am zweiten Weihnachtsfeiertag bei Oma")}),
     view("state-weather-unavailable-stocks-no-key", {"front": "stocks"}, plugins({"weather": hint("error", "Das Wetter ist gerade nicht abrufbar."), "stocks": hint("setup", "Für Aktienkurse in den Einstellungen den Zugangsschlüssel eintragen.")})),
@@ -224,5 +227,5 @@ const OWN_VIEWS = [
 ];
 // The views that show most of the words and of the layout once more in every other language.
 const OTHER_LANGUAGES = ["en", "es", "it", "fr", "ar"];
-const LANGUAGE_VIEWS = ["home", "home-stack-sky", "home-controls", "home-column-left", "state-weather-no-location-waste-no-street", "state-no-photos", "large-clock", "large-weather", "large-sky", "dialog-power-off", "dialog-pairing", "dialog-update", "dialog-language"];
+const LANGUAGE_VIEWS = ["home", "fullscreen-clock-controls", "home-stack-sky", "home-controls", "home-column-left", "state-weather-no-location-waste-no-street", "state-no-photos", "large-clock", "large-weather", "large-sky", "dialog-power-off", "dialog-pairing", "dialog-update", "dialog-language"];
 const VIEWS = OWN_VIEWS.concat(...OTHER_LANGUAGES.map(language => OWN_VIEWS.filter(made => LANGUAGE_VIEWS.includes(made.name)).map(made => inLanguage(made, language))));

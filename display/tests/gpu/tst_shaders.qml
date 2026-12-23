@@ -83,6 +83,24 @@ Rectangle {
             compare(brightness(image, 203, 3), 0, "outside the disc nothing is drawn");
         }
 
+        // The part of the picture around `towards` is enlarged, the corners stay on the screen.
+        function test_zoom_changes_the_picture_but_not_its_place() {
+            tryVerify(() => picture.ready);
+            wait(200);
+            const before = grabImage(root);
+            picture.zoom = 1.5;
+            wait(200);
+            const after = grabImage(root);
+            picture.zoom = 1;
+            compare(brightness(after, 2, 2), 0, "the corner stays rounded where it was");
+            let changed = 0;
+            for (let x = 20; x < 180; x += 4) {
+                for (let y = 20; y < 180; y += 4)
+                    changed += Math.abs(brightness(before, x, y) - brightness(after, x, y)) > 0.02 ? 1 : 0;
+            }
+            verify(changed > 100, "points that changed: " + changed);
+        }
+
         // Frames that reach the window in two seconds.
         function framesWhileWatching(): int {
             wait(300);

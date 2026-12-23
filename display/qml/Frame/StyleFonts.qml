@@ -27,6 +27,9 @@ StyleColors {
     readonly property var fontLargeSubtitle: font(17, 400)
     readonly property var fontCaptionPrimary: font(20, 600, -0.3, 1.25)
     readonly property var fontCaptionSecondary: font(14.5, 500, 0, 1.25)
+    // The time over the photos on the whole screen, and the half of the day beside it.
+    readonly property var fontPhotoClock: font(64, 600, -3, 0.95)
+    readonly property var fontPhotoClockHalf: font(19, 600)
     readonly property var fontPhotoCardLabel: font(13, 600)
     readonly property var fontCardHint: font(14, 500, 0, 1.35)
     readonly property var fontCardLabel: font(12.5, 600)

@@ -19,6 +19,9 @@ ACCEPTED = frozenset(
         "fit",
         "caption",
         "transition",
+        "fullscreen",
+        "fullscreen_zoom",
+        "fullscreen_clock",
         "rotation",
         "brightness",
         "night_enabled",
@@ -34,7 +37,16 @@ ACCEPTED = frozenset(
         "place_names_service",
     }
 )
-SLIDESHOW = ("interval_s", "shuffle", "fit", "caption", "transition")
+SLIDESHOW = (
+    "interval_s",
+    "shuffle",
+    "fit",
+    "caption",
+    "transition",
+    "fullscreen",
+    "fullscreen_zoom",
+    "fullscreen_clock",
+)
 
 
 class InvalidSettingError(ValueError):

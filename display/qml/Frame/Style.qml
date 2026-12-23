@@ -19,6 +19,17 @@ StyleSettings {
     readonly property real photoPreparedOpacity: 0.0015
     // Frames the faint photo stands before the fade begins: the first may already be on its way.
     readonly property int photoPreparedFrames: 2
+    // The zoom of the photos on the whole screen: how far, towards which points of the photo (a
+    // little above the middle, where faces are), how often a step (20 a second move the edge by a
+    // third of a pixel each). It runs as long as the photo stands, but at most `photoZoomLongest`:
+    // a photo that stands for an hour does not keep the processor busy for an hour.
+    readonly property real photoZoomMost: 1.1
+    readonly property var photoZoomFocuses: [Qt.point(0.5, 0.42), Qt.point(0.3, 0.4), Qt.point(0.7, 0.4), Qt.point(0.5, 0.6)]
+    readonly property int photoZoomStepMs: 50
+    readonly property int photoZoomLongest: 60000
+    // After this long the shadows of the caption have seen the new photo and stay as they are.
+    readonly property int photoZoomSeenMs: 300
+    readonly property int msPerMinute: 60000
     readonly property int durationImageFade: 250
     readonly property int durationSpringBack: 240
     readonly property real largeViewOpenScale: 0.96

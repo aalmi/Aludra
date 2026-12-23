@@ -9,6 +9,9 @@ QtObject {
     readonly property string pause: "M8 5v14M16 5v14"
     readonly property string play: "M8 5l11 7-11 7z"
     readonly property string pin: "M9 4h6l-1 6 3 3v2H7v-2l3-3zM12 15v5"
+    // The four corners of the screen, pointing out and in.
+    readonly property string fullscreen: "M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"
+    readonly property string fullscreenLeave: "M9 4v3a2 2 0 0 1-2 2H4M20 9h-3a2 2 0 0 1-2-2V4M15 20v-3a2 2 0 0 1 2-2h3M4 15h3a2 2 0 0 1 2 2v3"
     readonly property string closeGlyph: "×"
     // The mark of a favourite (StarMark), filled.
     readonly property string star: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"

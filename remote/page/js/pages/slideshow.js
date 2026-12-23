@@ -28,6 +28,7 @@ function view(app) {
   const stored = app.state.slideshow;
   const seconds = edits.coreValue("interval_s", stored.interval_s);
   const flag = (key, title) => switchRow({ title, on: edits.coreValue(key, stored[key]), onchange: on => edits.change({ [key]: on }) });
+  const whole = edits.coreValue("fullscreen", stored.fullscreen);
   const fill = edits.coreValue("fit", stored.fit) === "cover";
   return [
     group(
@@ -46,6 +47,13 @@ function view(app) {
       }),
     ),
     group(null, flag("shuffle", T.shuffle), flag("transition", T.crossfade)),
+    group(
+      null,
+      flag("fullscreen", T.fullscreen),
+      whole && flag("fullscreen_zoom", T.fullscreenZoom),
+      whole && flag("fullscreen_clock", T.fullscreenClock),
+    ),
+    note(T.fullscreenHint),
     group(null, switchRow({ title: T.fillScreen, on: fill, onchange: on => edits.change({ fit: on ? "cover" : "contain" }) })),
     note(T.fillScreenHint),
     group(null, flag("caption", T.showCaption)),

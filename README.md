@@ -13,6 +13,7 @@ the time, the weather and a few more things you choose. No cloud, no account, no
 ## Features
 
 - A slideshow that shows where and when each photo was taken, read from the photo itself.
+- Photos on the whole screen if you like, with a slow zoom and the time over them.
 - Widgets beside the picture: clock, weather, sun and moon, earth, rain radar, night sky, news,
   waste collection, stocks, fuel prices, countdown, a QR code for guests. Each one is a plugin.
 - Widgets by country: the frame asks once for its country, lists the widgets that run there first

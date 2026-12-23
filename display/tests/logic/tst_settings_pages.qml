@@ -99,6 +99,19 @@ Harness {
             compare(posted("/api/v2/settings", body => "fit" in body).fit, "cover");
         }
 
+        function test_fullscreen_brings_its_zoom_and_its_time() {
+            openAt({}, "slideshow");
+            verify(!hasPart("fullscreenZoom") && !hasPart("fullscreenClock"), "of no use without it");
+            tap("fullscreen");
+            tryVerify(() => hasPart("fullscreenZoom") && hasPart("fullscreenClock"));
+            verify(part("fullscreenZoom").on && !part("fullscreenClock").on);
+            tap("fullscreenZoom");
+            tap("fullscreenClock");
+            tryVerify(() => harness.serviceState.slideshow.fullscreen_clock === true);
+            compare(harness.serviceState.slideshow.fullscreen, true);
+            compare(harness.serviceState.slideshow.fullscreen_zoom, false);
+        }
+
         function test_changes_of_one_moment_are_sent_together() {
             openAt({}, "slideshow");
             tap("shuffle");

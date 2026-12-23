@@ -1,7 +1,8 @@
 import QtQuick
 import Frame
 
-// Section "Diashow": how long a photo stays, the order, the change, the fit and the caption.
+// Section "Diashow": how long a photo stays, the order, the change, the full screen with
+// its zoom and time, the fit and the caption.
 SettingsPage {
     id: root
 
@@ -10,6 +11,7 @@ SettingsPage {
     // The steps of the slider, in seconds.
     readonly property list<int> durations: [5, 10, 15, 30, 60, 120, 300, 600, 1800, 3600]
     readonly property int interval: edits.coreValue("interval_s", stored.interval_s ?? 10)
+    readonly property bool fullscreen: edits.coreValue("fullscreen", stored.fullscreen ?? false) === true
     readonly property alias durationRow: durationRow
 
     // The step of the slider for a duration that need not be one of the steps: the closest, of
@@ -69,6 +71,38 @@ SettingsPage {
             on: root.edits.coreValue("transition", root.stored.transition ?? true) === true
             onTapped: root.flip("transition", root.stored.transition ?? true)
         }
+    }
+
+    ListGroup {
+        width: parent.width
+
+        SwitchRow {
+            objectName: "fullscreen"
+            title: Texts.fullscreen
+            on: root.fullscreen
+            onTapped: root.flip("fullscreen", root.stored.fullscreen ?? false)
+        }
+
+        SwitchRow {
+            objectName: "fullscreenZoom"
+            present: root.fullscreen
+            title: Texts.fullscreenZoom
+            on: root.edits.coreValue("fullscreen_zoom", root.stored.fullscreen_zoom ?? true) === true
+            onTapped: root.flip("fullscreen_zoom", root.stored.fullscreen_zoom ?? true)
+        }
+
+        SwitchRow {
+            objectName: "fullscreenClock"
+            present: root.fullscreen
+            title: Texts.fullscreenClock
+            on: root.edits.coreValue("fullscreen_clock", root.stored.fullscreen_clock ?? false) === true
+            onTapped: root.flip("fullscreen_clock", root.stored.fullscreen_clock ?? false)
+        }
+    }
+
+    ListNote {
+        width: parent.width
+        text: Texts.fullscreenHint
     }
 
     ListGroup {

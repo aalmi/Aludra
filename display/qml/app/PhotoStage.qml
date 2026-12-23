@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Frame
 
@@ -41,6 +42,9 @@ Item {
     // rest): a fade nobody sees still draws every frame of it, so a photo that arrives then takes
     // its place at once. After a swipe the picture beside replaces it at once as well.
     readonly property bool fades: slideshow.crossfade && handing === 0 && visible
+    // The zoom needs shaders. It holds still with the slideshow and under a finger.
+    property bool zoomPossible: Device.shadersAvailable
+    readonly property bool zoomRuns: !slideshow.paused && !track.moving && track.offset === 0
     readonly property alias track: track
     readonly property alias before: before
     readonly property alias after: after
@@ -73,6 +77,9 @@ Item {
             back.photo = null;
         // The layer takes the photo while the one ahead still holds it, so it comes from the cache.
         back.photo = current;
+        // Every showing begins its zoom anew. After a swipe it goes on where the photo beside stands.
+        const beside = handing > 0 ? after : before;
+        back.zoom.begin(handing !== 0 && beside.photo?.id === current.id ? beside.zoom.progress : 0);
         pending = slideshow.index;
         // Each photo gets the whole time, also one that replaces another still on its way.
         loadLimit.restart();
@@ -124,6 +131,9 @@ Item {
         const layer = back;
         if (!layer.prepared || pending < 0)
             return;
+        const leaving = handing === 0 ? null : handing > 0 ? before : after;
+        const reached = front.zoom.progress;
+        const left = front.photo?.id;
         front.shown = false;
         layer.shown = true;
         layer.prepared = false;
@@ -131,6 +141,10 @@ Item {
         pending = -1;
         handing = 0;
         placeNeighbours();
+        // The photo that slides out of sight is drawn beside from now on, zoomed as far as it was.
+        // One that arrives after the movement has ended finds the other out of sight already.
+        if (leaving !== null && track.moving && leaving.photo?.id === left)
+            leaving.zoom.begin(reached);
         prepareAhead();
         slideshow.noteShown();
     }
@@ -188,6 +202,9 @@ Item {
             return;
         placeNeighbours();
         letNeighboursDraw();
+        // Out of sight: ready to begin anew.
+        before.zoom.begin(0);
+        after.zoom.begin(0);
     }
     onVisibleChanged: {
         if (!visible) {
@@ -282,29 +299,21 @@ Item {
         }
     }
 
-    PhotoLayer {
+    StageLayer {
         id: first
 
-        anchors.fill: parent
-        source: root.slideshow.imageUrl(photo, "full")
-        cover: root.slideshow.cover
-        captions: root.slideshow.captions
         crossfade: root.fades
-        radius: root.radius
+        zoomRuns: root.zoomRuns
         dragOffset: -root.shift
         onReadyChanged: root.settle(first)
         onFailedChanged: root.settle(first)
     }
 
-    PhotoLayer {
+    StageLayer {
         id: second
 
-        anchors.fill: parent
-        source: root.slideshow.imageUrl(photo, "full")
-        cover: root.slideshow.cover
-        captions: root.slideshow.captions
         crossfade: root.fades
-        radius: root.radius
+        zoomRuns: root.zoomRuns
         dragOffset: -root.shift
         onReadyChanged: root.settle(second)
         onFailedChanged: root.settle(second)
@@ -315,10 +324,6 @@ Item {
         id: before
 
         objectName: "before"
-        source: root.slideshow.imageUrl(photo, "full")
-        cover: root.slideshow.cover
-        captions: root.slideshow.captions
-        radius: root.radius
         dragOffset: -root.shift - root.pitch
     }
 
@@ -326,10 +331,6 @@ Item {
         id: after
 
         objectName: "after"
-        source: root.slideshow.imageUrl(photo, "full")
-        cover: root.slideshow.cover
-        captions: root.slideshow.captions
-        radius: root.radius
         dragOffset: -root.shift + root.pitch
     }
 
@@ -345,28 +346,10 @@ Item {
         source: root.slideshow.imageUrl(photo, "full")
     }
 
-    Column {
+    NoPhotos {
         visible: root.empty
         anchors.centerIn: parent
         width: parent.width - 2 * Style.emptyPadding
-        spacing: Style.emptySpacing
-
-        Label {
-            width: parent.width
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            text: Texts.noPhotosTitle
-            textStyle: Style.fontEmptyTitle
-        }
-
-        Label {
-            width: parent.width
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            text: Texts.noPhotosText
-            textStyle: Style.fontEmptyText
-            color: Style.colorTextSecondary
-        }
     }
 
     TouchArea {
@@ -380,11 +363,22 @@ Item {
         onPageDropped: track.drop()
     }
 
+    // What the layers and the photos beside have in common.
+    component StageLayer: PhotoLayer {
+        anchors.fill: parent
+        source: root.slideshow.imageUrl(photo, "full")
+        cover: root.slideshow.cover
+        captions: root.slideshow.captions
+        radius: root.radius
+        zooms: root.slideshow.zooms && root.zoomPossible
+        // Goes on while the next photo fades in over it. A photo that stays has the longest time.
+        zoomDuration: root.slideshow.canStep ? Math.min(Style.photoZoomLongest, root.slideshow.interval + Style.durationPhotoCrossfade) : Style.photoZoomLongest
+    }
+
     // A photo beside: no fade of its own, drawn only while `drawable`.
-    component Neighbour: PhotoLayer {
+    component Neighbour: StageLayer {
         property bool drawable: false
 
-        anchors.fill: parent
         crossfade: false
         shown: photo !== null
         visible: drawable && opacity > 0

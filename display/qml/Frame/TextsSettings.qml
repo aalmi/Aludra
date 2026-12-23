@@ -39,6 +39,10 @@ TextsWidgets {
     readonly property string durationLongest: words.durationLongest
     readonly property string shuffle: words.shuffle
     readonly property string crossfade: words.crossfade
+    readonly property string fullscreen: words.fullscreen
+    readonly property string fullscreenZoom: words.fullscreenZoom
+    readonly property string fullscreenClock: words.fullscreenClock
+    readonly property string fullscreenHint: words.fullscreenHint
     readonly property string fillScreen: words.fillScreen
     readonly property string fillScreenHint: words.fillScreenHint
     readonly property string caption: words.caption

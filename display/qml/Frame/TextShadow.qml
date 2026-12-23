@@ -13,6 +13,9 @@ Item {
 
     required property Item source
     property Item ground: null
+    // While the picture moves slowly the shadow keeps the tone it has: working it out anew for
+    // every step would cost more than the movement itself.
+    property bool groundMoves: false
     // Blur as CSS counts it (twice the standard deviation), offset downwards, colour with strength.
     property real blur: Style.captionGlowBlur
     property real offsetY: Style.captionGlowOffset
@@ -45,6 +48,7 @@ Item {
         id: behind
 
         sourceItem: root.ground
+        live: !root.groundMoves
         sourceRect: Qt.rect(root.x - (root.ground?.x ?? 0), root.y - (root.ground?.y ?? 0), root.width, root.height)
         textureSize: Style.textShadowGroundSamples
         visible: false

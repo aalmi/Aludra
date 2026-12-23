@@ -10,6 +10,15 @@ Nothing has been released yet. Until then the state is described in [`README.md`
 description and has not been on the device yet: it is covered by the tests and by reference
 pictures of the tablet and the phone page, and the check on the device is still to be done.
 
+### Photos on the whole screen
+
+- Settings › Slideshow has the switch "Full screen", on the tablet and on the phone page, and the
+  control bar has a button for it. The photos then use the whole screen, without the widget bar. A
+  tap still shows the dock, and an opened widget gets its usual place with the bar beside it.
+- On the whole screen every photo slowly zooms in or out while it stands, for a minute at most. The
+  zoom can be switched off. The load it puts on the Winpad X9 has not been measured yet.
+- The time can be shown over the photos. It is off at first.
+
 ### Country and availability
 
 - The frame asks once for its country, after the language and before the question for place

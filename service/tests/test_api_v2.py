@@ -40,6 +40,8 @@ DEVICE: dict[str, Any] = {
 }
 WIFI = {"present", "connected", "ssid", "signal", "address", "known"}
 SLIDESHOW = {"interval_s", "shuffle", "fit", "caption", "transition", "photos", "pinned"}
+FULLSCREEN = {"fullscreen": True, "fullscreen_zoom": False, "fullscreen_clock": True}
+SLIDESHOW |= set(FULLSCREEN)
 SLIDESHOW |= {"place_names", "suggestions"}
 OWN_PLACE_SERVICE = "https://orte.example.org/nominatim/reverse"
 PLUGIN: dict[str, Any] = {
@@ -75,6 +77,7 @@ GOOD_SETTINGS: dict[str, Any] = {
     "fit": "cover",
     "caption": False,
     "transition": False,
+    **FULLSCREEN,
     "bar_side": "left",
     "brightness": 40,
     "rotation": 90,
@@ -235,7 +238,10 @@ class SettingsTest(ApiCase):
         status, state = self.post("/api/v2/settings", GOOD_SETTINGS)
         self.assertEqual(status, 200)
         show, device = state["slideshow"], state["device"]
-        got = {key: show[key] for key in ("interval_s", "shuffle", "fit", "caption", "transition")}
+        got = {
+            key: show[key]
+            for key in ("interval_s", "shuffle", "fit", "caption", "transition", *FULLSCREEN)
+        }
         self.assertEqual(got, {k: GOOD_SETTINGS[k] for k in got})
         self.assertEqual(state["layout"], {"bar_side": "left", "clock": "plain", "main": "weather"})
         self.assertEqual((device["brightness"], device["rotation"]), (40, 90))

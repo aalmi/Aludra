@@ -13,7 +13,7 @@ const setSlider = (value, nr = 0) =>
   page.js(`(s => { s.value = ${value}; s.dispatchEvent(new Event("input", {bubbles: true})); })(document.querySelectorAll(".slider")[${nr}])`);
 
 // ----- Diashow -----
-await post("/api/v2/settings", { interval_s: 10, shuffle: true, transition: true, fit: "contain", caption: true });
+await post("/api/v2/settings", { interval_s: 10, shuffle: true, transition: true, fit: "contain", caption: true, fullscreen: false, fullscreen_zoom: true, fullscreen_clock: false });
 await page.go("slideshow");
 await check("duration as the frame holds it", async () => (await page.row("Anzeigedauer pro Foto")).value, "10 Sekunden");
 await check("the slider stands on the second of ten steps", () => page.js("(s => [s.min, s.max, s.value].join())(document.querySelector('.slider'))"), "0,9,1");
@@ -38,7 +38,13 @@ for (const [title, key] of SWITCHES) {
 }
 await page.press("Bildschirm ausfüllen");
 await check("Bildschirm ausfüllen switches the fit to cover", async () => (await slideshow()).fit, "cover");
-await check("the notes below the groups", () => page.texts(".page .note"), notes => notes.length === 2 && notes[0].startsWith("Schneidet Ränder ab") && notes[1].startsWith("Steht unten links"));
+await check("the notes below the groups", () => page.texts(".page .note"), notes => notes.length === 3 && notes[0].startsWith("Die Fotos nutzen den ganzen Bildschirm") && notes[1].startsWith("Schneidet Ränder ab") && notes[2].startsWith("Steht unten links"));
+await check("Vollbild off: its zoom and its time are not offered", () => page.rows(), rows => rows.includes("Vollbild") && !rows.includes("Zoom-Effekt") && !rows.includes("Uhrzeit anzeigen"));
+await page.press("Vollbild");
+await check("Vollbild on: both appear, the zoom on, the time off", async () => [(await page.row("Zoom-Effekt")).checked, (await page.row("Uhrzeit anzeigen")).checked].join(), "true,false");
+await page.press("Zoom-Effekt");
+await page.press("Uhrzeit anzeigen");
+await check("... and the frame holds all three", async () => (show => [show.fullscreen, show.fullscreen_zoom, show.fullscreen_clock].join())(await slideshow()), "true,false,true");
 const sentBefore = page.requestsTo("/api/v2/settings", "POST").length;
 // Changes of one moment go out together. The moment is made long: on a busy machine three
 // presses of the test take longer than the 350 ms of the page.

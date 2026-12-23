@@ -17,10 +17,17 @@ Item {
     property bool cover: false
     property bool captions: true
     property real radius: Style.radiusPhoto
+    // The slow zoom on the whole screen: whether there is one, whether it goes on now (a photo that
+    // is not showing yet waits at its start), and how long it takes.
+    property bool zooms: false
+    property bool zoomRuns: false
+    property int zoomDuration: Style.photoZoomLongest
     // Sideways shift while a finger drags the photo.
     property real dragOffset: 0
     readonly property bool ready: picture.ready
     readonly property bool failed: picture.failed
+    readonly property alias zoom: slowZoom
+    readonly property alias picture: picture
     readonly property string place: photo?.place ?? ""
     readonly property string line: typeof photo?.line === "string" ? photo.line : ""
     // The day as it is recorded (`day`): worked out from `taken` with today's offset, a photo of a
@@ -79,6 +86,15 @@ Item {
         }
     ]
 
+    PhotoZoom {
+        id: slowZoom
+
+        photoId: root.photo?.id ?? ""
+        on: root.zooms
+        running: root.zooms && root.zoomRuns && root.ready && !root.prepared
+        duration: root.zoomDuration
+    }
+
     RoundedImage {
         id: picture
 
@@ -87,17 +103,21 @@ Item {
         cover: root.cover
         radius: root.radius
         aspectHint: (root.photo?.height ?? 0) > 0 ? root.photo.width / root.photo.height : 0
+        zoom: slowZoom.zoom
+        towards: slowZoom.towards
     }
 
     // The soft double shadow of the caption, deepened where the photo is bright.
     TextShadow {
         source: caption
         ground: picture
+        groundMoves: slowZoom.underWay
     }
 
     TextShadow {
         source: caption
         ground: picture
+        groundMoves: slowZoom.underWay
         blur: Style.captionShadowBlur
         offsetY: Style.captionShadowOffset
         color: Style.colorCaptionShadow

@@ -27,6 +27,11 @@ Item {
     // Photo area and bar leave this much of the stage to the other.
     readonly property real barRoom: barShown ? shape.barSize : 0
     readonly property real photoMargin: barShown ? Style.photoMargin : 0
+    // The photos use the whole screen. A large view gets its usual place, with the bar beside it.
+    readonly property bool fullscreen: slideshow.fullscreen
+    readonly property bool immersive: fullscreen && detailId === ""
+    // From 0 (photo area and bar) to 1 (photos only).
+    property real spread: immersive ? 1 : 0
     // False while a photo that is to be seen has not arrived yet (after the area changed its size).
     readonly property bool pictureReady: !photos.visible || photos.empty || (photos.front.ready && photos.pending < 0)
     readonly property alias slideshow: slideshow
@@ -38,6 +43,7 @@ Item {
     readonly property alias detail: detail
     readonly property alias bar: bar
     readonly property alias photos: photos
+    readonly property alias photoClock: photoClock
     readonly property alias controlBar: controlBar
     readonly property alias dock: dock
     // Whether the settings are wanted. The sheet is built when they are first opened.
@@ -111,6 +117,14 @@ Item {
         sheet.host.push("CountryListPage", {
             "countries": countries
         });
+    }
+
+    Behavior on spread {
+        NumberAnimation {
+            duration: Style.durationCalm
+            easing.type: Easing.BezierSpline
+            easing.bezierCurve: Style.easingSpring
+        }
     }
 
     onReportedDetailIdChanged: reportDetail()
@@ -219,6 +233,40 @@ Item {
         }
     }
 
+    PhotoStage {
+        id: photos
+
+        x: root.fullscreen ? 0 : photoArea.x
+        y: root.fullscreen ? 0 : photoArea.y
+        width: root.fullscreen ? root.width : photoArea.width
+        height: root.fullscreen ? root.height : photoArea.height
+        slideshow: slideshow
+        list: list
+        radius: root.barShown && !root.fullscreen ? Style.radiusPhoto : 0
+        // Rests completely while a large view covers it.
+        visible: root.serviceState.known && !detail.settled && !root.covered
+        onTapped: root.controls.toggle()
+    }
+
+    PhotoClock {
+        id: photoClock
+
+        anchors.top: parent.top
+        anchors.topMargin: Style.photoClockInsetTop
+        anchors.right: parent.right
+        anchors.rightMargin: Style.photoClockInsetSide
+        visible: slideshow.showsTime && photos.visible && root.spread > 0
+    }
+
+    // Black behind a large view and the bar, where the photo lies below them on the whole screen.
+    // It also covers the moment in which the photo is read anew in its new size.
+    Rectangle {
+        anchors.fill: parent
+        visible: root.fullscreen && root.spread < 1 && !root.covered && (root.barShown || !root.immersive)
+        opacity: 1 - root.spread
+        color: Style.colorBackground
+    }
+
     Item {
         id: photoArea
 
@@ -227,18 +275,6 @@ Item {
         width: root.width - (root.shape.barBelow ? 2 * root.photoMargin : root.barRoom + root.photoMargin)
         height: root.height - (root.shape.barBelow ? root.barRoom + root.photoMargin : 2 * root.photoMargin)
         visible: !root.covered
-
-        PhotoStage {
-            id: photos
-
-            anchors.fill: parent
-            slideshow: slideshow
-            list: list
-            radius: root.barShown ? Style.radiusPhoto : 0
-            // Rests completely while a large view covers it.
-            visible: root.serviceState.known && !detail.settled
-            onTapped: root.controls.toggle()
-        }
 
         DetailView {
             id: detail
@@ -263,6 +299,17 @@ Item {
             }
             onSettingsRequested: id => root.openPluginSettings(id)
         }
+    }
+
+    // Where the controls and the hints lie: the photo area, or the whole screen with the photos.
+    Item {
+        id: controlArea
+
+        x: photoArea.x * (1 - root.spread)
+        y: photoArea.y * (1 - root.spread)
+        width: photoArea.width + (root.width - photoArea.width) * root.spread
+        height: photoArea.height + (root.height - photoArea.height) * root.spread
+        visible: !root.covered
 
         // Above the dock, which shows at the same tap.
         ControlBar {
@@ -275,6 +322,7 @@ Item {
             shown: controls.shown && root.detailId === ""
             onUsed: controls.extend()
             onPinRequested: id => root.actions.pinPhoto(id)
+            onFullscreenRequested: on => root.actions.setFullscreen(on)
         }
 
         // Over a large view the view makes room for the dock (`dockRoom`), so that no button of a widget lies under it.
@@ -302,7 +350,9 @@ Item {
         y: root.shape.barBelow ? root.height - height : 0
         width: root.shape.barBelow ? root.width : root.shape.barSize
         height: root.shape.barBelow ? root.shape.barSize : root.height
-        visible: root.barShown && !root.covered
+        visible: root.barShown && !root.covered && root.spread < 1
+        opacity: 1 - root.spread
+        enabled: !root.immersive
         entries: catalog.entries
         serviceState: root.serviceState
         actions: root.actions
@@ -318,10 +368,11 @@ Item {
     Notice {
         id: notice
 
-        x: photoArea.x
-        y: photoArea.y
-        width: photoArea.width
-        height: photoArea.height
+        x: controlArea.x
+        // Below the time over the photo: beside it there is not always room.
+        y: controlArea.y + (slideshow.showsTime ? photoClock.height * root.spread : 0)
+        width: controlArea.width
+        height: controlArea.height
         // A frame that does not answer says so first. Its battery state would be old. A warning of
         // the battery goes before what the updates tell.
         lasting: root.serviceState.reachable ? Texts.batteryNotice(root.serviceState.device.battery?.warning, root.serviceState.device.battery?.percent) || Texts.updateHint(root.serviceState.device.update?.hint) : Texts.serviceUnreachable

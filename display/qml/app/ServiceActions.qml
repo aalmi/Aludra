@@ -103,6 +103,13 @@ Item {
         });
     }
 
+    // The photos on the whole screen, or beside the bar again.
+    function setFullscreen(on: bool) {
+        post("/api/v2/settings", {
+            "fullscreen": on
+        });
+    }
+
     // Makes a plugin the permanent content of the large area (`id`) or gives it back to the photos (null).
     function setMainPlugin(id: var) {
         post("/api/v2/settings", {

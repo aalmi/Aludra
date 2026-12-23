@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Frame
 
-// The pill with the buttons of the slideshow: previous, pause, next, pin the photo.
+// The pill with the buttons of the slideshow: previous, pause, next, pin the photo, whole screen.
 // It is only there after a tap on the photo (`shown`). In a layout from right to left the buttons
 // run the other way and "previous" and "next" point the other way. Play keeps its direction.
 Item {
@@ -16,6 +16,8 @@ Item {
     signal used
     // `id` of the photo to keep standing, or null to let the slideshow run again.
     signal pinRequested(id: var)
+    // Whether the photos are to use the whole screen.
+    signal fullscreenRequested(on: bool)
 
     component BarButton: RoundButton {
         size: Style.controlBarButtonSize
@@ -103,6 +105,12 @@ Item {
                 fillPressed: root.pinned ? Style.colorAccentPressed : Style.colorOverlayPressed
                 enabled: root.slideshow.current !== null
                 onTapped: root.pinRequested(root.pinned ? null : root.slideshow.current.id)
+            }
+
+            BarButton {
+                objectName: "fullscreenButton"
+                iconPath: root.slideshow.fullscreen ? Symbols.fullscreenLeave : Symbols.fullscreen
+                onTapped: root.fullscreenRequested(!root.slideshow.fullscreen)
             }
         }
     }

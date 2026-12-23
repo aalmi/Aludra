@@ -14,6 +14,7 @@ ohne Abo.
 ## Funktionen
 
 - Eine Diashow, die zu jedem Foto Ort und Datum zeigt, gelesen aus dem Foto selbst.
+- Auf Wunsch Fotos im Vollbild, mit langsamem Zoom und eingeblendeter Uhrzeit.
 - Widgets neben dem Bild: Uhr, Wetter, Sonne und Mond, Erde, Regenradar, Nachthimmel, Nachrichten,
   Müllabfuhr, Aktien, Spritpreise, Countdown, ein QR-Code für Gäste. Jedes ist ein Plugin.
 - Widgets nach Land: Der Rahmen fragt einmal nach seinem Land, führt die Widgets, die dort laufen,
