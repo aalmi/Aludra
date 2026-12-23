@@ -83,7 +83,10 @@ def checked(value: Any) -> str:
         raise AddressError(NOT_ALLOWED)
     host = internet_name(parts.hostname or "")
     path = quote(parts.path or "/", safe=PATH_SAFE)
-    return urlunsplit(("https", host, path, quote(parts.query, safe=QUERY_SAFE), ""))
+    address = urlunsplit(("https", host, path, quote(parts.query, safe=QUERY_SAFE), ""))
+    if len(address) > ADDRESS_MAX:  # longer than typed: the scheme, letters written as %C3%A4
+        raise AddressError(UNUSABLE)
+    return address
 
 
 def internet_name(host: str) -> str:

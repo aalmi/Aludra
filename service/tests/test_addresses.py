@@ -154,6 +154,12 @@ class Refused(unittest.TestCase):
             "https://example.org/" + "a" * 500,
         )
 
+    def test_what_is_stored_can_be_read_again(self) -> None:
+        """The form that is stored may be longer than what was typed, and counts."""
+        longest = addresses.checked("example.org/" + "a" * 480)
+        self.assertEqual((len(longest), addresses.checked(longest)), (500, longest))
+        self.assert_refused(UNUSABLE, "example.org/" + "a" * 481, "example.org/" + "ä" * 100)
+
 
 if __name__ == "__main__":
     unittest.main()
