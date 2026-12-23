@@ -33,7 +33,7 @@
   },
   "caption": {
     "title": "Ogni foto sa dove è stata scattata.",
-    "text": "La presentazione passa con calma da una foto all’altra e aggiunge luogo e data. Aludra li legge dalla foto stessa.",
+    "text": "La presentazione passa con calma da una foto all’altra e aggiunge luogo e data. Aludra li legge dalla foto stessa. Se vuoi, le foto occupano tutto lo schermo, sempre o secondo un orario.",
     "alt": "Dettaglio della presentazione: un tramonto sulle colline, con il luogo, Berlin, e la data dello scatto."
   },
   "show": {
@@ -65,7 +65,7 @@
         "alt": "Vista grande di «Sole e luna» con la luna, l’arco del sole e gli orari."
       }
     ],
-    "list_title": "Undici widget inclusi.",
+    "list_title": "Dodici widget inclusi.",
     "list_text": "Attivi quello che ti serve. Il resto rimane spento.",
     "items": [
       {
@@ -114,6 +114,11 @@
         "about": "I distributori più economici nei dintorni"
       },
       {
+        "plugin": "appointments",
+        "name": "Calendario di famiglia",
+        "about": "I prossimi appuntamenti da un massimo di cinque calendari"
+      },
+      {
         "plugin": "countdown",
         "name": "Contagiorni",
         "about": "Giorni dalle tue date e fino a esse"
@@ -126,7 +131,7 @@
     ],
     "note": "I prezzi del carburante ci sono solo per la Germania. Azioni e prezzi carburante richiedono una chiave di accesso gratuita del fornitore. Le condizioni della maggior parte delle fonti di dati consentono solo l’uso privato.",
     "soon_title": "In programma",
-    "soon": "Accadde oggi, mappa dei viaggi, atmosfera di colore, la ISS sopra di te, cielo stellato, aerei sopra casa, partenze sotto casa, semaforo del prezzo dell’elettricità, bacheca di famiglia, calendario di famiglia, timer da cucina e foto degli ospiti."
+    "soon": "Accadde oggi, mappa dei viaggi, atmosfera di colore, la ISS sopra di te, cielo stellato, aerei sopra casa, partenze sotto casa, semaforo del prezzo dell’elettricità, bacheca di famiglia, timer da cucina e foto degli ospiti."
   },
   "speed": {
     "title": "Fluido, anche su hardware datato.",

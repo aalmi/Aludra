@@ -33,7 +33,7 @@
   },
   "caption": {
     "title": "Cada foto sabe dónde se hizo.",
-    "text": "La presentación pasa con suavidad de una foto a otra y añade el lugar y la fecha. Aludra los lee de la propia foto.",
+    "text": "La presentación pasa con suavidad de una foto a otra y añade el lugar y la fecha. Aludra los lee de la propia foto. Si quieres, las fotos ocupan toda la pantalla, siempre o según un horario.",
     "alt": "Detalle de la presentación: una puesta de sol sobre colinas, con el lugar, Berlin, y la fecha de la foto."
   },
   "show": {
@@ -65,7 +65,7 @@
         "alt": "Vista ampliada de «Sol y luna» con la luna, el arco del sol y las horas."
       }
     ],
-    "list_title": "Incluye once widgets.",
+    "list_title": "Incluye doce widgets.",
     "list_text": "Activas lo que necesitas. Lo demás se queda apagado.",
     "items": [
       {
@@ -114,6 +114,11 @@
         "about": "Las gasolineras más baratas cerca"
       },
       {
+        "plugin": "appointments",
+        "name": "Calendario familiar",
+        "about": "Las próximas citas de hasta cinco calendarios"
+      },
+      {
         "plugin": "countdown",
         "name": "Contador de días",
         "about": "Días desde tus fechas y hasta ellas"
@@ -126,7 +131,7 @@
     ],
     "note": "Los precios del combustible solo funcionan en Alemania. Acciones y precios del combustible necesitan una clave de acceso gratuita del proveedor. Las condiciones de la mayoría de las fuentes de datos solo permiten el uso privado.",
     "soon_title": "Previsto",
-    "soon": "Tal día como hoy, mapa de viajes, ambiente de color, la ISS sobre ti, mapa de estrellas, aviones sobre la casa, salidas cerca de casa, semáforo del precio de la luz, tablón familiar, calendario familiar, temporizadores de cocina y fotos de los invitados."
+    "soon": "Tal día como hoy, mapa de viajes, ambiente de color, la ISS sobre ti, mapa de estrellas, aviones sobre la casa, salidas cerca de casa, semáforo del precio de la luz, tablón familiar, temporizadores de cocina y fotos de los invitados."
   },
   "speed": {
     "title": "Fluido, incluso en hardware antiguo.",

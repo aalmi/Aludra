@@ -33,7 +33,7 @@
   },
   "caption": {
     "title": "Jedes Foto weiß, wo es entstand.",
-    "text": "Die Diashow blendet ruhig über und schreibt Ort und Datum dazu. Beides liest Aludra aus dem Foto selbst.",
+    "text": "Die Diashow blendet ruhig über und schreibt Ort und Datum dazu. Beides liest Aludra aus dem Foto selbst. Auf Wunsch nutzen die Fotos den ganzen Bildschirm, immer oder nach Zeitplan.",
     "alt": "Ausschnitt der Diashow: ein Sonnenuntergang über Hügeln, unten links „Berlin“ und das Aufnahmedatum."
   },
   "show": {
@@ -65,7 +65,7 @@
         "alt": "Große Ansicht „Sonne und Mond“ mit dem Mond, dem Sonnenbogen und den Zeiten."
       }
     ],
-    "list_title": "Elf Widgets sind dabei.",
+    "list_title": "Zwölf Widgets sind dabei.",
     "list_text": "Du schaltest ein, was du brauchst. Alles andere bleibt aus.",
     "items": [
       {
@@ -114,6 +114,11 @@
         "about": "Die günstigsten Tankstellen in der Nähe"
       },
       {
+        "plugin": "appointments",
+        "name": "Familienkalender",
+        "about": "Die nächsten Termine aus bis zu fünf Kalendern"
+      },
+      {
         "plugin": "countdown",
         "name": "Wachstumskalender",
         "about": "Tage seit und bis zu deinen Daten"
@@ -126,7 +131,7 @@
     ],
     "note": "Spritpreise gibt es nur für Deutschland. Aktien und Spritpreise brauchen einen kostenlosen Zugangsschlüssel des Anbieters. Die Bedingungen der Datenquellen erlauben meist nur privaten Gebrauch.",
     "soon_title": "Geplant",
-    "soon": "Heute vor Jahren, Reisekarte, Farbstimmung, ISS über dir, Sternenhimmel, Flugzeuge über dem Haus, Abfahrten vor der Tür, Strompreis-Ampel, Familienpinnwand, Kalender der Familie, Küchen-Timer und Fotos von Gästen."
+    "soon": "Heute vor Jahren, Reisekarte, Farbstimmung, ISS über dir, Sternenhimmel, Flugzeuge über dem Haus, Abfahrten vor der Tür, Strompreis-Ampel, Familienpinnwand, Küchen-Timer und Fotos von Gästen."
   },
   "speed": {
     "title": "Flüssig, auch auf alter Technik.",

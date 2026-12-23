@@ -33,7 +33,7 @@
   },
   "caption": {
     "title": "Every photo knows where it was taken.",
-    "text": "The slideshow fades gently from one picture to the next and adds the place and date, read from the photo itself.",
+    "text": "The slideshow fades gently from one picture to the next and adds the place and date, read from the photo itself. If you like, the photos use the whole screen, always or on a schedule.",
     "alt": "Close-up of the slideshow: a sunset over hills, captioned “Berlin” with the date it was taken."
   },
   "show": {
@@ -65,7 +65,7 @@
         "alt": "Full view of “Sun and moon” with the moon, the arc of the sun and the times."
       }
     ],
-    "list_title": "Eleven widgets included.",
+    "list_title": "Twelve widgets included.",
     "list_text": "Turn on what you need. Everything else stays off.",
     "items": [
       {
@@ -114,6 +114,11 @@
         "about": "The cheapest stations nearby"
       },
       {
+        "plugin": "appointments",
+        "name": "Family calendar",
+        "about": "The next appointments from up to five calendars"
+      },
+      {
         "plugin": "countdown",
         "name": "Day counter",
         "about": "Days since and until your dates"
@@ -126,7 +131,7 @@
     ],
     "note": "Fuel prices work in Germany only. Stocks and fuel prices need a free access key from the provider. The terms of most data sources allow private use only.",
     "soon_title": "Planned",
-    "soon": "On this day, travel map, colour mood, ISS overhead, star map, planes over the house, departures nearby, power price lights, family pinboard, family calendar, kitchen timers and photos from guests."
+    "soon": "On this day, travel map, colour mood, ISS overhead, star map, planes over the house, departures nearby, power price lights, family pinboard, kitchen timers and photos from guests."
   },
   "speed": {
     "title": "Smooth, even on old hardware.",
