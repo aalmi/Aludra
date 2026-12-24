@@ -48,7 +48,7 @@ function save(app, { id, spec }) {
         const asked = app.connection.ticket();
         const value = { [spec.key]: local.text.trim() };
         const state = id ? await post(`/api/v2/plugins/${encodeURIComponent(id)}`, { settings: value }) : await post(SETTINGS, value);
-        app.connection.accept(state, asked);
+        await app.connection.adopt(state, asked);
       });
     } catch (error) {
       // Stands below the field, where the user can correct the text.

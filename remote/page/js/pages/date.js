@@ -30,7 +30,7 @@ function save(app, { id, spec }) {
       await app.edits.alone(id, async () => {
         const asked = app.connection.ticket();
         const state = await post(`/api/v2/plugins/${encodeURIComponent(id)}`, { settings: { [spec.key]: dayValue(local.moment) } });
-        app.connection.accept(state, asked);
+        await app.connection.adopt(state, asked);
       });
     } catch (error) {
       // Stands below the rows, where the user can change the day.

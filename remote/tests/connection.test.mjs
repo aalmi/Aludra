@@ -176,6 +176,58 @@ await sleep(800);
 await updated.js("(window.updated = true, window.aludra.freshness.check(), 1)");
 await check("a question for the version that hung does not stop the next", reloaded, true, { timeout: 5000 });
 
+// ----- a question sent after a change, read before it was made, answered after it -----
+// Holds the next change, and the answer to the next question: that one tells the state of now.
+const HOLD = `async (path, method) => {
+  const name = method === "POST" ? "change" : path.endsWith("/api/v2/state") ? "question" : "";
+  if (!window.hold || !window.hold[name]) return undefined;
+  window.hold[name] = false;
+  const body = name === "question" ? JSON.stringify(window.aludra.connection.state) : null;
+  await new Promise(resolve => (window.release[name] = resolve));
+  return body ? {body: JSON.parse(body)} : undefined;
+}`;
+const overtaken = await openPage("phone", { fake: { before: HOLD } });
+// Without the event stream and without the regular question: only the late answer asks again.
+await overtaken.send("Network.setBlockedURLs", { urls: ["*/api/v2/events"] });
+await overtaken.load("slideshow");
+await overtaken.timing({ pollWithoutStream: 60000, pollWithStream: 60000 });
+await overtaken.js("window.aludra.connection.refresh()");
+const held = name => () => overtaken.js(`Boolean(window.release.${name})`);
+await check("the switch as it is stored", shuffle(overtaken), "true");
+await overtaken.js("(window.release = {}, window.hold = {change: true, question: true}, 1)");
+await overtaken.press("Zufällige Reihenfolge");
+await check("the change is on its way", held("change"), true);
+await overtaken.js("(window.aludra.connection.refresh(), 1)");
+await check("... and a question after it", held("question"), true);
+const asksBefore = stateRequests(overtaken);
+await overtaken.js("(window.release.change(), 1)");
+await check("the change is answered first", () => overtaken.js("window.aludra.connection.state.slideshow.shuffle"), false);
+// Notes every state the page takes from now on.
+await overtaken.js(`(() => {
+  const connection = window.aludra.connection;
+  let state = connection.state;
+  window.seen = [];
+  Object.defineProperty(connection, "state", { get: () => state, set: next => { state = next; window.seen.push(next.slideshow.shuffle); } });
+  window.release.question();
+  return 1;
+})()`);
+await sleep(800);
+await check("the late answer does not bring the old value back", () => overtaken.js("window.seen.includes(true)"), false);
+await check("... and the switch stays", shuffle(overtaken), "false");
+await check("the state is asked for once more, at once", stateRequests(overtaken) - asksBefore, 1);
+// Two changes under way: the answer that comes second may be from before the first.
+const outrun = await overtaken.js(`(() => {
+  const connection = window.aludra.connection;
+  const [first, second] = [connection.ticket(), connection.ticket()];
+  const now = connection.state;
+  const old = {...now, slideshow: {...now.slideshow, shuffle: true}};
+  window.seen = [];
+  return connection.adopt(now, first).then(() => connection.adopt(old, second)).then(() => window.seen.includes(true));
+})()`);
+await check("the second of two answers does not bring the old value back", outrun, false);
+await check("... and the state is asked for instead", stateRequests(overtaken) - asksBefore, 2);
+await finish(overtaken);
+
 // ----- forgotten by the frame: a state still on its way does not come back -----
 const forgotten = await openPage("phone");
 await check("the page knows the state", () => forgotten.js("Boolean(window.aludra.connection.state)"), true);
@@ -184,9 +236,9 @@ const lateState = await forgotten.js(`(() => {
   const asked = connection.ticket();
   const known = connection.state;
   connection.forgotten();
-  return [connection.accept(known, asked), connection.state === null].join("|");
+  return connection.adopt(known, asked).then(() => connection.state === null);
 })()`);
-await check("a late answer after the frame forgot the browser is left out", lateState, "false|true");
+await check("a late answer after the frame forgot the browser is left out", lateState, true);
 await finish(forgotten);
 
 const quiet = errors => errors.filter(error => !/ERR_INTERNET_DISCONNECTED|ERR_FAILED|503/.test(error));

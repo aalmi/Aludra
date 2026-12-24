@@ -12,7 +12,7 @@ function move(app, id, direction) {
         const position = app.state.plugins.findIndex(entry => entry.id === id) + direction;
         if (position < 0 || position >= app.state.plugins.length) return;
         const asked = app.connection.ticket();
-        app.connection.accept(await post(`/api/v2/plugins/${encodeURIComponent(id)}`, { position }), asked);
+        await app.connection.adopt(await post(`/api/v2/plugins/${encodeURIComponent(id)}`, { position }), asked);
       });
     } catch (error) {
       throw new Error(T.notSaved({ reason: error.message }), { cause: error });

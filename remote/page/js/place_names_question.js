@@ -24,7 +24,7 @@ async function ask(app) {
   if (!asking(app)) return;
   const ticket = app.connection.ticket();
   try {
-    app.connection.accept(await post(SETTINGS, { place_names: allowed }), ticket);
+    await app.connection.adopt(await post(SETTINGS, { place_names: allowed }), ticket);
     local.answered = true;
   } catch (error) {
     local.failedAt = app.state;

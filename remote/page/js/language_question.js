@@ -23,7 +23,7 @@ async function ask(app) {
   if (!chosen || !asking(app)) return;
   const ticket = app.connection.ticket();
   try {
-    app.connection.accept(await post(SETTINGS, { language: chosen }), ticket);
+    await app.connection.adopt(await post(SETTINGS, { language: chosen }), ticket);
   } catch (error) {
     local.failedAt = app.state;
     throw error;

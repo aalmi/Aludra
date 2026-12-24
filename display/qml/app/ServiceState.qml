@@ -43,12 +43,16 @@ Item {
     property var request: null
     // When the question under way was sent (Device.elapsedMs()).
     property double sentAt: -Infinity
-    // An event announced a newer state while a question was under way: ask once more after it.
+    // The answer under way does not do: an event announced a newer state meanwhile, or a change was
+    // answered. Ask once more after it.
     property bool askAgain: false
     // Numbers the requests that are answered with a state, in the order they are sent, and the
     // number of the one whose state is shown: an answer to an earlier one is older.
     property int sentTickets: 0
     property int shownTicket: 0
+    // The last ticket given out when the answer to a change was shown. What was asked up to then
+    // may have been read before the change was made, whichever was sent first.
+    property int outdatedTicket: 0
     readonly property alias eventsConnected: events.connected
     readonly property list<string> sections: ["device", "context", "language", "slideshow", "layout", "pairing"]
     readonly property int supportedApi: 2
@@ -85,8 +89,8 @@ Item {
             root.request = null;
             if (error !== null)
                 root.noteFailure(error);
-            else
-                root.noteAnswer(object, asked);
+            else if (!root.noteAnswer(object, asked))
+                root.askAgain = true;
             if (root.askAgain)
                 root.refresh();
         });
@@ -94,13 +98,18 @@ Item {
     }
 
     // Takes a state the service sent as the answer to a change (`asked`: the ticket taken when it
-    // was sent). An answer to a question sent earlier and still under way is older and is left
-    // out when it comes. If a state asked for later is shown already, this answer is left out,
-    // and the state is asked for once more: the one shown may have been read before the change
-    // was made (each request may take its own connection). Returns the ticket from which on
+    // was sent). Each request may take its own connection, so the order of the answers says
+    // nothing about the order in which the service read the state. An answer still under way now
+    // is therefore left out when it comes, and if a state asked for later is shown already, this
+    // one is. What was left out is made up for by one more question. Returns the ticket from which on
     // (`shownTicket`) the state shown knows of the change.
     function adopt(object: var, asked: int): int {
-        return noteAnswer(object, asked) ? asked : refresh();
+        // Before the state is shown: that may send the next change, whose answer is newer.
+        const sent = sentTickets;
+        if (!noteAnswer(object, asked))
+            return refresh();
+        outdatedTicket = sent;
+        return asked;
     }
 
     // Asks for the state now. If a question is under way, right after its answer (that answer may
@@ -138,9 +147,10 @@ Item {
             reachable = false;
     }
 
-    // Returns whether the state is shown (an unchanged one counts: nothing was to be shown). An
-    // answer that is no state of this API version counts as a failed question: the frame shows
-    // that the service cannot be reached, and asking again at once would not help.
+    // Returns whether the state is shown (an unchanged one counts: nothing was to be shown), or
+    // false if it may be older than the one shown. An answer that is no state of this API version
+    // counts as a failed question: the frame shows that the service cannot be reached, and asking
+    // again at once would not help.
     function noteAnswer(object: var, asked: int): bool {
         if (object !== null && (object.api !== supportedApi || typeof object.revision !== "number")) {
             noteFailure("answer is not a state of API version " + supportedApi);
@@ -150,6 +160,8 @@ Item {
             console.info("service: state available again");
         failures = 0;
         reachable = true;
+        if (asked <= outdatedTicket)
+            return false;
         if (object === null) {
             // Unchanged: the state shown is as new as this question.
             shownTicket = Math.max(shownTicket, asked);

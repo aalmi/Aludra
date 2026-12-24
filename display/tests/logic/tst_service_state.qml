@@ -126,6 +126,30 @@ Item {
             compare(state.failures, 0);
         }
 
+        // A change is answered while a question is under way: the answer to the question is left
+        // out, and the state is asked for once more in the same moment.
+        function test_a_question_overtaken_by_a_change_is_asked_again() {
+            root.scenario({
+                "hold_state": true,
+                "no_events": true
+            });
+            tryVerify(() => root.scenarioRevision >= 0);
+            const state = createTemporaryObject(stateComponent, root, {
+                "service": root.mock
+            });
+            tryVerify(() => state.request !== null);
+            // The change and the question went out together: their tickets do not tell which is older.
+            compare(state.adopt(root.stateOf(1), state.sentTickets), state.sentTickets);
+            const sent = state.sentTickets;
+            compare(state.revision, 1);
+            root.scenario({
+                "no_events": true
+            });
+            // Well before the next regular question (Style.intervalStateSync).
+            tryVerify(() => state.revision > 1, 2000);
+            compare(state.shownTicket, sent + 1, "shown by the question sent after the change");
+        }
+
         function test_an_event_during_a_question_asks_again_after_its_answer() {
             root.scenario({
                 "hold_state": true,

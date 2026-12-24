@@ -9,18 +9,28 @@ const STATE = "/api/v2/state";
 const EVENTS = "/api/v2/events";
 const PAIRING = "/api/v2/pairing";
 
+// Numbers the requests that are answered with a state, in the order they are sent, and tells
+// whether an answer may be older than the state shown.
+function createTickets() {
+  let sent = 0;
+  let oldestValid = 0;
+  return {
+    ticket: () => (sent += 1),
+    isOutdated: asked => asked < oldestValid,
+    shown: asked => (oldestValid = asked),
+    // Every answer asked for until now may be older than what the page knows.
+    outdate: () => (oldestValid = sent + 1),
+  };
+}
+
 // Takes the states the service sends, in the order they were asked for. `changed()` is called
 // whenever `state` or `offline` of the connection is another one. `back()` when the frame
 // answers again after it was offline, `answeredAgain()` after any question that went unanswered.
-function createAnswers(connection, { changed, back, answeredAgain }) {
+function createAnswers(connection, tickets, { changed, back, answeredAgain }) {
   let failures = 0;
-  let sent = 0;
-  let shownTicket = 0;
-  // Numbers the requests that are answered with a state, in the order they are sent.
-  const ticket = () => (sent += 1);
 
-  // Takes a state the service sent (also as the answer to a change). An answer that was asked
-  // for before the one shown is older and is left out: revisions only tell "same or not".
+  // Takes a state the service sent (null: unchanged). An answer that may be older than the state
+  // shown is left out by its ticket: revisions only tell "same or not".
   // Returns whether the state is the one shown now.
   function accept(state, asked) {
     if (failures > 0) answeredAgain();
@@ -28,9 +38,9 @@ function createAnswers(connection, { changed, back, answeredAgain }) {
     connection.answering = true;
     const returned = connection.offline;
     connection.offline = false;
-    const fresh = state && state.revision !== undefined && asked >= shownTicket;
+    const fresh = state && state.revision !== undefined && !tickets.isOutdated(asked);
     if (fresh) {
-      shownTicket = asked;
+      tickets.shown(asked);
       connection.state = state;
       connection.stateAt = Date.now();
     }
@@ -48,14 +58,13 @@ function createAnswers(connection, { changed, back, answeredAgain }) {
     }
   }
 
-  // `outdate`: every answer asked for until now is older (a state on its way after forgotten()).
-  return { ticket, accept, failed, outdate: () => (shownTicket = sent + 1) };
+  return { accept, failed };
 }
 
 // Asks for the state, one request at a time, now (`refresh`) or at a pace (`plan`): rarely while
 // the event stream stands (`streaming()`) and the frame answers. A stream can stand long after the
 // frame has gone (nothing closes it), so one unanswered question is enough for the short pace.
-function createAsking(connection, answers, streaming) {
+function createAsking(connection, tickets, answers, streaming) {
   let asking = null;
   let again = false;
   let againWhole = false;
@@ -73,18 +82,18 @@ function createAsking(connection, answers, streaming) {
   function refresh({ whole = false } = {}) {
     if (asking) {
       // The answer on its way may be older than what made someone ask: ask once more after it.
-      again = true;
-      againWhole = againWhole || whole;
+      [again, againWhole] = [true, againWhole || whole];
       return asking;
     }
     const since = connection.state && !whole ? `?since=${connection.state.revision}` : "";
-    const asked = answers.ticket();
+    const asked = tickets.ticket();
     asking = get(STATE + since, TIMING.stateTimeout)
       .then(state => answers.accept(state, asked), answers.failed)
       .then(() => {
         asking = null;
         plan();
-        if (!again) return null;
+        // Outdated: a change was answered meanwhile, this answer does not count.
+        if (!again && (connection.unpaired || !tickets.isOutdated(asked))) return null;
         const next = { whole: againWhole };
         again = false;
         againWhole = false;
@@ -133,6 +142,17 @@ function createStream(connection, asking, reopened) {
   return { open, close };
 }
 
+// Takes the state the frame answered a change with (`asked`: the ticket taken when it was sent).
+// Resolves once the state shown knows of the change, or once it cannot be read. An answer that
+// was on its way meanwhile may have been read before the change was made, whichever was sent
+// first: it is left out when it comes, and if it came first, the state is asked for anew.
+function adopter(connection, tickets, answers, asking) {
+  return async (state, asked) => {
+    if (answers.accept(state, asked)) tickets.outdate();
+    else if (!connection.unpaired) await asking.refresh();
+  };
+}
+
 // While the page is shown and the frame knows this browser: the stream stands and the state is
 // asked for. Otherwise nothing is asked.
 function resumer(connection, asking, stream) {
@@ -154,22 +174,23 @@ function resumer(connection, asking, stream) {
 // `answering`: the last request was answered. `streaming`: the event stream stands.
 export function createConnection(changed, answeredAgain = () => {}) {
   const connection = { state: null, stateAt: 0, offline: false, answering: false, unpaired: false, streaming: false };
+  const tickets = createTickets();
   // A stream from before may still stand although its frame went away (lost power: nothing
   // closed it) and will never tell anything again. A new one replaces it when the frame is back.
-  const answers = createAnswers(connection, { changed, back: () => stream.open(), answeredAgain });
-  const asking = createAsking(connection, answers, () => connection.streaming);
+  const answers = createAnswers(connection, tickets, { changed, back: () => stream.open(), answeredAgain });
+  const asking = createAsking(connection, tickets, answers, () => connection.streaming);
   const stream = createStream(connection, asking, answeredAgain);
   const resume = resumer(connection, asking, stream);
   return Object.assign(connection, {
     refresh: asking.refresh,
-    accept: answers.accept,
-    ticket: answers.ticket,
+    ticket: tickets.ticket,
+    adopt: adopter(connection, tickets, answers, asking),
     // The frame does not know this browser: what the page knew of it goes, the questions stop.
     // Returns false if that was so already.
     forgotten() {
       if (connection.unpaired) return false;
       Object.assign(connection, { unpaired: true, state: null, offline: false });
-      answers.outdate();
+      tickets.outdate();
       asking.unplan();
       stream.close();
       changed();

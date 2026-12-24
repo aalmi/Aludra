@@ -39,7 +39,7 @@ async function answer(app, code) {
   if (!(await confirmChange(app, code)) || !askingCountry(app)) return;
   const ticket = app.connection.ticket();
   try {
-    app.connection.accept(await post(SETTINGS, { country: code }), ticket);
+    await app.connection.adopt(await post(SETTINGS, { country: code }), ticket);
   } catch (error) {
     local.failedAt = app.state;
     throw error;

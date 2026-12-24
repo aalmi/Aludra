@@ -15,9 +15,8 @@ const pluginPath = id => `/api/v2/plugins/${encodeURIComponent(id)}`;
 function deliver({ connection, failed }, path, body, keepalive) {
   const asked = connection.ticket();
   return post(path, body, { keepalive }).then(
-    // A state asked for after the change was sent came first. It may have been read before the
-    // change was made. The change stays in view until a state asked for after its answer.
-    state => (connection.accept(state, asked) ? null : connection.refresh()),
+    // The change stays in view until the state shown knows of it.
+    state => connection.adopt(state, asked),
     error => failed(error),
   );
 }

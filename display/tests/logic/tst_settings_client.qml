@@ -90,6 +90,59 @@ Item {
             compare(told, [null]);
         }
 
+        // The question was sent after the change and read before it was made. Its answer comes last.
+        function test_a_question_answered_late_does_not_bring_back_the_old_state() {
+            told = [];
+            const client = createTemporaryObject(clientComponent, root);
+            const state = client.serviceState;
+            client.post("/api/v2/settings", {}, problem => told.push(problem));
+            const underWay = state.ticket();
+            client.answered(null, root.stateOf(6));
+            compare(told, [null]);
+            verify(!state.noteAnswer(root.stateOf(5), underWay), "may be from before the change");
+            compare(state.revision, 6);
+            verify(!state.noteAnswer(null, underWay), "unchanged since a state that is gone");
+            verify(state.noteAnswer(root.stateOf(7), state.ticket()));
+            compare(state.revision, 7);
+        }
+
+        // Two changes under way: the answer that comes second may be from before the first.
+        function test_the_second_of_two_changes_waits_for_the_next_state() {
+            told = [];
+            const client = createTemporaryObject(clientComponent, root);
+            const state = client.serviceState;
+            client.post("/api/v2/settings", {}, () => told.push("first"));
+            const first = client.answered;
+            client.post("/api/v2/settings", {}, () => told.push("second"));
+            const second = client.answered;
+            first(null, root.stateOf(7));
+            second(null, root.stateOf(6));
+            compare(told, ["first"]);
+            compare(state.revision, 7);
+            verify(state.noteAnswer(root.stateOf(7), state.sentTickets));
+            compare(told, ["first", "second"]);
+        }
+
+        // Hearing of one change sends the next: that one is newer than the state just shown.
+        function test_a_change_sent_on_being_told_is_shown_at_once() {
+            told = [];
+            const client = createTemporaryObject(clientComponent, root);
+            const state = client.serviceState;
+            client.post("/api/v2/settings", {}, () => client.post("/api/v2/settings", {}, () => told.push("next")));
+            const waiting = client.answered;
+            client.post("/api/v2/plugins/clock", {}, () => told.push("other"));
+            const other = client.answered;
+            state.noteAnswer(root.stateOf(5), state.ticket());
+            waiting(null, root.stateOf(6));
+            other(null, root.stateOf(6));
+            client.post("/api/v2/device", {}, () => told.push("later"));
+            client.answered(null, root.stateOf(7));
+            verify(told.includes("later"));
+            client.answered(null, root.stateOf(8));
+            verify(told.includes("next"), "not left out");
+            compare(state.revision, 8);
+        }
+
         function test_what_is_told_can_take_back_another() {
             const client = createTemporaryObject(clientComponent, root);
             told = [];

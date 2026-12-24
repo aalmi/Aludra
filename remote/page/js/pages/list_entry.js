@@ -108,7 +108,7 @@ function store(app, { id, spec }, entries, visit) {
     const asked = app.connection.ticket();
     const state = await post(`/api/v2/plugins/${encodeURIComponent(id)}`, { settings: { [spec.key]: entries } });
     visit.left = true;
-    app.connection.accept(state, asked);
+    await app.connection.adopt(state, asked);
   });
 }
 
