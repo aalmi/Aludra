@@ -47,8 +47,6 @@ NOBODYS_DOMAINS = re.compile(
 KEPT_AS_THEY_ARE = (
     "rootfs/usr/local/share/aludra/fonts/Inter-LICENSE.txt",
     "rootfs/usr/local/share/aludra/fonts/NotoSansArabic-LICENSE.txt",
-    "website/assets/font/Inter-LICENSE.txt",
-    "website/assets/font/NotoSansArabic-LICENSE.txt",
 )
 # Files that must never be part of the project, whatever they contain.
 FORBIDDEN_NAMES = {

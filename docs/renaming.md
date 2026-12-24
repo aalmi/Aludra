@@ -37,7 +37,7 @@ left, and a second run changes nothing.
 ## What it replaces
 
 The spellings `Aludra`, `ALUDRA` and `aludra`, also inside longer names: texts in all six
-languages, the website, the docs, units, paths such as `/srv/aludra`, `aludra.local`, scripts
+languages, the docs, units, paths such as `/srv/aludra`, `aludra.local`, scripts
 such as `aludra-backup`, variables such as `ALUDRA_TEST`, the Python package `aludra_migrate`,
 Docker images, the repository URL, NOTICE and REUSE.toml. Any other mix of capitals is left
 and reported.
@@ -91,8 +91,9 @@ for `ALUDRA` by hand. The sentences about the history of the volume in `docs/upd
   needs a migration step for them, as `migration/` did for the name before. For the boot
   entries: add the old name to `OLD_ENTRY` in `aludra-install`, so that a new installation
   removes the old entries.
-- **Manual work.** Texts in pictures and videos cannot be changed by the tool: the logo
-  (lettering, and the star Aludra it shows), screenshots in `docs/images`, pictures and videos
-  of the website. Also outside the files: the repository on GitHub, domains, the update
-  source, a legal look at NOTICE and TRADEMARKS.md, and untracked files such as an own
+- **Manual work.** Texts in pictures cannot be changed by the tool: the logo
+  (lettering, and the star Aludra it shows), screenshots in `docs/images`
+  (`docs/tools/pictures.sh` takes them again). Also outside the files: the repository on GitHub,
+  domains, the update source, a legal look at NOTICE and TRADEMARKS.md, and untracked files such
+  as an own
   `card-template/aludra-wifi.txt`, which keeps its old name until it is renamed by hand.

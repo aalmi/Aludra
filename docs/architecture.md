@@ -42,7 +42,6 @@ build/              image build: run.sh (call on your machine), build.sh (in the
 migration/          moves a device installed before the rename to Aludra
 card-template/      template of the files for the photo card
 branding/           logo and icons
-website/            the project website (built and checked, not published)
 tests/              tests of the device scripts (system/), of the image build (build/), shared helpers
                     (lib/) and checks that only read files (static/)
 docs/               these pages

@@ -164,7 +164,7 @@ def check_shellcheck(files: list[str]) -> list[str]:
 
 
 def check_eslint(files: list[str]) -> list[str]:
-    """Check the JavaScript of the page, the website, the tests and the tools with eslint."""
+    """Check the JavaScript of the page, the tests and the tools with eslint."""
     tool("node")
     if not ESLINT.exists():
         raise CheckError(f"eslint is not installed. Install it: {INSTALL['eslint']}")

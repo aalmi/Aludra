@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -61,12 +60,6 @@ class IdentityTest(unittest.TestCase):
             identity.PROJECT_URL,
             r"^https://([a-z0-9.-]+/[A-Za-z0-9._/-]+|PLACEHOLDER-PROJECT-ADDRESS\.invalid)$",
         )
-
-    def test_the_website_links_to_the_same_address(self) -> None:
-        site = json.loads((REPO / "website/src/site.json").read_text(encoding="utf-8"))
-        self.assertNotIn("github", site, "the website takes the address from the identity")
-        page = (REPO / "website/en/index.html").read_text(encoding="utf-8")
-        self.assertIn(f'href="{identity.PROJECT_URL}"', page)
 
     def test_address_of_the_project_follows_in_brackets(self) -> None:
         with mock.patch.object(identity, "PROJECT_URL", "https://example.org/frame"):

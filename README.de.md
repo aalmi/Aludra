@@ -7,7 +7,7 @@ ohne Abo.
 [English](README.md) · [Doku](docs/getting-started.md) ·
 [Sicherheit](SECURITY.md) · [Mitmachen](CONTRIBUTING.md)
 
-![Aludra quer: links ein Foto mit Ort und Datum, rechts Uhrzeit, Wetter und Nachrichten](website/assets/img/de/home-poster-1280.webp)
+![Aludra quer: links ein Foto mit Ort und Datum, rechts Uhrzeit, Wetter und Nachrichten](docs/images/de/home.webp)
 
 <sub>Aufnahme der echten Anzeige mit Beispieldaten. Kein echtes Foto, kein echter Ort, keine echte Person.</sub>
 
@@ -46,9 +46,9 @@ ohne Abo.
 
 | | | |
 |---|---|---|
-| ![Die große Ansicht des Wetters](website/assets/img/de/weather-poster-1280.webp) | ![Die große Ansicht der Nachrichten](website/assets/img/de/news-poster-1280.webp) | ![Sonne und Mond](website/assets/img/de/sky-poster-1280.webp) |
+| ![Die große Ansicht des Wetters](docs/images/de/weather.webp) | ![Die große Ansicht der Nachrichten](docs/images/de/news.webp) | ![Sonne und Mond](docs/images/de/sky.webp) |
 
-![Die Startansicht nach einem Tipp: die Bedienleiste über dem Foto und darunter das Dock, ein Symbol je Widget und am Ende das Einstellungs-Symbol](docs/images/dock.webp)
+![Die Startansicht nach einem Tipp: die Bedienleiste über dem Foto und darunter das Dock, ein Symbol je Widget und am Ende das Einstellungs-Symbol](docs/images/de/dock.webp)
 
 ## Sprachen
 
@@ -58,7 +58,7 @@ Eine Einstellung wechselt die Sprache am Tablet, auf der Handy-Seite und in jede
 spiegelt das ganze Layout. Eine Sprache hinzufügen: [docs/translations.md](docs/translations.md)
 (englisch).
 
-![Dieselbe Ansicht auf Arabisch, gespiegelt](website/assets/img/ar/home-poster-1280.webp)
+![Dieselbe Ansicht auf Arabisch, gespiegelt](docs/images/home-arabic.webp)
 
 ## Handy-Seite
 
@@ -67,7 +67,7 @@ Code oder einem QR-Code gekoppelt, den der Rahmen zeigt.
 
 | | | |
 |---|---|---|
-| ![Die Handy-Seite: die Fotos des Rahmens](website/assets/img/de/phone-photos-390.webp) | ![Die Handy-Seite: die Widgets und ihre Reihenfolge](website/assets/img/de/phone-widgets-390.webp) | ![Die Einstellungen des Rahmens mit dem QR-Code zum Koppeln](website/assets/img/de/settings-pairing-link-1280.webp) |
+| ![Die Handy-Seite: die Fotos des Rahmens](docs/images/de/phone-photos.webp) | ![Die Handy-Seite: die Widgets und ihre Reihenfolge](docs/images/de/phone-widgets.webp) | ![Die Einstellungen des Rahmens mit dem QR-Code zum Koppeln](docs/images/de/pairing.webp) |
 
 ## Getestet auf
 

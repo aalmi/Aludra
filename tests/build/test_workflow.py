@@ -1,7 +1,6 @@
-"""The workflows on GitHub: check.yml pinned, read-only, strict. pages.yml pinned.
+"""The workflows on GitHub: check.yml pinned, read-only, strict.
 
-pages.yml is the only one that writes, and only to Pages, from its deploy job, and only when started
-by hand (the project starts without a website). The shell of a step (`run:`) runs here against
+The shell of a step (`run:`) runs here against
 stand-ins. What GitHub itself reads (jobs, containers, rights, actions) can only be read as text and
 is marked as a text check.
 """
@@ -16,7 +15,6 @@ from tests.lib.checks import CheckCase
 from tests.lib.paths import REPO
 
 WORKFLOW = REPO / ".github/workflows/check.yml"
-PAGES = REPO / ".github/workflows/pages.yml"
 PINS = REPO / "build/pins.env"
 USES = re.compile(r"^\s*-?\s*uses:\s*(\S+)", re.MULTILINE)
 PINNED_ACTION = re.compile(r"^[\w.-]+/[\w.-]+@[0-9a-f]{40}$")
@@ -58,8 +56,8 @@ class WorkflowTest(CheckCase):
 
     def test_the_workflows_are_known(self) -> None:
         names = sorted(path.name for path in WORKFLOW.parent.iterdir())
-        expected = ["check.yml", "pages.yml", "release.yml", "security-updates.yml"]
-        self.check("only the four known workflows", names == expected, names)
+        expected = ["check.yml", "release.yml", "security-updates.yml"]
+        self.check("only the three known workflows", names == expected, names)
 
     def test_actions_are_pinned_by_commit(self) -> None:
         actions = USES.findall(self.text)
@@ -198,73 +196,3 @@ class WorkflowStepsTest(ScriptCase):
             and self.called("runuser") == [],
             (self.recorded(), self.output),
         )
-
-
-class PagesWorkflowTest(CheckCase):
-    """Publishes website/ only: pinned, current pages, the two rights of Pages in the deploy job."""
-
-    def setUp(self) -> None:
-        # Without the lines of comments, which may name what the workflow does not do.
-        self.text = re.sub(r"^\s*#.*\n", "", PAGES.read_text(encoding="utf-8"), flags=re.MULTILINE)
-        head, _, jobs = self.text.partition("\njobs:\n")
-        self.head = head
-        self.jobs = {
-            match.group(1): match.group(2)
-            for match in re.finditer(r"^  ([\w-]+):\n((?:    .*\n|\n)*)", jobs, re.MULTILINE)
-        }
-
-    def check(self, name: str, passed: object, detail: object = "") -> None:
-        """Every check of this workflow reads it: nothing of it runs here (no shell step)."""
-        self.check_text(name, passed, detail, why=GITHUB)
-
-    def test_actions_are_pinned_by_commit(self) -> None:
-        actions = USES.findall(self.text)
-        loose = [action for action in actions if not PINNED_ACTION.match(action)]
-        self.check("there are actions, each pinned by its commit", actions and not loose, loose)
-
-    def test_runs_only_by_hand(self) -> None:
-        # The project starts without a website: no push publishes it (tests/static/release.py,
-        # WEBSITE_PUBLISHED).
-        trigger = self.head.partition("\non:\n")[2].partition("\n\n")[0]
-        self.check("only by hand, no push", trigger == "  workflow_dispatch:", trigger)
-
-    def test_only_the_deploy_job_may_write_and_only_to_pages(self) -> None:
-        self.check("the token may only read", "\npermissions:\n  contents: read\n" in self.head)
-        self.check(
-            "two jobs, build and deploy", sorted(self.jobs) == ["build", "deploy"], self.jobs
-        )
-        build, deploy = self.jobs.get("build", ""), self.jobs.get("deploy", "")
-        self.check(
-            "the build job keeps the rights of the workflow",
-            "permissions:" not in build and "write" not in build,
-        )
-        self.check(
-            "the deploy job: pages: write and id-token: write, nothing else",
-            "    permissions:\n      pages: write\n      id-token: write\n    environment:"
-            in deploy
-            and deploy.count("write") == 2,
-        )
-        self.check("no other write in the workflow", self.text.count("write") == 2)
-        self.check("no secret", "secrets." not in self.text)
-        self.check(
-            "checkout keeps no credentials",
-            self.text.count("persist-credentials: false") == self.text.count("actions/checkout@"),
-        )
-
-    def test_publishes_current_pages_without_sources_and_tools(self) -> None:
-        build = self.jobs.get("build", "")
-        steps = [
-            "python3 website/tools/build.py --check",
-            "--exclude=/src/ --exclude=/tools/ --exclude=/README.md website/ _site/",
-            "actions/configure-pages@",
-            "actions/upload-pages-artifact@",
-        ]
-        places = [build.find(step) for step in steps]
-        self.check(
-            "pages checked, then gathered, then uploaded",
-            -1 not in places and places == sorted(places),
-            places,
-        )
-        self.check("... the gathered folder", "path: _site\n" in build)
-        self.check("deployed after the build", "needs: build" in self.jobs.get("deploy", ""))
-        self.check("one deployment at a time", "concurrency:\n  group: pages\n" in self.head)

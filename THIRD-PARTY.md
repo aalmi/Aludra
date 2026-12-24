@@ -34,7 +34,6 @@ The short version for anyone who redistributes the project:
 |---|---|---|---|
 | Font Inter 4.001 | `rootfs/usr/local/share/aludra/fonts/Inter.ttf` | SIL Open Font License 1.1 | `Inter-LICENSE.txt` beside it |
 | Font Noto Sans Arabic 2.005 (Regular, Bold) | `rootfs/usr/local/share/aludra/fonts/NotoSansArabic-*.ttf` | SIL Open Font License 1.1 | `NotoSansArabic-LICENSE.txt` beside it |
-| Inter and Noto Sans Arabic, reduced for the website | `website/assets/font/` | SIL Open Font License 1.1 | `Inter-LICENSE.txt`, `NotoSansArabic-LICENSE.txt` beside them |
 | Moon map (NASA SVS, CGI Moon Kit) | `plugins/sky/assets/moon-map.jpg` | NASA media rules | `LICENSES/LicenseRef-NASA-Media.txt`, origin in `plugins/sky/assets/SOURCE.txt` |
 | Earth maps (NASA Blue Marble, NASA Earth Observatory Black Marble 2016) | `plugins/earth/assets/earth-day.jpg`, `earth-night.jpg` | NASA media rules | `LICENSES/LicenseRef-NASA-Media.txt`, origin in `plugins/earth/assets/SOURCE.txt` |
 | Names of countries and languages (Unicode CLDR 48) | `service/frame_service/countries.json`, `language_names.json` | Unicode License v3 | `LICENSES/Unicode-3.0.txt` |

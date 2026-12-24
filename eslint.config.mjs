@@ -39,11 +39,6 @@ export default [
         rules: { "no-var": "off" },
     },
     {
-        // The project page: one classic script, loaded with defer.
-        files: ["website/assets/site.js"],
-        languageOptions: { sourceType: "script", globals: globals.browser },
-    },
-    {
         // Tests and tools run in Node.js. Some send functions into the page they drive.
         files: ["**/*.mjs"],
         languageOptions: { sourceType: "module", globals: { ...globals.node, ...globals.browser } },

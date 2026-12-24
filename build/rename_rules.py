@@ -202,7 +202,7 @@ PICTURES = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".svg", ".mp4", ".
 FOLLOW_UPS = (
     "Rename the repository on GitHub (aalmi/Aludra) before the new URL in the files works.",
     "Logo: the lettering and the star in branding/ stand for the old name, draw them anew.",
-    "Pictures and videos of the website and docs show the old name on screen: record again.",
+    "Pictures of the docs show the old name on screen: record again.",
     "NOTICE, TRADEMARKS.md and REUSE.toml are legal texts: have the new name checked.",
     "Domains, the update source and aludra.local bookmarks of users do not move by themselves.",
     "Untracked files keep the old name (an own card-template/aludra-wifi.txt with its Wi-Fi"

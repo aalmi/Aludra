@@ -77,8 +77,7 @@ class FrontDocumentsTest(unittest.TestCase):
         texts = {name: (REPO / name).read_bytes() for name in project_files()}
         for marker, home in release.PLACEHOLDERS.items():
             found = [name for name, text in texts.items() if marker.encode() in text]
-            copies = set(release.GENERATED.get(home, ()))
-            elsewhere = set(found) - {home, *copies, *release.NAMING_THE_MARKERS}
+            elsewhere = set(found) - {home, *release.NAMING_THE_MARKERS}
             self.assertEqual(sorted(elsewhere), [], marker)
 
 
@@ -117,23 +116,12 @@ class ReleaseCheckTest(unittest.TestCase):
     def test_every_open_placeholder_of_the_project_is_reported(self) -> None:
         files = project_files()
         reported = {m.split(":")[0] for m in release.check_release(files) if "placeholder" in m}
-        required = release.required_placeholders()
         holding = {
             name
             for name in set(files) - set(release.NAMING_THE_MARKERS)
-            if any(marker.encode() in (REPO / name).read_bytes() for marker in required)
+            if any(marker.encode() in (REPO / name).read_bytes() for marker in release.PLACEHOLDERS)
         }
         self.assertEqual(reported, holding)
-
-    def test_the_legal_notice_of_the_website_counts_only_once_it_is_published(self) -> None:
-        texts = {release.SITE: b'"name": "PLACEHOLDER-IMPRINT-NAME"'}
-        unpublished = release.required_placeholders(website_published=False)
-        published = release.required_placeholders(website_published=True)
-        self.assertEqual(release.open_placeholders(texts, unpublished), [])
-        self.assertEqual(len(release.open_placeholders(texts, published)), 1)
-        self.assertEqual(sorted(published), sorted(release.PLACEHOLDERS))
-        self.assertIn("PLACEHOLDER-LICENSOR-NAME", unpublished)
-        self.assertIn("PLACEHOLDER-PROJECT-ADDRESS", unpublished)
 
     def test_filled_values_pass(self) -> None:
         address = "https://example.org/aludra"
