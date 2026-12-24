@@ -1,14 +1,12 @@
 # Changelog
 
-Every release gets an entry here: the version as `year.month.number`, what changes for users, what
-was checked on the device (with date, device and commit) and what is known to be open.
+Every release gets an entry here: the version, what changes for users, what was checked on the
+device (with date, device and commit) and what is known to be open.
 
-## Unreleased
+## 0.1.0 Beta 2
 
-Nothing has been released yet. Until then the state is described in [`README.md`](README.md) and
-[`docs/updates.md`](docs/updates.md). What follows is what has been added since the first
-description and has not been on the device yet: it is covered by the tests and by reference
-pictures of the tablet and the phone page, and the check on the device is still to be done.
+New since Beta 1. It is covered by the tests and by reference pictures of the tablet and the phone
+page. The check on the device is still to be done.
 
 ### Photos on the whole screen
 
@@ -28,6 +26,24 @@ pictures of the tablet and the phone page, and the check on the device is still 
 - The address of a calendar is a secret. It is stored apart from the other settings and never shown
   again, neither on the tablet nor on the phone page.
 - Not tried with a real calendar on the device yet.
+
+### Settings
+
+- A setting just changed no longer jumps back to its old value for a moment, neither on the tablet
+  nor on the phone page.
+- An address in a list, for example an own feed, that is too long to be stored is refused with a
+  notice. Before, it was left out silently.
+
+### Updates
+
+- Security updates are built from the code of the last release, so new features reach a frame with
+  a release only.
+
+## 0.1.0 Beta 1
+
+The state is described in [`README.md`](README.md) and [`docs/updates.md`](docs/updates.md). What
+follows is what was added since the first description. "Open" at the end says what was checked on
+the device.
 
 ### Country and availability
 
