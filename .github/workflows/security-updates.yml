@@ -4,7 +4,8 @@
 # Runs once daily on main (never on pull requests):
 #   1. assess (read-only): compares the last released packages.txt against Debian trixie-security,
 #      checks the 7-day cadence (critical/exploited fixes go immediately) and checks whether a
-#      security update on beta is due for automatic promotion to stable after 3 days.
+#      security update on beta is due for automatic promotion to stable after 3 days. One of a
+#      release that is not on stable yet waits for the publisher (release.yml, action=promote).
 #   2. refresh-and-promote (contents: write, no signing key): extends the 30-day expires date on
 #      stable.json and beta.json and promotes eligible security updates to stable.
 #   3. verify-security (read-only): checks out the branch `released` (the code of the last release,
@@ -296,7 +297,7 @@ jobs:
           if [ "$PUBLISHED" = "success" ]; then
             gh issue create \
               --title "Security update ${VERSION} published to beta" \
-              --body "Automatic Debian security update ${VERSION} (${REASON}) was checked, signed and published to beta. It moves to stable by itself after 3 days. To stop it, run the workflow security-updates with action=stop. Run: ${RUN_URL}"
+              --body "Automatic Debian security update ${VERSION} (${REASON}) was checked, signed and published to beta. If stable holds the same release, it moves there by itself after 3 days. Otherwise it stays on beta until you run the workflow release with action=promote and version ${VERSION}, and stable gets no security updates until then. To stop it, run the workflow security-updates with action=stop. Run: ${RUN_URL}"
           elif [ "$PROMOTED" = "true" ] && [ "$PUBLISHED" != "failure" ]; then
             gh issue create \
               --title "Security update moved to stable" \

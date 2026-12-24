@@ -151,6 +151,10 @@ Two workflows publish updates as GitHub releases and maintain the channel files.
   of `main`, and changes only the Debian snapshot. It runs in the environment
   `release-security`. The update goes to beta and moves to stable by itself after three days
   unless stopped with `action=stop`. The same run renews `expires` of both channels (30 days).
+  While beta holds a newer release than stable, its security updates stay on beta until the
+  publisher promotes them with `action=promote` of `release.yml`. Stable gets no security updates
+  during that time, so promote such a beta soon. If you stop it, `released` has to go back as
+  well (see below).
 
 The branch `released` holds the code of the last release and the repairs its build needs, so new
 features on `main` reach a device with a release only. The publisher keeps it up to date:

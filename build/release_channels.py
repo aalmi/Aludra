@@ -2,9 +2,9 @@
 """Channel pointers, promotion, expiry refresh and release notes of the release.
 
 Manages the JSON files devices read in update/check.py (`beta.json`, `stable.json`), plus
-`channel-state.json` (which remembers when a security update entered Beta so the daily workflow
-can promote it to Stabil after three days, and when the last security build ran so ordinary
-Debian security fixes are bundled at most once a week).
+`channel-state.json` (which remembers when a security update entered Beta so the daily workflow can
+promote it to Stabil after three days when Stabil holds the same release, and when the last
+security build ran so ordinary Debian security fixes are bundled at most once a week).
 
 Usage:
     build/release_channels.py tag-version <tag-or-version> [--github-output <file>]
@@ -40,6 +40,8 @@ DAY_SECONDS = 86400
 # Git tags cannot contain `~`: map `-beta<n>`, `-rc<n>`, `-alpha<n>` to `~beta<n>` etc.
 PRERELEASE_TAG = re.compile(r"-(alpha|beta|rc)([0-9][0-9A-Za-z.]*)$")
 STATE_FILE = "channel-state.json"
+# What a security update adds to the version of the release it continues.
+SEC_SUFFIX_RE = re.compile(r"-sec\d+(?:\.\d+)?$")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -177,9 +179,17 @@ def write_beta(channels_dir: Path, offer: BetaOffer, *, now: float | None = None
     return pointer
 
 
-def _auto_security_reason(state: dict[str, Any], version: str, now: float) -> str:
+def release_of(version: str) -> str:
+    """Return the version of the release a security update continues, or the version itself."""
+    return SEC_SUFFIX_RE.sub("", version)
+
+
+def _auto_security_reason(state: dict[str, Any], version: str, stable: str, now: float) -> str:
     if not state.get("beta_security") or state.get("beta_version") != version:
         return "not_auto_security"
+    # The update of a release that is on Beta only would bring its new features to Stabil too.
+    if release_of(version) != release_of(stable):
+        return "release_not_on_stable"
     if state.get("stopped_version") == version:
         return "stopped"
     published = state.get("beta_published_at")
@@ -196,11 +206,12 @@ def promote_due(
     if not beta:
         return False, "no_beta", {}
     version = str(beta.get("version", ""))
-    if read_json(channels_dir / "stable.json").get("version") == version:
+    stable = str(read_json(channels_dir / "stable.json").get("version", ""))
+    if stable == version:
         return False, "already_stable", beta
     if not auto_security:
         return True, "manual", beta
-    reason = _auto_security_reason(read_json(channels_dir / STATE_FILE), version, now)
+    reason = _auto_security_reason(read_json(channels_dir / STATE_FILE), version, stable, now)
     return reason == "auto_security_due", reason, beta
 
 
