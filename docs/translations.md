@@ -59,9 +59,6 @@ A new language needs no code. It is one entry in a list and one file per part.
    the service hands them out, from the data of Unicode CLDR, for the page "Country and region",
    the question for the country and the language of an own news feed. Run `node build/cldr-names.mjs`
    again. It rewrites `service/frame_service/countries.json` and `language_names.json`.
-5. For the website add `website/src/text/<lang>.json` and the code under `languages` in
-   `website/src/site.json`. A right to left language sets `"dir": "rtl"` there. See
-   `website/README.md`.
 
 Two things can need a little more:
 

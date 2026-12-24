@@ -8,7 +8,7 @@ The project is called **Aludra**, after the star η Canis Majoris: a picture fra
   where the star is.
 - `logo-tile.svg`: the logo in white on a black tile, for home-screen and app icons.
 - `logo-tile-180.png`: that tile at 180 × 180, the icon an iPhone puts on its home screen. Drawn by
-  `start_logo.py --tile`. `remote/page/apple-touch-icon.png` and `website/assets/img/apple-touch-icon.png` are copies.
+  `start_logo.py --tile`. `remote/page/apple-touch-icon.png` is a copy.
 - `logo-boot.svg`: reference for the boot screen: white on black, the four corners draw themselves, the star
   appears, then the bar fills. On the device logo and bar stand from the first moment and the bar fills with
   the start (drawing the corners would make the logo that is already there vanish first).
@@ -23,14 +23,12 @@ After a change of the logo:
 python3 branding/start_logo.py display/qml/app
 python3 branding/start_logo.py --tile branding/logo-tile-180.png
 cp branding/logo-tile-180.png remote/page/apple-touch-icon.png
-cp branding/logo-tile-180.png website/assets/img/apple-touch-icon.png
 ```
 
-The same outline stands in `remote/page/icon.svg` and `website/assets/img/icon.svg` (the tile with round
-corners, the icon of a browser tab) and in the header and footer of the website (`website/src/`; after a change
-run `python3 website/tools/build.py`). `tests/build/test_start_logo.py` checks that every copy is the logo of
-`logo.svg`. The one deliberate exception: these tab icons and the website mark (26 pixels) have the same shape
-with stroke 3.0 instead of 1.4, because 1.4 units is under half a pixel at that size.
+The same outline stands in `remote/page/icon.svg` (the tile with round corners, the icon of a browser tab).
+`tests/build/test_start_logo.py` checks that every copy is the logo of `logo.svg`. The one deliberate
+exception: the tab icon has the same shape with stroke 3.0 instead of 1.4, because 1.4 units is under half a
+pixel at that size.
 
 Geometry (96 × 96 grid): lines only, `fill="none"`, `stroke="currentColor"`, stroke width 1.4, round caps and
 round joins, for everything. The frame is four corners with a radius of 4: each is an arm of 6.6, a quarter

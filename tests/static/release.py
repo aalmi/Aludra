@@ -1,15 +1,10 @@
 """The values that are filled in only when the project is published, and the check for them.
 
 Until then each value is a placeholder that stands in exactly one file, its home
-(service/tests/test_publication.py makes sure of it). Files generated from a home carry the
-placeholder too: the pages of the website take the address of the project from
-`frame_kit/identity.py`, and name, address and e-mail of their legal notice and privacy notice
-from `website/src/site.json` (website/tools/build.py, service/tests/test_website.py keeps them
-fresh).
+(service/tests/test_publication.py makes sure of it).
 
 `./check --release` runs `check_release`. It fails as long as a placeholder is open, so that
-nothing is published with one (those of the legal notice only once the website is published, see
-`WEBSITE_PUBLISHED`), as long as the working notes are still there or a file points
+nothing is published with one, as long as the working notes are still there or a file points
 into them, names a decision by its number or a document that is not in the tree, or names a
 stage of the plan in the notes ("Phase 3", "Welle 2", "project plan"), and unless the repository
 is the fresh one of `build/publish-tree.sh` (tests/static/history.py).
@@ -26,35 +21,10 @@ from tests.static.history import history_problems
 
 IDENTITY = "service/frame_service/kit/frame_kit/identity.py"
 NOTICE = "NOTICE"
-SITE = "website/src/site.json"
 # Marker -> its home, the one file where the value is set.
 PLACEHOLDERS = {
     "PLACEHOLDER-LICENSOR-NAME": NOTICE,
     "PLACEHOLDER-PROJECT-ADDRESS": IDENTITY,
-    "PLACEHOLDER-IMPRINT-NAME": SITE,
-    "PLACEHOLDER-IMPRINT-ADDRESS": SITE,
-    "PLACEHOLDER-IMPRINT-EMAIL": SITE,
-}
-# The project starts without a website: .github/workflows/pages.yml runs only by hand, and the
-# legal notice and privacy notice of the website are filled in only together with it. Until then
-# the markers of website/src/site.json do not keep the project from being published. The one switch:
-# set it to True when the website is to be published (and add the push trigger of pages.yml again).
-WEBSITE_PUBLISHED = False
-WEBSITE_PLACEHOLDERS = frozenset(marker for marker, home in PLACEHOLDERS.items() if home == SITE)
-# The languages of the website (website/src/site.json, `languages`).
-LANGUAGES = ("de", "en", "es", "it", "fr", "ar")
-LEGAL_PAGES = tuple(
-    f"website/{lang}/{page}.html" for lang in LANGUAGES for page in ("imprint", "privacy")
-)
-# Home -> the files website/tools/build.py writes from it, which carry its placeholders too.
-GENERATED = {
-    IDENTITY: (
-        "website/index.html",
-        "website/404.html",
-        *(f"website/{lang}/index.html" for lang in LANGUAGES),
-        *LEGAL_PAGES,
-    ),
-    SITE: LEGAL_PAGES,
 }
 # Files that name the markers to look for them.
 NAMING_THE_MARKERS = (
@@ -85,7 +55,6 @@ NAMING_OLD_DOCUMENTS = (
     *NAMING_FOR_THEIR_CHECKS,
     "tests/build/test_publish_tree.py",
     "rootfs/usr/local/share/aludra/fonts/Inter-LICENSE.txt",
-    "website/assets/font/Inter-LICENSE.txt",
 )
 # Words that point into the plan in the notes: its stages, its waves of plugins and its name
 # ("Fahrplan" is left out: it is an ordinary word in the news of a test).
@@ -111,23 +80,13 @@ def project_url(root: Path = REPO) -> str:
     return str(module.PROJECT_URL)
 
 
-def required_placeholders(website_published: bool = WEBSITE_PUBLISHED) -> list[str]:
-    """Return the markers that keep the project from being published.
-
-    Those of the legal notice of the website only while the website is published.
-    """
-    return [
-        marker for marker in PLACEHOLDERS if website_published or marker not in WEBSITE_PLACEHOLDERS
-    ]
-
-
-def open_placeholders(texts: dict[str, bytes], markers: list[str] | None = None) -> list[str]:
-    """Return a message for every file that still holds one of the markers (the required ones)."""
+def open_placeholders(texts: dict[str, bytes]) -> list[str]:
+    """Return a message for every file that still holds one of the markers."""
     return [
         f"{name}: {marker} is still a placeholder (its home is {PLACEHOLDERS[marker]})"
         for name, text in sorted(texts.items())
         if name not in NAMING_THE_MARKERS
-        for marker in (required_placeholders() if markers is None else markers)
+        for marker in PLACEHOLDERS
         if marker.encode() in text
     ]
 

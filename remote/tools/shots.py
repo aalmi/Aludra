@@ -12,8 +12,8 @@ temporary directory) it leaves for every view the picture (`phone-remote-<name>.
 picture of the same name: reference, new picture and the points that differ side by side.
 Nothing is fetched from the internet. Besides: the main view, "Allgemein", the widgets and the
 photos in every other language, Arabic right to left, `<format>-list-en.png`,
-`<format>-general-ar.png` and so on (the website takes its pictures of the phone page from
-these, website/tools/images.py).
+`<format>-general-ar.png` and so on (the READMEs take their pictures of the phone page from
+these, docs/tools/pictures.py).
 
 This tool never writes into the folder of reference pictures. Needs what the browser tests
 need (tests/README.md).

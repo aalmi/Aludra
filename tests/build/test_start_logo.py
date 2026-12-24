@@ -12,11 +12,10 @@ from tests.lib.temp import temp_dir
 
 DRAWER = REPO / "branding/start_logo.py"
 # The tile, and its copies: the icon an iPhone puts on its home screen for the page of the
-# frame and for the website.
+# frame.
 TILES = (
     "branding/logo-tile-180.png",
     "remote/page/apple-touch-icon.png",
-    "website/assets/img/apple-touch-icon.png",
 )
 CORNERS = (
     "M12 33.2V26.6a4 4 0 0 1 4 -4H22.6M73.4 22.6H80a4 4 0 0 1 4 4V33.2"
@@ -27,13 +26,9 @@ STAR = (
     "L48.0 67.6L45.9 53.0L36.6 59.4L43.0 50.1L28.4 48.0L43.0 45.9L36.6 36.6L45.9 43.0Z"
 )
 # The icon of a browser tab is 16 to 32 pixels: the same shape with a heavier stroke. The one
-# deliberate exception, besides the header and footer of the website (26 pixels).
+# deliberate exception.
 HEAVY = {
     "remote/page/icon.svg",
-    "website/assets/img/icon.svg",
-    "website/src/parts/header.html",
-    "website/src/parts/footer.html",
-    "website/src/legal.html",
 }
 PICTURES = REPO / "display/qml/app"
 
@@ -65,10 +60,6 @@ class StartLogoTest(CheckCase):
         for name in (
             "branding/logo-tile.svg",
             "remote/page/icon.svg",
-            "website/assets/img/icon.svg",
-            "website/src/parts/header.html",
-            "website/src/parts/footer.html",
-            "website/src/legal.html",
         ):
             text = (REPO / name).read_text(encoding="utf-8")
             width = "3.0" if name in HEAVY else "1.4"

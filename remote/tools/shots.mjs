@@ -135,7 +135,7 @@ async function shoot(kind, format, differ) {
     }
     await page.load("general");
     await take(page, differ, format, `general-${language}`);
-    // The two views the website shows of the phone page (website/tools/images.py).
+    // The two views the READMEs show of the phone page (docs/tools/pictures.py).
     await page.load("widgets");
     await take(page, differ, format, `widgets-${language}`);
     await page.load("widgets/p:news/links");

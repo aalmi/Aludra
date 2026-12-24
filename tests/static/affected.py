@@ -39,7 +39,6 @@ RULES: tuple[tuple[str, frozenset[str]], ...] = (
     # the card file names (docs/getting-started.md, card-template/README.md).
     ("*.md", frozenset({"unit", "system"})),
     ("docs/*", frozenset({"unit", "system"})),
-    ("website/*", frozenset({"unit", "build"})),
     ("migration/*", frozenset({"system", "build"})),
     # The page goes onto the device (build, migration bundle) and is served by the service.
     ("remote/page/*", frozenset({"unit", "system", "build", "remote"})),

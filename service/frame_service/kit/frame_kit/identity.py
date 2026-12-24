@@ -13,8 +13,8 @@ PROJECT = "Aludra"
 # Scheme year.month.number.
 VERSION = "2026.11.0"
 # The address of the project (docs/data-sources.md): the contact of the project, never
-# of the person who owns a frame. This is its one place. The website takes it from here
-# (website/tools/build.py) and NOTICE names it. A copy without an address of its own sets a
+# of the person who owns a frame. This is its one place, and
+# NOTICE names it. A copy without an address of its own sets a
 # placeholder that cannot be mistaken for a real one (`.invalid`, RFC 2606), and
 # `./check --release` fails while it is (tests/static/release.py).
 PROJECT_URL = "https://github.com/aalmi/Aludra"
