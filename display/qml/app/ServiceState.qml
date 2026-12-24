@@ -97,10 +97,10 @@ Item {
     // was sent). An answer to a question sent earlier and still under way is older and is left
     // out when it comes. If a state asked for later is shown already, this answer is left out,
     // and the state is asked for once more: the one shown may have been read before the change
-    // was made (each request may take its own connection).
-    function adopt(object: var, asked: int) {
-        if (!noteAnswer(object, asked))
-            refresh();
+    // was made (each request may take its own connection). Returns the ticket from which on
+    // (`shownTicket`) the state shown knows of the change.
+    function adopt(object: var, asked: int): int {
+        return noteAnswer(object, asked) ? asked : refresh();
     }
 
     // Asks for the state now. If a question is under way, right after its answer (that answer may

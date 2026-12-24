@@ -274,6 +274,27 @@ Harness {
             tryVerify(() => harness.serviceState.device.rotation === 0);
         }
 
+        // A regular question was sent after the change and answered before it, unchanged.
+        function test_a_change_does_not_jump_back_when_a_question_overtakes_it() {
+            openAt({}, "display");
+            const row = part("rotation");
+            scrollTo(row);
+            const seen = [];
+            const note = () => seen.push(row.value);
+            row.valueChanged.connect(note);
+            mouseClick(row);
+            const state = harness.serviceState;
+            verify(state.noteAnswer(null, state.ticket()));
+            tryVerify(() => state.device.rotation === 90);
+            tryVerify(() => Object.keys(page.edits.core).length === 0);
+            row.valueChanged.disconnect(note);
+            compare(seen, ["90°"], "the old value does not come back in between");
+            harness.actions.post("/api/v2/settings", {
+                "rotation": 0
+            });
+            tryVerify(() => state.device.rotation === 0);
+        }
+
         function test_general_page_shows_the_device() {
             openAt({}, "general");
             compare(rowValue("Adresse im WLAN"), "http://192.168.0.42");
