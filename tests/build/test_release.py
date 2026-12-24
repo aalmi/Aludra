@@ -93,6 +93,37 @@ class ChannelLogicTest(CheckCase):
         after = release_channels.promote(channels, auto_security=True, now=BASE_NOW + 15 * DAY)
         self.check("stopped version is not promoted", not after["promoted"])
 
+    def test_security_update_of_a_beta_release_waits_for_the_publisher(self) -> None:
+        channels = temp_dir(self) / "channels"
+
+        def beta(version: str, *, security: bool = False) -> None:
+            url = f"https://example.invalid/{version}.raucb"
+            offer = BetaOffer(version, url, security=security)
+            release_channels.write_beta(channels, offer, now=BASE_NOW)
+
+        def later() -> dict[str, object]:
+            return release_channels.promote(channels, auto_security=True, now=BASE_NOW + 9 * DAY)
+
+        beta("1.3~beta1-sec20261130", security=True)
+        self.check("nothing on stable yet: it waits", later()["reason"] == "release_not_on_stable")
+        beta("1.3")
+        release_channels.promote(channels, now=BASE_NOW)
+        beta("1.4~beta1")
+        beta("1.4~beta1-sec20261201", security=True)
+        waiting = later()
+        stable = json.loads((channels / "stable.json").read_text())["version"]
+        self.check(
+            "a release that is on beta only does not reach stable with its security update",
+            waiting["reason"] == "release_not_on_stable" and stable == "1.3",
+            (waiting, stable),
+        )
+        release_channels.promote(channels, now=BASE_NOW)
+        beta("1.4~beta1-sec20261208.2", security=True)
+        self.check("once the publisher promoted it, the next one does", later()["promoted"])
+        beta("1.4", security=False)
+        beta("1.4-sec20261215", security=True)
+        self.check("the final version is another release", not later()["promoted"])
+
     def test_release_notes_include_licences_and_developer_option(self) -> None:
         text = release_channels.release_notes("1.3", "v1.3", "example/aludra", security=False)
         required = (

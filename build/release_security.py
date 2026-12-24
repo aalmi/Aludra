@@ -49,7 +49,6 @@ SECURITY_INDEX_URLS = (
 )
 TRACKER_URL = "https://security-tracker.debian.org/tracker/data/json"
 SNAPSHOT_RE = re.compile(r"^\d{8}T\d{6}Z$")
-SEC_SUFFIX_RE = re.compile(r"-sec\d+(?:\.\d+)?$")
 URGENT_LEVELS = frozenset({"high", "critical", "urgent"})
 
 
@@ -214,7 +213,7 @@ def next_security_version(channels_dir: Path, now: float) -> str:
     beta = release_channels.read_json(channels_dir / "beta.json")
     stable = release_channels.read_json(channels_dir / "stable.json")
     current = versions.highest(str(stable.get("version", "")), str(beta.get("version", "")))
-    base = SEC_SUFFIX_RE.sub("", current) if current else "1.0"
+    base = release_channels.release_of(current) if current else "1.0"
     stamp = datetime.datetime.fromtimestamp(int(now), tz=datetime.timezone.utc).strftime("%Y%m%d")
     candidate = f"{base}-sec{stamp}"
     suffix = 2
