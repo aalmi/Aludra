@@ -70,7 +70,7 @@ Harness {
             compare(part("hint").text, "Den Code mit der Kamera eines Handys scannen, das im selben WLAN ist. Das Handy öffnet die Seite von Aludra und ist ohne weitere Eingabe gekoppelt. Der Code gilt fünf Minuten und für ein Gerät.");
             compare(part("status").text, "");
             verify(!hasPart("again"));
-            tryCompare(harness.serviceState.pairing, "link", true, 20000);
+            tryVerify(() => harness.serviceState.pairing.link === true, 20000);
         }
 
         function test_leaving_the_page_ends_the_link() {
@@ -99,7 +99,7 @@ Harness {
             // The display has taken over from the service that the link is open. Only then does the
             // state below read as a link that ended. The state arrives with the next sync, which
             // a busy machine delays by more than the 5 s of the default.
-            tryCompare(harness.serviceState.pairing, "link", true, 20000);
+            tryVerify(() => harness.serviceState.pairing.link === true, 20000);
             // As the service after a phone has sent the token: no link, one device more.
             start({
                 "state": onePaired
