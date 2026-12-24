@@ -59,6 +59,12 @@ Harness {
             fuzzyCompare(beside.zoom.zoom, leavingAt, 0.0001, "nor the one that goes");
         }
 
+        // Waits for the last step of the movement: `tryCompare` takes 0.99999 for 1 already, and what
+        // hangs on it is then not yet in its place.
+        function spreadEnds(wanted: real) {
+            tryVerify(() => stage.spread === wanted);
+        }
+
         function begin(slideshow: var) {
             start({
                 "state": {
@@ -67,7 +73,7 @@ Harness {
                     }, slideshow)
                 }
             });
-            tryCompare(stage, "spread", stage.fullscreen ? 1 : 0);
+            spreadEnds(stage.fullscreen ? 1 : 0);
             if (slideshow.photos !== undefined)
                 tryCompare(stage.slideshow, "count", slideshow.photos.count);
             tryVerify(() => photos.front.ready && photos.pending < 0 && photos.front.opacity === 1);
@@ -118,15 +124,14 @@ Harness {
             stage.open("weather");
             tryVerify(() => stage.detail.settled);
             compare(box(stage.detail), usual);
-            tryCompare(stage, "spread", 0);
+            spreadEnds(0);
             verify(stage.bar.visible && stage.bar.enabled);
             compare(stage.bar.opacity, 1);
             verify(!photos.visible && !stage.photoClock.visible);
             compare(photos.width, width, "the photo keeps its size, it is not read anew");
             stage.close();
-            tryCompare(stage, "spread", 1);
-            // `compare` takes 0.99999 for 1 already: the bar goes with the last step.
-            tryVerify(() => !stage.bar.visible && photos.visible && stage.photoClock.visible);
+            spreadEnds(1);
+            verify(!stage.bar.visible && photos.visible && stage.photoClock.visible);
         }
 
         function test_button_leads_in_and_out() {
@@ -138,7 +143,7 @@ Harness {
                 tryCompare(stage.controlBar, "opacity", 1);
                 mouseClick(findChild(stage.controlBar, "fullscreenButton"));
                 tryCompare(stage, "fullscreen", wanted);
-                tryCompare(stage, "spread", wanted ? 1 : 0);
+                spreadEnds(wanted ? 1 : 0);
                 compare(stage.bar.visible, !wanted);
             }
         }
@@ -192,7 +197,7 @@ Harness {
                     }
                 }
             });
-            tryCompare(stage, "spread", 1);
+            spreadEnds(1);
             tryVerify(() => Math.abs(box(stage.photoClock).x - Style.photoClockInsetSide) < 0.5);
         }
 
