@@ -43,6 +43,7 @@ SERVICE_UNIT = "aludra.service"
 JOURNAL_NAME = "aludra-displa"  # the program name as the journal keeps it (15 characters)
 DROPIN = Path("/run/systemd/system") / f"{DISPLAY_UNIT}.d" / "zz-measure-views.conf"
 CPU_FREQ = "/sys/devices/system/cpu/cpu{}/cpufreq/scaling_cur_freq"
+TOKEN = Path("/run/aludra/display-token")  # with it the service takes a request for the display's
 GPU = Path("/sys/class/drm/card0")
 GPU_FREQ = (GPU / "gt_act_freq_mhz", GPU / "gt_cur_freq_mhz")
 THERMAL = Path("/sys/class/thermal")
@@ -94,8 +95,11 @@ class Window:
 def request(service: str, method: str, path: str, body: Any = None) -> Any:
     """Ask the service on this device and return the answer as JSON."""
     data = None if body is None else json.dumps(body).encode()
+    headers = {"Content-Type": "application/json"}
+    if TOKEN.is_file():
+        headers["Authorization"] = f"Bearer {TOKEN.read_text(encoding='ascii').strip()}"
     call = urllib.request.Request(  # noqa: S310 (the address is the service on this device)
-        service + path, data=data, method=method, headers={"Content-Type": "application/json"}
+        service + path, data=data, method=method, headers=headers
     )
     with urllib.request.urlopen(call, timeout=TIMEOUT_S) as answer:  # noqa: S310 (as above)
         return json.load(answer)
