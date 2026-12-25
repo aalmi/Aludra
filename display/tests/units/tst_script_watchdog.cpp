@@ -181,6 +181,45 @@ private slots:
         QVERIFY(root->property("after").toInt() >= 1);
     }
 
+    // An abort can crash the display: who is at fault has to be on record for the next one.
+    void whoIsAbortedIsOnRecordForTheNextDisplay()
+    {
+        QTemporaryDir directory;
+        const QString path = directory.filePath(u"aborts"_s);
+        const QString part = u"/plugins/a b/one"_s;
+        const QByteArray body = "if (root.watchdog.recorded().length === 0) "_ba
+            + "root.watchdog.runAs(\""_ba + QUrl::fromLocalFile(part + u'/').toEncoded()
+            + "\", () => { "_ba + endless + " }); else { "_ba + endless + " }"_ba;
+        {
+            QQmlEngine engine;
+            const std::unique_ptr<QObject> root = create(engine, body);
+            QVERIFY(root != nullptr);
+            watchdogOf(root.get())->setRecordFile(path);
+            QSignalSpy aborted(watchdogOf(root.get()), &frame::ScriptWatchdog::interrupted);
+            runUntil(engine, watchdogOf(root.get()), [&] { return aborted.count() >= 2; },
+                     patienceMs);
+            QVERIFY(aborted.count() >= 2);
+        }
+        frame::ScriptWatchdog next;
+        QVERIFY(next.recorded().isEmpty());
+        next.setRecordFile(path);
+        const QVariantList found = next.recorded();
+        QVERIFY(found.size() >= 2);
+        // On behalf of a plugin, and then in the timer of the part itself.
+        QCOMPARE(QUrl(found.at(0).toMap().value(u"file"_s).toString()).toLocalFile(), part + u'/');
+        QCOMPARE(found.at(1).toMap().value(u"file"_s).toString(), partFile.toString());
+        const double ago = found.at(0).toMap().value(u"agoMs"_s).toDouble();
+        QVERIFY2(ago >= 0 && ago < 2 * patienceMs, qPrintable(QString::number(ago)));
+        next.forget(u"/plugins/a"_s);
+        QCOMPARE(next.recorded().size(), found.size());
+        next.forget(part);
+        QCOMPARE(next.recorded().size(), found.size() - 1);
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::Append) && file.write("no line\n\n7\nx file:///y\n") > 0);
+        file.close();
+        QCOMPARE(next.recorded().size(), found.size() - 1);
+    }
+
     // A building block of the frame (as `Pace`: a timer inside, a signal out) used by a part: the
     // timer is declared in the block's file, the endless handler in the part's.
     void loopDrivenByABuildingBlockIsNamedAfterItsUser()

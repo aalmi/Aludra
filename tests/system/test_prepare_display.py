@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import re
+
+from tests.lib.paths import REPO
 from tests.system.shell_case import ShellCase
 
 PLAIN_RULE = (
@@ -22,6 +25,8 @@ class PrepareScriptTest(ShellCase):
         super().setUp()
         self.executable("bin/udevadm", "#!/bin/sh\n" + self.log)
         self.executable("bin/sleep", "#!/bin/sh\n" + self.log)
+        self.owned = self.root / "owned"
+        self.executable("bin/chown", f'#!/bin/sh\necho "$@" >> "{self.owned}"\n')
         self.script = self.device_script("aludra-prepare-display", **{"/dev/dri": "dev/dri"})
         self.rules = self.root / "run/udev/rules.d"
 
@@ -52,6 +57,24 @@ class PrepareScriptTest(ShellCase):
             "udev reads the rule and applies it; no waiting with a screen there",
             self.recorded() == UDEV_CALLS,
             self.recorded(),
+        )
+
+    def test_a_place_that_outlives_the_display(self) -> None:
+        self.screen("connected")
+        aborts = self.root / "run/aludra-display-aborts"
+        self.run_script(self.script)
+        self.check("made for the display alone", aborts.stat().st_mode & 0o777 == 0o700)
+        owner = self.owned.read_text().split()
+        self.check("and given to it", owner == ["aludra:aludra", str(aborts)], owner)
+        (aborts / "aborts").write_text("1 file:///plugin/Card.qml\n")
+        self.run_script(self.script)
+        self.check("the next start leaves what is in it", (aborts / "aborts").is_file())
+        unit = (REPO / "rootfs/etc/systemd/system/aludra-display.service").read_text()
+        named = re.search(r"^Environment=ALUDRA_ABORTS_FILE=(\S+)$", unit, re.MULTILINE)
+        self.check(
+            "the unit names a file in it",
+            named is not None and named[1] == "/run/aludra-display-aborts/aborts",
+            named,
         )
 
     def test_waits_for_the_screen_but_not_for_ever(self) -> None:

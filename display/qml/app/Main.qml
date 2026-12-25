@@ -18,6 +18,8 @@ Window {
     // that stood on the screen before the display, and how long a start takes.
     property int startTurn: 0
     property int startExpectedMs: 20000
+    // Set by the start program (ALUDRA_ABORTS_FILE): where the watchdog writes down its aborts.
+    property string abortsFile: ""
     readonly property bool windowed: windowedWidth > 0 && windowedHeight > 0
     // The rest of the display once it is built. Null until then. Not typed: naming its type here
     // would compile it before the first frame.
@@ -40,6 +42,7 @@ Window {
         loader.setSource("App.qml", {
             "service": window.service,
             "startTurn": window.startTurn,
+            "abortsFile": window.abortsFile,
             "pixelScale": Qt.binding(() => window.pixelScale)
         });
     }

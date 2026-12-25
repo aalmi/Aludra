@@ -9,7 +9,12 @@
 #    otherwise stay black until its first frame. Its turn and the expected length of the start
 #    go to the display (EnvironmentFile of its unit), whose first frame is then the same
 #    picture. A failure here costs the logo, not the start.
+# 4. Gives the display a place in memory for what its watchdog aborted (ALUDRA_ABORTS_FILE). Not
+#    its runtime directory: systemd empties that after every crash.
 RULES=/run/udev/rules.d
+ABORTS=/run/aludra-display-aborts
+
+mkdir -p "$ABORTS" && chown aludra:aludra "$ABORTS" && chmod 700 "$ABORTS"
 
 mkdir -p "$RULES"
 rm -f "$RULES"/91-aludra-*

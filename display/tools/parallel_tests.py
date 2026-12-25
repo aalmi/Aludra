@@ -1,9 +1,10 @@
 """Runs the test files of the display side by side. Called by display/tools/check.sh.
 
-Every test file is a job: a process of the test program (or the stop check) with a service of
-its own (isolated.sh) in a network namespace of its own, so each job has its service on the port
-the tests know (18042) and no job meets the state of another. Where no namespace can be made
-(Linux without the right to, see container.sh --networks), the jobs run one after the other.
+Every test file is a job: a process of the test program (or a check of the program)
+with a service of its own (isolated.sh) in a network namespace of its own, so each job has its
+service on the port the tests know (18042) and no job meets the state of another. Where no
+namespace can be made (Linux without the right to, see container.sh --networks), the jobs run one
+after the other.
 
 The jobs that took longest last time start first (display/build/<machine>/test-times.json), so
 that no long job is left over at the end. Prints a line per job as it ends, with the output of
@@ -34,6 +35,7 @@ from display.tests import mock_photos, mock_views  # noqa: E402  (needs the path
 
 ISOLATED = REPO / "display/tools/isolated.sh"
 STOP_CHECK = "display/tests/stop_signals.py"
+CRASH_CHECK = "display/tests/crash_restart.py"
 JOB_TIMEOUT_S = 900
 TIMES = "test-times.json"
 # The layout check goes through every view (display/tools/shots/Views.js) and every view of every
@@ -50,7 +52,7 @@ LIST_OF = re.compile(r"\[[^\]]*\]")
 
 @dataclass
 class Job:
-    """One test file (or the stop check), how it runs and, once it ran, its result."""
+    """One test file (or a check of the program), how it runs and, once it ran, its result."""
 
     name: str
     service: str
@@ -134,8 +136,10 @@ def all_jobs(build: Path) -> list[Job]:
             else [Job(name, "mock", "offscreen", test_program(tests, name))]
         )
     ]
-    stop = [sys.executable, "-B", "-m", "display.tests.stop_signals"]
-    jobs.append(Job(STOP_CHECK, "mock", "offscreen", [*stop, str(build / "aludra-display")]))
+    for check in (STOP_CHECK, CRASH_CHECK):
+        module = check.removesuffix(".py").replace("/", ".")
+        command = [sys.executable, "-B", "-m", module, str(build / "aludra-display")]
+        jobs.append(Job(check, "mock", "offscreen", command))
     gpu = test_files(REPO / "display/tests/gpu")
     jobs += [Job(name, "mock", "cage", test_program(tests, name)) for name in gpu]
     real = test_files(REPO / "display/tests/real")

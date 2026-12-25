@@ -50,7 +50,8 @@ qt_add_qml_module(frame_host
     NO_PLUGIN
     OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qmltypes/Frame/Host
     SOURCES src/event_stream.cpp src/event_stream.h src/monotonic_clock.cpp src/monotonic_clock.h
-        src/screen_power.cpp src/screen_power.h src/script_watchdog.cpp src/script_watchdog.h
+        src/abort_record.cpp src/abort_record.h src/screen_power.cpp src/screen_power.h
+        src/script_watchdog.cpp src/script_watchdog.h
         src/word_file.cpp src/word_file.h
 )
 

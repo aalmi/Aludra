@@ -49,6 +49,7 @@ int main(int argc, char *argv[])
         {u"windowedHeight"_s, options.windowSize.height()},
         {u"startTurn"_s, options.startTurn},
         {u"startExpectedMs"_s, options.startExpectedMs},
+        {u"abortsFile"_s, options.abortsFile},
     });
     engine.load(QUrl::fromLocalFile(options.qmlDirectory + "/app/Main.qml"_L1));
 

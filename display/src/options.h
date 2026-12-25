@@ -21,6 +21,8 @@ struct Options
     QStringList pluginDirectories;
     // File with the token that names the display to the service.
     QString tokenFile;
+    // File the watchdog writes its aborts into, for the display after a crash. Empty: none.
+    QString abortsFile;
     // Window size for checks without a display. Empty means full screen.
     QSize windowSize;
     // Turn of the logo that stood on the screen before the start (0, 90, 180 or 270), which the

@@ -13,6 +13,8 @@ Item {
 
     property ServiceState serviceState
     property ServiceActions actions
+    // Where the watchdog writes down its aborts. Empty: nowhere.
+    property string abortsFile: ""
     // Plugin the user opened with a tap. Empty: none.
     property string openedId: ""
     // Plugin that is the permanent content of the large area. Empty: the photos.
@@ -184,6 +186,7 @@ Item {
         id: watchdog
 
         buildingBlocks: Qt.resolvedUrl("../Frame/")
+        recordFile: root.abortsFile
         onInterrupted: file => catalog.noteInterrupted(file)
     }
 

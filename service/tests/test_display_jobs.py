@@ -24,7 +24,7 @@ class JobsTest(unittest.TestCase):
             for path in REPO.glob(pattern)
         }
         files = {name.split(" [")[0] for name in self.jobs}
-        self.assertEqual(files - {parallel_tests.STOP_CHECK}, found)
+        self.assertEqual(files - {parallel_tests.STOP_CHECK, parallel_tests.CRASH_CHECK}, found)
 
     def test_kinds(self) -> None:
         logic = self.jobs["display/tests/logic/tst_idle.qml"]
@@ -36,6 +36,10 @@ class JobsTest(unittest.TestCase):
         self.assertEqual((real.service, real.screen), ("real", "offscreen"))
         stop = self.jobs[parallel_tests.STOP_CHECK]
         self.assertEqual(stop.command[-2:], ["display.tests.stop_signals", "/build/aludra-display"])
+        crash = self.jobs[parallel_tests.CRASH_CHECK]
+        self.assertEqual(
+            crash.command[-2:], ["display.tests.crash_restart", "/build/aludra-display"]
+        )
 
     def test_longest_of_last_time_first_new_ones_before(self) -> None:
         times = temp_dir(self) / "times.json"

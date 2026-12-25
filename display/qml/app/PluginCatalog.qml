@@ -6,8 +6,9 @@ import Frame.Host
 // compiled on its own and asynchronously. A plugin whose card does not compile is left out with
 // one log line, and nothing else is affected. The frame never refers to a plugin by name.
 // A display part that does not load, or whose JavaScript blocked the display more than once
-// (ScriptWatchdog), is switched off for this run and reported (`partFailed`). The service then
-// names it in `display_failure`, and a plugin named so is not loaded again.
+// (ScriptWatchdog, also in a display before this one, which may have crashed over it), is switched
+// off for this run and reported (`partFailed`). The service then names it in `display_failure`,
+// and a plugin named so is not loaded again.
 Item {
     id: root
 
@@ -32,6 +33,8 @@ Item {
     property var refused: []
     property var strikes: ({})
     property var lastStrikes: ({})
+    // Whether the aborts of the displays before this one have been counted (takeEarlier).
+    property bool earlierTaken: false
     readonly property int strikesToRefuse: 2
     // A strike longer ago than this is forgotten: two slow moments weeks apart (more to compute
     // than usual) do not switch off a plugin that otherwise behaves.
@@ -48,8 +51,16 @@ Item {
         // Once the service names a refused plugin itself, its word counts: switched off and on
         // again by the user, the plugin gets a new chance.
         const confirmed = serviceState.plugins.filter(plugin => plugin.display_failure).map(plugin => plugin.id);
-        if (refused.some(id => confirmed.includes(id)))
+        if (refused.some(id => confirmed.includes(id))) {
+            // Only now: a display that crashes before the service knows is to leave its record.
+            for (const plugin of serviceState.plugins.filter(entry => refused.includes(entry.id) && confirmed.includes(entry.id)))
+                watchdog?.forget(plugin.path);
             refused = refused.filter(id => !confirmed.includes(id));
+        }
+        if (!earlierTaken && watchdog !== null && serviceState.plugins.length > 0) {
+            earlierTaken = true;
+            takeEarlier(watchdog.recorded());
+        }
         const enabled = serviceState.plugins.filter(plugin => plugin.enabled === true && typeof plugin.path === "string" && !plugin.display_failure && !refused.includes(plugin.id));
         const next = JSON.stringify(enabled.map(plugin => [plugin.id, plugin.path, plugin.has_detail, plugin.slot, plugin.name]));
         if (next === signature)
@@ -156,21 +167,44 @@ Item {
     // The JavaScript running in `file` was aborted because it blocked the display. A plugin is
     // switched off the second time within `strikeMemoryMs`: once may be a slow moment of the device.
     function noteInterrupted(file: string) {
-        const path = decodeURIComponent(file.replace(/^file:\/\//, ""));
-        const id = Object.keys(records).find(key => path.startsWith(records[key].path + "/"));
-        if (id === undefined)
+        const id = Object.keys(records).find(key => lies(file, records[key].path));
+        if (id === undefined || !strike(id, Device.elapsedMs()))
             return;
-        const now = Device.elapsedMs();
-        const recent = now - (lastStrikes[id] ?? -Infinity) <= strikeMemoryMs;
-        lastStrikes[id] = now;
+        signature = "";
+        sync();
+    }
+
+    // Counts what the watchdog wrote down before this display started ({file, agoMs}, oldest
+    // first): an abort can crash the display, and the plugin at fault must not do that for ever.
+    function takeEarlier(aborts: var) {
+        for (const abort of aborts) {
+            const plugin = serviceState.plugins.find(entry => typeof entry.path === "string" && lies(abort.file, entry.path));
+            if (plugin === undefined)
+                continue;
+            // Switched off by the user or already named by the service: it starts afresh.
+            if (plugin.enabled !== true || plugin.display_failure)
+                watchdog.forget(plugin.path);
+            else if (!refused.includes(plugin.id))
+                strike(plugin.id, Device.elapsedMs() - abort.agoMs);
+        }
+    }
+
+    function lies(file: string, directory: string): bool {
+        return decodeURIComponent(file.replace(/^file:\/\//, "")).startsWith(directory + "/");
+    }
+
+    // Counts one abort at `at` (Device.elapsedMs()). True: it was one too many, and the plugin is
+    // refused and reported.
+    function strike(id: string, at: real): bool {
+        const recent = at - (lastStrikes[id] ?? -Infinity) <= strikeMemoryMs;
+        lastStrikes[id] = at;
         strikes[id] = (recent ? strikes[id] ?? 0 : 0) + 1;
         if (strikes[id] < strikesToRefuse)
-            return;
+            return false;
         strikes[id] = 0; // switched on again later, it starts afresh
         refused = refused.concat([id]);
         partFailed(id, "blocked");
-        signature = "";
-        sync();
+        return true;
     }
 
     // Where in the bar a card wants to stand (its optional property `placement`). The card is

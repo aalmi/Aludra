@@ -126,8 +126,10 @@ MALLOC_ARENA_MAX=2 HOME=/run/aludra-display XDG_RUNTIME_DIR=/run/aludra-display 
 ```
 
 - It runs as the user `aludra` with the groups `video`, `render` and `input`, not as root. The
-  user has no home directory: everything the display writes (Qt's shader cache, screenshots) lies
-  in its runtime directory `/run/aludra-display`, in memory, and `HOME` points there too.
+  user has no home directory: what the display writes (Qt's shader cache, screenshots) lies
+  in its runtime directory `/run/aludra-display`, in memory, and `HOME` points there too. Only the
+  record of aborted widgets (`ALUDRA_ABORTS_FILE`) lies beside it: systemd empties the runtime
+  directory when the display crashes.
 - The program must not lie under `/run` (mounted without the right to execute). Its cache may.
 - The picture is turned by the display itself after `device.rotation` of the state, without a
   restart: it fades to black, turns, arranges itself for the new shape and fades in again. Touch must arrive **unrotated**: before every start
@@ -171,6 +173,7 @@ MALLOC_ARENA_MAX=2 HOME=/run/aludra-display XDG_RUNTIME_DIR=/run/aludra-display 
 | `ALUDRA_QML`, `ALUDRA_FONTS` | `qml` and `fonts` next to the program | where the frame and the fonts lie |
 | `ALUDRA_STATS` | `0` | `1`: one line every 5 s with the frames really shown: `fps`. The gaps between them (`avg_ms`, `max_ms`, `p50_ms`, `p95_ms`, `p99_ms`, `over_20ms`, `over_33ms`, and `stutter`: gaps over twice the usual gap of those 5 s, so that a movement stepping at 20 or 10 per second does not count). The work per frame as processor time of the render thread from the synchronisation until the frame is shown (`work_avg_ms`, `work_p95_ms`, `work_max_ms`, `work_over_16ms`) and the rest of that span, the wait for the graphics and the screen (`wait_avg_ms`. The two waits cannot be told apart, and the GUI thread is not counted). `tools/measure_views.py` measures every large view with it on the device (see the file) |
 | `ALUDRA_TOKEN_FILE` | `/run/aludra/display-token` | the token that names the display to the service (written by the service, readable by root and the group `aludra`) |
+| `ALUDRA_ABORTS_FILE` | none | where the watchdog writes down which display part it is about to abort, for the display that starts after a crash. On the device `/run/aludra-display-aborts/aborts` (the directory is made by `aludra-prepare-display`) |
 | `ALUDRA_SIZE` | none | `1280x800`: a window of that size instead of the full screen (checks without a display) |
 | `ALUDRA_TURN` | `0` | the turn of the logo that stood on the screen before the start (written by `aludra-prepare-display`). The picture keeps it until the service has answered |
 | `ALUDRA_START_EXPECTED_MS` | `20000` | how long a start of the device takes until the first photo, as the last starts took (written by `aludra-prepare-display`). The bar of the start view fills against it |
@@ -204,7 +207,11 @@ it otherwise: it runs in the display's process and reaches the service as the di
   notes the receiver before every delivery). `PluginCatalog` counts that against the plugin of
   that file. The second time within six hours (`strikeMemoryMs`, an older abort is forgotten)
   the plugin is left out and reported (`POST /api/v2/display`,
-  `failed`), and the service names it in `display_failure` from then on. A card that does not
+  `failed`), and the service names it in `display_failure` from then on. An abort
+  can crash Qt itself, so the watchdog first writes down whom it suspects (`src/abort_record.cpp`,
+  `ALUDRA_ABORTS_FILE`), and the display that systemd starts after the crash counts that as well:
+  the second time the plugin is not even loaded. The record of a plugin is dropped once the
+  service has named it. A card that does not
   compile is reported the same way. A loop that starts when the frame hands the part something
   counts against the plugin as well: `PluginSlot` hands over everything the contract names (new
   data, `active`, `controls`, `inRow`, `pageOffset`, `photo`, `context`) and calls `turnPage`
@@ -239,7 +246,7 @@ display/tools/compare.sh portrait home-stack-sky    # one shape, one view
 `tests/static/qml_rules.py`), `qmlformat` without a
 message, build without a warning, `qmllint` without a message (after the build, which writes the
 description of the types of `Frame.Host`), then the tests, the end of the program on SIGTERM and
-SIGINT (`tests/stop_signals.py`) and, last, `copied-plugin-check.sh` (a renamed copy of the
+SIGINT (`tests/stop_signals.py`), the starts after a crash (`tests/crash_restart.py`) and, last, `copied-plugin-check.sh` (a renamed copy of the
 template `plugins/example` has to pass `./check-plugin` without being entered anywhere) and
 `warning-check.sh`: the layout check and the pictures fail on any QML warning or error printed
 while a view is prepared (`failOnWarning` in `LayoutCase` and `ShotCase`), shown with the
@@ -264,6 +271,7 @@ copy. Without the volume (as on GitHub) everything is compiled.
 | `tests/gpu/` | the shaders really draw (rounded pictures, the sphere with its map, light and stand-in, the moon, the soft shadow of captions with its contrast on a white photo) | headless Wayland (cage), software GL |
 | `tests/real/` | the display and its settings against the real service in test mode with mock sources | offscreen, software |
 | `tests/stop_signals.py` | the real program ends with status 0 on SIGTERM and on SIGINT | offscreen, software |
+| `tests/crash_restart.py` | the real program, crashed each time its watchdog aborts a widget: the third start no longer loads that widget, reports it and drops the record | offscreen, software |
 
 The tests run in the display's own test program (`tests/main.cpp`, Qt Quick Test) so that the
 guards for network and files are the real ones. `tests/mock_service.py` stands in for the service

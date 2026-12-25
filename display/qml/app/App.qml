@@ -8,10 +8,12 @@ import Frame
 Item {
     id: root
 
-    // Set by Main: address of the service, the turn and the pixels per layout point.
+    // Set by Main: address of the service, the turn, the pixels per layout point and the file for
+    // the aborts of the watchdog.
     property string service: ""
     property int startTurn: 0
     property real pixelScale: 1
+    property string abortsFile: ""
     // As the service setting: 0, 90, 180 or 270, counted anticlockwise. The turn of the start
     // logo until the service has answered.
     readonly property int wantedTurn: serviceState.known ? serviceState.device.rotation : startTurn
@@ -63,6 +65,7 @@ Item {
             visible: !night.covering
             serviceState: serviceState
             actions: actions
+            abortsFile: root.abortsFile
         }
 
         NightCover {

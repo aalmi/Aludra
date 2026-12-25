@@ -88,6 +88,7 @@ Options Options::fromEnvironment(const QProcessEnvironment &environment,
     options.pluginDirectories = readDirectories(
         environment.value(u"ALUDRA_PLUGIN_DIRS"_s, defaultPluginDirectories));
     options.tokenFile = environment.value(u"ALUDRA_TOKEN_FILE"_s, defaultTokenFile);
+    options.abortsFile = environment.value(u"ALUDRA_ABORTS_FILE"_s);
     options.stats = environment.value(u"ALUDRA_STATS"_s, u"0"_s) == "1"_L1;
     return options;
 }

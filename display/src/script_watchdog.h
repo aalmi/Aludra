@@ -15,7 +15,8 @@
 // What counts is the processor time of the window's thread, not the time of day: on a crowded
 // machine harmless code takes many seconds until its turn comes, and an abort is nothing harmless.
 // A binding or a typed function that is aborted returns whatever lay in memory, and Qt goes on with
-// it: at best "Unable to assign", at worst a crash (Qt 6.8.2, QV4::coerce).
+// it: at best "Unable to assign", at worst a crash (Qt 6.8.2, QV4::coerce). So the file at fault is
+// written down before the abort (abort_record.h), for the display that starts after a crash.
 //
 // Qt aborts silently (no error, no file), so the file is found another way: the frame may run
 // work on behalf of a plugin through runAs (the data of a plugin handed to its card). Otherwise it
@@ -39,12 +40,15 @@
 // that stays silent.
 #pragma once
 
+#include "abort_record.h"
+
 #include <QJSValue>
 #include <QObject>
 #include <QPointer>
 #include <QQmlParserStatus>
 #include <QString>
 #include <QUrl>
+#include <QVariantList>
 #include <QtQmlIntegration>
 
 #include <atomic>
@@ -68,6 +72,9 @@ class ScriptWatchdog : public QObject, public QQmlParserStatus
     // parts from. Empty: every file counts for itself.
     Q_PROPERTY(QUrl buildingBlocks READ buildingBlocks WRITE setBuildingBlocks NOTIFY
                    buildingBlocksChanged)
+    // The file aborts are written down in. Empty: none. A property, so that it is set before
+    // anything is asked of the service (a binding comes before every Component.onCompleted).
+    Q_PROPERTY(QString recordFile READ recordFile WRITE setRecordFile NOTIFY recordFileChanged)
 
 public:
     explicit ScriptWatchdog(QObject *parent = nullptr);
@@ -84,6 +91,13 @@ public:
     Q_INVOKABLE void runAs(const QString &file, const QJSValue &work);
     // The file that is named when JavaScript is aborted while an event of `object` is handled.
     Q_INVOKABLE QString fileOf(QObject *object) const;
+    QString recordFile() const { return m_recordFile; }
+    void setRecordFile(const QString &path);
+    // What was aborted and not forgotten since the device started, by an earlier display too,
+    // oldest first: {file, agoMs}.
+    Q_INVOKABLE QVariantList recorded() const;
+    // The plugin in this directory has been dealt with: its aborts count no more.
+    Q_INVOKABLE void forget(const QString &directory) { m_record.forget(directory); }
 
     void classBegin() override {}
     void componentComplete() override;
@@ -91,6 +105,7 @@ public:
 signals:
     void limitMsChanged();
     void buildingBlocksChanged();
+    void recordFileChanged();
     // JavaScript was aborted. `file` is the address of the QML file it belongs to (empty: not
     // known).
     void interrupted(const QString &file);
@@ -101,6 +116,8 @@ protected:
 private:
     qint64 windowMs() const;
     void watch();
+    void suspect(const QString &file);
+    QString suspected();
     void answer(quint64 probe);
     void resume();
     void stop();
@@ -121,6 +138,12 @@ private:
     QObject *m_lastReceiver = nullptr;
     QString m_workingFor;
     QString m_buildingBlocks;
+    QString m_recordFile;
+    AbortRecord m_record;
+    // The file to name should the delivery that runs now be aborted: worked out before, as the
+    // thread cannot look at objects while the window's thread uses them.
+    std::mutex m_suspectMutex;
+    QString m_suspect;
     std::mutex m_mutex;
     std::condition_variable m_stopping;
     bool m_stopped = false;

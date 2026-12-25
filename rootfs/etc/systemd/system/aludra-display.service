@@ -18,9 +18,10 @@ TTYPath=/dev/tty1
 StandardInput=tty-fail
 StandardOutput=journal
 StandardError=journal
-# Everything the display writes lies here, in memory, because the system is write-protected: Qt's
-# shader cache and screenshots. The user has no home directory of its own. HOME points here too,
-# so that a library writing below it does not fail on the read-only system.
+# What the display writes lies here, in memory, because the system is write-protected (its record
+# of aborts has a place of its own, see below): Qt's shader cache and screenshots. The user has no
+# home directory of its own. HOME points here too, so that a library writing below it does not
+# fail on the read-only system.
 RuntimeDirectory=aludra-display
 RuntimeDirectoryMode=0700
 Environment=QT_QPA_PLATFORM=eglfs QT_QPA_EGLFS_INTEGRATION=eglfs_kms QT_QPA_EGLFS_HIDECURSOR=1
@@ -28,9 +29,12 @@ Environment=HOME=/run/aludra-display XDG_RUNTIME_DIR=/run/aludra-display XDG_CAC
 Environment=LANG=de_DE.UTF-8
 # Two malloc arenas instead of one per thread: about 70 MB less memory, measured in the container.
 Environment=MALLOC_ARENA_MAX=2
+# In a directory of its own (aludra-prepare-display), which stays when the display crashes: which
+# plugin the watchdog was about to abort.
+Environment=ALUDRA_ABORTS_FILE=/run/aludra-display-aborts/aborts
 # The display runs the display parts of plugins. Beyond its user it gets nothing it does not need:
-# it writes only its runtime directory, starts no program, talks to the service over the network
-# of the device and reads graphics and touch through its groups. Not limited here: the devices
+# it writes only its runtime directory and the one above, starts no program, talks to the service
+# over the network of the device and reads graphics and touch through its groups. Not limited here: the devices
 # (the graphics driver picks its nodes itself) and executable memory (the JIT of QML).
 # The script before the start ("+") runs with full rights, outside these limits.
 NoNewPrivileges=yes

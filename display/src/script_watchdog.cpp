@@ -71,6 +71,15 @@ void ScriptWatchdog::setBuildingBlocks(const QUrl &directory)
     emit buildingBlocksChanged();
 }
 
+void ScriptWatchdog::setRecordFile(const QString &path)
+{
+    if (path == m_recordFile)
+        return;
+    m_recordFile = path;
+    m_record.setPath(path);
+    emit recordFileChanged();
+}
+
 QString ScriptWatchdog::fileOf(QObject *object) const
 {
     return declaredIn(object, m_buildingBlocks);
@@ -80,12 +89,35 @@ void ScriptWatchdog::runAs(const QString &file, const QJSValue &work)
 {
     const QString outer = m_workingFor;
     m_workingFor = file;
+    suspect(file);
     QJSValue(work).call();
     // Aborted: only the work was at fault. Lifted here, the frame's code that called it goes on
     // (the next part handed the same data, the rest of the state taken over).
     if (m_interrupting.load())
         resume();
     m_workingFor = outer;
+    suspect(outer.isEmpty() ? fileOf(m_receiver.data()) : outer);
+}
+
+void ScriptWatchdog::suspect(const QString &file)
+{
+    const std::lock_guard locker(m_suspectMutex);
+    m_suspect = file;
+}
+
+QString ScriptWatchdog::suspected()
+{
+    const std::lock_guard locker(m_suspectMutex);
+    return m_suspect;
+}
+
+QVariantList ScriptWatchdog::recorded() const
+{
+    QVariantList found;
+    const qint64 now = AbortRecord::nowMs();
+    for (const Abort &abort : m_record.all())
+        found.append(QVariantMap{{u"file"_s, abort.file}, {u"agoMs"_s, double(now - abort.atMs)}});
+    return found;
 }
 
 void ScriptWatchdog::componentComplete()
@@ -123,6 +155,8 @@ bool ScriptWatchdog::eventFilter(QObject *receiver, QEvent *event)
         if (!m_interrupting.load() && (receiver != m_lastReceiver || m_receiver.isNull())) {
             m_lastReceiver = receiver;
             m_receiver = receiver;
+            if (m_workingFor.isEmpty())
+                suspect(fileOf(receiver));
         }
     }
     return QObject::eventFilter(receiver, event);
@@ -154,6 +188,13 @@ void ScriptWatchdog::watch()
             continue;
         }
         if (windowMs() - sentAt <= m_limitMs.load())
+            continue;
+        // First of all: the display may not survive the abort.
+        if (const QString file = suspected(); !file.isEmpty())
+            m_record.add(file);
+        // The delivery ended while that was written: what runs now is no loop. The entry stays,
+        // that delivery did compute for over the limit.
+        if (m_probeSentAt.load() != sentAt)
             continue;
         // In this order: the window's thread lifts the abort only after it sees the flag.
         m_engine->setInterrupted(true);
