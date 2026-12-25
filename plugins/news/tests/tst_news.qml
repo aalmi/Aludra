@@ -329,13 +329,13 @@ Item {
             const headline = label(detail, root.headlines[1].title);
             verify(headline.arabic);
             tryCompare(headline.font, "family", Frame.Style.fontFamilyArabic);
-            compare(headline.effectiveHorizontalAlignment, Text.AlignRight);
+            tryCompare(headline, "effectiveHorizontalAlignment", Text.AlignRight); // set by the layout
             compare(headline.textStyle.lineHeight, 1.45);
             tryVerify(() => label(card, root.headlines[1].title) !== null); // made a moment later, too
             compare(label(card, root.headlines[1].title).textStyle.size, 16);
             shared.set("position", 0);
             tryVerify(() => label(detail, root.headlines[0].title) !== null);
-            compare(label(detail, root.headlines[0].title).effectiveHorizontalAlignment, Text.AlignLeft);
+            tryCompare(label(detail, root.headlines[0].title), "effectiveHorizontalAlignment", Text.AlignLeft);
         }
 
         function test_buttons_of_the_large_view_only_with_controls() {
