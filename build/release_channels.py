@@ -40,6 +40,10 @@ DAY_SECONDS = 86400
 # Git tags cannot contain `~`: map `-beta<n>`, `-rc<n>`, `-alpha<n>` to `~beta<n>` etc.
 PRERELEASE_TAG = re.compile(r"-(alpha|beta|rc)([0-9][0-9A-Za-z.]*)$")
 STATE_FILE = "channel-state.json"
+# The package list of the released system, and the one of the last security update that was stopped
+# (its version is `stopped_security_version` in the state, a new release on Beta leaves both).
+PACKAGES_FILE = "packages.txt"
+STOPPED_PACKAGES_FILE = "stopped-packages.txt"
 # What a security update adds to the version of the release it continues.
 SEC_SUFFIX_RE = re.compile(r"-sec\d+(?:\.\d+)?$")
 
@@ -259,14 +263,25 @@ def refresh_channels(channels_dir: Path, *, now: float | None = None) -> list[st
 
 
 def stop_beta(channels_dir: Path, *, now: float | None = None) -> dict[str, Any]:
-    """Stop a pending Beta rollout and fall back `beta.json` to `stable.json` when present."""
+    """Stop a pending Beta rollout and fall back `beta.json` to `stable.json` when present.
+
+    The package list of a stopped security update is set aside. The workflow puts the one of the
+    release Beta falls back to in its place (release_github.sh, released-packages).
+    """
     moment = time.time() if now is None else now
     beta = read_json(channels_dir / "beta.json")
     stable = read_json(channels_dir / "stable.json")
     stopped = str(beta.get("version", ""))
+    if stable and stopped == stable.get("version"):
+        return {"stopped_version": "", "reverted_to": stopped}  # nothing waits on Beta
     state = read_json(channels_dir / STATE_FILE)
     state["stopped_version"] = stopped
     state["beta_security"] = False
+    packages = channels_dir / PACKAGES_FILE
+    if release_of(stopped) != stopped:
+        state["stopped_security_version"] = stopped
+        if packages.is_file():
+            packages.replace(channels_dir / STOPPED_PACKAGES_FILE)
     write_json(channels_dir / STATE_FILE, state)
     if stable:
         stable["expires"] = format_utc(moment + CHANNEL_LIFETIME_DAYS * DAY_SECONDS)

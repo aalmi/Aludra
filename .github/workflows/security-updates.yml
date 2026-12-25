@@ -273,7 +273,11 @@ jobs:
         run: |
           bash build/release_github.sh fetch-channels out/channels
           python3 -B build/release_channels.py stop --channels-dir out/channels
-          bash build/release_github.sh upload-channels out/channels
+          # What stops the update goes out first, whatever becomes of the package list.
+          bash build/release_github.sh upload-channels out/channels \
+            channel-state.json stopped-packages.txt beta.json
+          bash build/release_github.sh released-packages out/channels
+          bash build/release_github.sh upload-channels out/channels packages.txt
 
   notify:
     name: notify publisher

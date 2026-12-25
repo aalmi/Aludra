@@ -208,6 +208,63 @@ class SecurityLogicTest(CheckCase):
             urgent,
         )
 
+    def _stopped(self, version: str) -> tuple[Path, Path, Path, Path]:
+        """Return the fixtures after `version`, which held openssl 3.5.0-2+deb13u1, was stopped."""
+        security = "-sec" in version
+        channels, packages, index, tracker = self._fixtures()
+        held = packages.read_text().replace("3.5.0-1", "3.5.0-2+deb13u1")
+        (channels / "packages.txt").write_text(held)
+        offer = BetaOffer(version, "https://example.invalid/new.raucb", security=security)
+        release_channels.write_beta(channels, offer, now=BASE_NOW)
+        release_channels.stop_beta(channels, now=BASE_NOW)
+        aside = channels / "stopped-packages.txt"
+        kept = aside.is_file() and aside.read_text() == held
+        self.check("the list of a stopped security update is set aside", kept == security)
+        return channels, packages, index, tracker
+
+    def test_a_stopped_security_update_is_not_built_again(self) -> None:
+        version = release_security.next_security_version(temp_dir(self), BASE_NOW)
+        version = version.replace("1.0", "1.3")
+        channels, packages, index, tracker = self._stopped(version)
+
+        def assessed(days: int, *, force: bool = False) -> dict[str, object]:
+            now = BASE_NOW + days * DAY
+            opts = AssessOptions(index_paths=(index,), tracker_path=tracker, now=now, force=force)
+            return release_security.assess(packages, channels, opts)
+
+        later = assessed(8)
+        self.check("not a week later", later["reason"] == "stopped" and not later["build_security"])
+        again = release_channels.stop_beta(channels, now=BASE_NOW)
+        self.check("stopping once more stops nothing", again["stopped_version"] == "", again)
+        self.check("and forgets nothing", assessed(8)["reason"] == "stopped")
+        forced = assessed(0, force=True)
+        self.check(
+            "forced on the same day it gets a version of its own",
+            forced["build_security"] and forced["version"] == f"{version}.2",
+            forced,
+        )
+        release = BetaOffer("1.4~beta1", "https://example.invalid/1.4.raucb")
+        release_channels.write_beta(channels, release, now=BASE_NOW)
+        release_channels.stop_beta(channels, now=BASE_NOW)
+        self.check("a release stopped after it changes nothing", assessed(8)["reason"] == "stopped")
+        listed = channels / "stopped-packages.txt"
+        full = listed.read_text()
+        listed.write_text("base-files 13.8 source base-files 13.8 built-using \n")
+        self.check("nor a package it no longer had", assessed(8)["reason"] == "stopped")
+        listed.write_text(full)
+        index.write_text("Package: openssl\nVersion: 3.5.0-2+deb13u2\nSource: openssl\n\n")
+        self.check("something newer is built", assessed(8)["reason"] == "weekly_due")
+
+    def test_a_stopped_release_holds_back_no_security_update(self) -> None:
+        channels, packages, index, tracker = self._stopped("1.4~beta1")
+        opts = AssessOptions(index_paths=(index,), tracker_path=tracker, now=BASE_NOW)
+        found = release_security.assess(packages, channels, opts)
+        self.check(
+            "stable gets its update",
+            found["build_security"] and str(found["version"]).startswith("1.3-sec"),
+            found,
+        )
+
     def test_apply_snapshot_changes_only_debian_snapshot(self) -> None:
         pins = temp_dir(self) / "pins.env"
         pins.write_text("DEBIAN_IMAGE=debian:trixie@sha256:abc\nDEBIAN_SNAPSHOT=20261124T000000Z\n")
