@@ -33,8 +33,8 @@ Item {
     property var strikes: ({})
     property var lastStrikes: ({})
     readonly property int strikesToRefuse: 2
-    // A strike longer ago than this is forgotten: two slow moments weeks apart (the device was
-    // busy with something else) do not switch off a plugin that otherwise behaves.
+    // A strike longer ago than this is forgotten: two slow moments weeks apart (more to compute
+    // than usual) do not switch off a plugin that otherwise behaves.
     property double strikeMemoryMs: 6 * 3600 * 1000
     // The listed plugins that are switched on, as the service state names them.
     property var wanted: []

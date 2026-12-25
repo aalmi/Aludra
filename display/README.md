@@ -197,7 +197,8 @@ it otherwise: it runs in the display's process and reaches the service as the di
 (`docs/architecture.md`).
 
 - Blocking JavaScript: `src/script_watchdog.cpp` watches the event loop of the window from a
-  thread of its own (one wake-up a second). When one pass takes over 5 s, it aborts the running
+  thread of its own (one wake-up a second). When one pass computes for over 5 s (processor time
+  of the window's thread, so that a crowded machine is no loop), it aborts the running
   JavaScript (`QJSEngine::setInterrupted`, Qt 6.8 aborts silently, without an error) and names
   the QML file of the object whose event was being handled (an application-wide event filter
   notes the receiver before every delivery). `PluginCatalog` counts that against the plugin of
@@ -210,7 +211,7 @@ it otherwise: it runs in the display's process and reaches the service as the di
   through `PluginCatalog.runFor`, which names the plugin for that work. And an object inside one
   of the frame's building blocks stands for whoever uses the block: the timer in `Pace` is
   declared in `qml/Frame/`, the handler it sets off in the part (`buildingBlocks`). Not caught:
-  work outside JavaScript. Aborted but not counted against a plugin (so no plugin is switched
+  work outside JavaScript, and waiting without computing (the service restarts a silent display). Aborted but not counted against a plugin (so no plugin is switched
   off): a loop in a binding of the part that reads the frame's values directly (`Style`,
   `Device`) and runs when those change, one at a step of `Pace` at the rate of the display
   (`stepMs` 0, driven by the window, not by a timer of the block), and in some cases one while the

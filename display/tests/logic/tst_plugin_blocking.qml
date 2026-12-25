@@ -42,6 +42,8 @@ Harness {
 
         readonly property var catalog: harness.stage.catalog
         property int limit: 0
+        // An abort takes 1.5 s of processor time, on a crowded machine many seconds.
+        readonly property int patience: 60000
 
         // Loads the blocking card into the slot of this test with `data`.
         function hand(data: var) {
@@ -61,7 +63,7 @@ Harness {
 
         function init() {
             limit = harness.stage.watchdog.limitMs;
-            harness.stage.watchdog.limitMs = 300;
+            harness.stage.watchdog.limitMs = 1500;
             catalog.strikes = ({});
             catalog.lastStrikes = ({});
         }
@@ -80,7 +82,7 @@ Harness {
             });
             later.step = "show";
             later.start();
-            tryVerify(() => catalog.strikes["blocking"] === 1, 10000);
+            tryVerify(() => catalog.strikes["blocking"] === 1, patience);
             verify(slot.member("turns") > 0);
         }
 
@@ -92,7 +94,7 @@ Harness {
             later.turned = null;
             later.step = "turn";
             later.start();
-            tryVerify(() => catalog.strikes["blocking"] === 1, 10000);
+            tryVerify(() => catalog.strikes["blocking"] === 1, patience);
             compare(later.turned, false, "the frame's code went on after the abort");
         }
 

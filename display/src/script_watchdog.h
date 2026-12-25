@@ -2,15 +2,20 @@
 // picture until the service restarts the whole display, and the restarted display would load the
 // same part again. A thread of its own watches the event loop of the window: once a second, if
 // the window's thread has handled anything since the last look, it posts a probe into the event
-// loop. A probe that is not answered within `limitMs` means the loop has been stuck in one
-// delivery that long. The thread then aborts the JavaScript that is running (QJSEngine::setInterrupted) and the
-// watchdog says which QML file it belongs to.
+// loop. A probe that is not answered while the window's thread computed for `limitMs` means the
+// loop has been stuck in one delivery that long. The thread then aborts the JavaScript that is
+// running (QJSEngine::setInterrupted) and the watchdog says which QML file it belongs to.
 //
 // Why a probe and not the signals of the event dispatcher (awake, aboutToBlock): in a loop that
 // waits (exec), they come before and after the polling, not around the deliveries, so a timer of a
 // plugin runs while the dispatcher counts as idle. A posted event is only handled between two
 // deliveries, whichever dispatcher runs the loop. An idle display posts nothing: the probe goes out
 // only after something was handled, so a resting display wakes up for nobody.
+//
+// What counts is the processor time of the window's thread, not the time of day: on a crowded
+// machine harmless code takes many seconds until its turn comes, and an abort is nothing harmless.
+// A binding or a typed function that is aborted returns whatever lay in memory, and Qt goes on with
+// it: at best "Unable to assign", at worst a crash (Qt 6.8.2, QV4::coerce).
 //
 // Qt aborts silently (no error, no file), so the file is found another way: the frame may run
 // work on behalf of a plugin through runAs (the data of a plugin handed to its card). Otherwise it
@@ -30,7 +35,8 @@
 // done (qml/app/ServiceActions.qml).
 //
 // What it cannot stop: work outside JavaScript (a model with millions of rows, a huge picture
-// made in the window's thread). The service still restarts a display that stays silent.
+// made in the window's thread), or waiting without computing. The service still restarts a display
+// that stays silent.
 #pragma once
 
 #include <QJSValue>
@@ -43,6 +49,7 @@
 
 #include <atomic>
 #include <condition_variable>
+#include <ctime>
 #include <mutex>
 #include <thread>
 
@@ -55,7 +62,7 @@ class ScriptWatchdog : public QObject, public QQmlParserStatus
     Q_OBJECT
     QML_ELEMENT
     Q_INTERFACES(QQmlParserStatus)
-    // How long one delivery of the event loop may take before running JavaScript is aborted.
+    // How long one delivery of the event loop may compute before running JavaScript is aborted.
     Q_PROPERTY(int limitMs READ limitMs WRITE setLimitMs NOTIFY limitMsChanged)
     // The directory of the frame's building blocks (module `Frame`), which plugins build their
     // parts from. Empty: every file counts for itself.
@@ -92,16 +99,19 @@ protected:
     bool eventFilter(QObject *receiver, QEvent *event) override;
 
 private:
+    qint64 windowMs() const;
     void watch();
     void answer(quint64 probe);
     void resume();
     void stop();
 
     QQmlEngine *m_engine = nullptr;
+    // The processor time of the window's thread.
+    clockid_t m_windowClock{};
     std::atomic<int> m_limitMs{5000};
     // The window's thread handled an event since the last probe went out.
     std::atomic<bool> m_handled{false};
-    // The number of the last probe posted, and when (monotonic milliseconds). 0: none on its way.
+    // The number of the last probe posted, and when (windowMs). 0: none on its way.
     std::atomic<quint64> m_probe{0};
     std::atomic<qint64> m_probeSentAt{0};
     std::atomic<bool> m_interrupting{false};

@@ -2,11 +2,13 @@
 
 #include <QAbstractEventDispatcher>
 #include <QCoreApplication>
-#include <QDeadlineTimer>
 #include <QLoggingCategory>
 #include <QQmlContext>
 #include <QQmlEngine>
 
+#include <pthread.h>
+
+#include <algorithm>
 #include <chrono>
 
 using namespace Qt::StringLiterals;
@@ -17,15 +19,10 @@ namespace {
 
 Q_LOGGING_CATEGORY(watchdog, "frame.watchdog")
 
-// How often the thread looks at the event loop. A blocked delivery is noticed between `limitMs`
-// and `limitMs` plus twice this. Looking costs the thread one wake-up a second, and the window's
-// thread one probe a second while it has something to do anyway.
+// How often the thread looks at the event loop. A blocked delivery that computes without a break
+// is noticed between `limitMs` and `limitMs` plus twice this. Looking costs the thread one wake-up
+// a second, and the window's thread one probe a second while it has something to do anyway.
 constexpr std::chrono::milliseconds lookInterval{1000};
-
-qint64 nowMs()
-{
-    return QDeadlineTimer::current().deadline();
-}
 
 // The QML file an object was declared in, or of the nearest parent that was. A file under
 // `blocks` (not empty: a directory ending in "/") is passed over for the file of whoever uses
@@ -95,8 +92,9 @@ void ScriptWatchdog::componentComplete()
 {
     m_engine = qmlEngine(this);
     QAbstractEventDispatcher *dispatcher = QAbstractEventDispatcher::instance(thread());
-    if (m_engine == nullptr || dispatcher == nullptr) {
-        qCWarning(watchdog) << "no engine or event loop: nothing is watched";
+    if (m_engine == nullptr || dispatcher == nullptr
+        || pthread_getcpuclockid(pthread_self(), &m_windowClock) != 0) {
+        qCWarning(watchdog) << "no engine, event loop or clock: nothing is watched";
         return;
     }
     // Direct: these come many times a second and mostly only read a flag. They come from the
@@ -130,6 +128,14 @@ bool ScriptWatchdog::eventFilter(QObject *receiver, QEvent *event)
     return QObject::eventFilter(receiver, event);
 }
 
+// How long the window's thread has computed so far, in milliseconds, at least 1.
+qint64 ScriptWatchdog::windowMs() const
+{
+    timespec used{};
+    clock_gettime(m_windowClock, &used);
+    return std::max<qint64>(1, qint64(used.tv_sec) * 1000 + used.tv_nsec / 1000000);
+}
+
 void ScriptWatchdog::watch()
 {
     std::unique_lock locker(m_mutex);
@@ -143,11 +149,11 @@ void ScriptWatchdog::watch()
                 continue;
             const quint64 probe = m_probe.load() + 1;
             m_probe.store(probe);
-            m_probeSentAt.store(nowMs());
+            m_probeSentAt.store(windowMs());
             QMetaObject::invokeMethod(this, [this, probe] { answer(probe); }, Qt::QueuedConnection);
             continue;
         }
-        if (nowMs() - sentAt <= m_limitMs.load())
+        if (windowMs() - sentAt <= m_limitMs.load())
             continue;
         // In this order: the window's thread lifts the abort only after it sees the flag.
         m_engine->setInterrupted(true);
@@ -171,7 +177,8 @@ void ScriptWatchdog::resume()
     const QString file = m_workingFor.isEmpty() ? fileOf(m_receiver.data()) : m_workingFor;
     m_workingFor.clear();
     m_interrupting.store(false);
-    qCWarning(watchdog).noquote() << "one delivery of the event loop took over" << m_limitMs.load()
+    qCWarning(watchdog).noquote() << "one delivery of the event loop computed for over"
+                                  << m_limitMs.load()
                                   << "ms: JavaScript aborted in"
                                   << (file.isEmpty() ? u"an unknown file"_s : file);
     // Queued: the signal reaches QML from the event loop, not from inside a delivery.

@@ -73,7 +73,7 @@ Harness {
         // the loop runs inside the frame's own code. The second time the plugin is switched off.
         function test_plugin_that_blocks_the_display_is_stopped_and_reported() {
             const limit = harness.stage.watchdog.limitMs;
-            harness.stage.watchdog.limitMs = 300;
+            harness.stage.watchdog.limitMs = 1500;
             ignoreWarning(/JavaScript aborted in file:.*blocking/);
             ignoreWarning(/JavaScript aborted in file:.*blocking/);
             try {
@@ -86,7 +86,7 @@ Harness {
                         }
                     }
                 });
-                tryVerify(() => harness.stage.catalog.strikes["blocking"] === 1, 10000);
+                tryVerify(() => harness.stage.catalog.strikes["blocking"] === 1, 60000);
                 verify(ids().includes("blocking"), "once may be a slow moment of the device");
                 start({
                     "plugins": {
@@ -98,7 +98,7 @@ Harness {
                         }
                     }
                 });
-                tryVerify(() => !ids().includes("blocking"), 10000);
+                tryVerify(() => !ids().includes("blocking"), 60000);
                 const failed = failures(1);
                 compare(failed, [
                     {

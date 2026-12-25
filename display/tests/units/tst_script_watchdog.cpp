@@ -11,10 +11,12 @@
 #include <QEventLoop>
 #include <QFile>
 #include <QQmlComponent>
+#include <QQmlContext>
 #include <QQmlEngine>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QThread>
 #include <QTimer>
 
 #include <condition_variable>
@@ -69,18 +71,22 @@ const QByteArray steppingPart =
     "    property int turns: 0\n"
     "    property bool stopped: false\n"
     "    property url blocks\n"
-    "    property ScriptWatchdog watchdog: ScriptWatchdog { limitMs: 300; buildingBlocks: root.blocks }\n"
+    "    property ScriptWatchdog watchdog: ScriptWatchdog { limitMs: 300;\n"
+    "        buildingBlocks: root.blocks }\n"
     "    property Stepping stepping: Stepping { stopped: root.stopped;\n"
     "        onStepped: { while (root.turns >= 0) root.turns += 1; } }\n"
     "}\n"_ba;
+
+// An abort takes 300 ms of processor time, which on a crowded machine may be many seconds away.
+constexpr int patienceMs = 60000;
 
 const QByteArray endless = "while (root.turns >= 0) root.turns += 1;"_ba;
 
 // Runs the event loop as the display does until `done()` holds after an abort, or `timeoutMs`
 // have passed. A watchdog that does not fire would leave the loop stuck for good: a thread of the
 // test then aborts the JavaScript itself, so the test fails instead of hanging.
-void runUntil(QQmlEngine &engine, frame::ScriptWatchdog *watchdog, const std::function<bool()> &done,
-              int timeoutMs)
+void runUntil(QQmlEngine &engine, frame::ScriptWatchdog *watchdog,
+              const std::function<bool()> &done, int timeoutMs)
 {
     QEventLoop loop;
     QObject::connect(watchdog, &frame::ScriptWatchdog::interrupted, &loop, [&] {
@@ -105,6 +111,15 @@ void runUntil(QQmlEngine &engine, frame::ScriptWatchdog *watchdog, const std::fu
     rescue.join();
     engine.setInterrupted(false);
 }
+
+// Holds the thread up without computing, as a machine does that is busy with something else.
+class Sleeper : public QObject
+{
+    Q_OBJECT
+
+public:
+    Q_INVOKABLE void sleep(int ms) { QThread::msleep(ms); }
+};
 
 } // namespace
 
@@ -138,7 +153,7 @@ private slots:
         QVERIFY(root != nullptr);
         QSignalSpy aborted(watchdogOf(root.get()), &frame::ScriptWatchdog::interrupted);
         // The timer starts the loop again: aborted again and again.
-        runUntil(engine, watchdogOf(root.get()), [&] { return aborted.count() >= 2; }, 10000);
+        runUntil(engine, watchdogOf(root.get()), [&] { return aborted.count() >= 2; }, patienceMs);
         QCOMPARE(aborted.count(), 2);
         QCOMPARE(aborted.at(0).at(0).toString(), partFile.toString());
         QVERIFY(root->property("turns").toInt() > 0);
@@ -159,7 +174,7 @@ private slots:
         const std::unique_ptr<QObject> root = create(engine, body);
         QVERIFY(root != nullptr);
         QSignalSpy aborted(watchdogOf(root.get()), &frame::ScriptWatchdog::interrupted);
-        runUntil(engine, watchdogOf(root.get()), [&] { return aborted.count() >= 1; }, 10000);
+        runUntil(engine, watchdogOf(root.get()), [&] { return aborted.count() >= 1; }, patienceMs);
         QCOMPARE(aborted.count(), 1);
         QCOMPARE(aborted.at(0).at(0).toString(), otherPart);
         // The code that called runAs went on after the aborted work.
@@ -187,10 +202,26 @@ private slots:
             {{u"blocks"_s, QUrl::fromLocalFile(base.filePath(u"blocks"_s))}}));
         QVERIFY2(root != nullptr, qPrintable(component.errorString()));
         QSignalSpy aborted(watchdogOf(root.get()), &frame::ScriptWatchdog::interrupted);
-        runUntil(engine, watchdogOf(root.get()), [&] { return aborted.count() >= 1; }, 10000);
+        runUntil(engine, watchdogOf(root.get()), [&] { return aborted.count() >= 1; }, patienceMs);
         root->setProperty("stopped", true);
         QVERIFY(aborted.count() >= 1);
         QCOMPARE(aborted.at(0).at(0).toString(), card.toString());
+    }
+
+    // Far over the limit by the time of day, but hardly any processor time: no loop, only a
+    // crowded machine. An abort would hit harmless code and could crash the display.
+    void waitingForTheProcessorIsNoLoop()
+    {
+        QQmlEngine engine;
+        Sleeper sleeper;
+        engine.rootContext()->setContextProperty(u"sleeper"_s, &sleeper);
+        const std::unique_ptr<QObject> root =
+            create(engine, "root.timer.running = false; sleeper.sleep(2600); root.after += 1;"_ba);
+        QVERIFY(root != nullptr);
+        QSignalSpy aborted(watchdogOf(root.get()), &frame::ScriptWatchdog::interrupted);
+        runUntil(engine, watchdogOf(root.get()), [] { return true; }, 5000);
+        QCOMPARE(aborted.count(), 0);
+        QVERIFY(root->property("after").toInt() >= 1);
     }
 
     void quickWorkIsLeftAlone()

@@ -178,8 +178,8 @@ served under the `files` route above. The surfaces load nothing from the interne
 
 The display part runs inside the display, in the same QML engine. It is loaded on its own, reaches
 the network only through the service and reads files only from the folders of the plugins and the
-program. A watchdog stops JavaScript that holds the display up for more than 5 s, and a display part
-that does this twice or does not load is switched off until the user turns the plugin off and on
+program. A watchdog stops JavaScript that computes for more than 5 s without a break, and a display
+part that does this twice or does not load is switched off until the user turns the plugin off and on
 again. QML has no wall between components of one engine, so the permissions of a display part are a
 promise of the frame to well-behaved plugins, not a lock. Installing a foreign plugin means trusting
 its author.
