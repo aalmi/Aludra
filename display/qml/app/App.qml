@@ -16,6 +16,10 @@ Item {
     // logo until the service has answered.
     readonly property int wantedTurn: serviceState.known ? serviceState.device.rotation : startTurn
     readonly property int turn: [0, 90, 180, 270].includes(wantedTurn) ? wantedTurn : 0
+    // Built in the background, the event loop runs in between. An answer of the service before
+    // everything is connected would reach nobody (no widgets until the next change), so it is
+    // asked only then.
+    property bool built: false
     // What the start view waits for.
     readonly property bool ready: serviceState.known && stage.pictureReady
     readonly property bool leaving: serviceState.leaving
@@ -25,10 +29,13 @@ Item {
         serviceState.leaving = false;
     }
 
+    Component.onCompleted: built = true
+
     ServiceState {
         id: serviceState
 
-        service: root.service
+        objectName: "serviceState"
+        service: root.built ? root.service : ""
     }
 
     ServiceActions {

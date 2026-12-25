@@ -238,6 +238,8 @@ Harness {
             tryCompare(window, "turn", 90, 10000);
             const question = findChild(window, "powerDialog");
             const night = findChild(window, "night");
+            // The event is sent once: only a window that listens already gets it.
+            tryVerify(() => findChild(window, "serviceState").eventsConnected, 10000);
             hold();
             tryVerify(() => question.visible, 5000);
             const layers = Array.from(question.parent.children);
