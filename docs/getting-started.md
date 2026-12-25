@@ -1,7 +1,8 @@
 # Getting started
 
-Aludra turns an inexpensive x86 tablet into a photo frame. This page takes you from the source to a
-running frame: build the image, write it to a USB stick, install it on the tablet.
+Aludra turns an inexpensive x86 tablet into a photo frame. This page takes you to a running frame
+in two ways: download the install image of a release, or build it from the source. Both end with a
+USB stick that installs the tablet.
 
 ![The frame in landscape: a photo with place and date on the left, the time, the weather and the news on the right](images/home.webp)
 
@@ -13,18 +14,38 @@ Two things to know before you start:
   WPA3-only router to "WPA2/WPA3" (transition mode). The frame says so when you choose such a
   network.
 
-![The six steps: build the image, write the USB stick, add your Wi-Fi (optional), plug the stick into the tablet, wait about 6 minutes, the frame is ready and you pair your phone](images/install.webp)
-
 ## What you need
 
 - the tablet with its charger (see [Tested on](#tested-on))
-- a USB stick of 8 GB or more, which is erased too
+- a USB stick, which is erased too: 16 GB or more for the download (the image holds the whole
+  system and is about 9 GB), 8 GB or more for a stick that `write-stick.sh` writes
 - a USB OTG adapter for the micro-USB port of the tablet
-- a Mac to write the stick. `write-stick.sh` uses `diskutil`, so Linux and Windows cannot write
-  one yet
-- [Docker](https://docs.docker.com/get-docker/) and git to build the image
+- for the download: a computer with [balenaEtcher](https://etcher.balena.io) (Mac, Windows or
+  Linux)
+- to build it yourself: a Mac to write the stick (`write-stick.sh` uses `diskutil`),
+  [Docker](https://docs.docker.com/get-docker/) and git
 
-## Build the image
+## Download the image
+
+Every [release](https://github.com/aalmi/Aludra/releases/latest) carries the install image
+`aludra-install-<version>.img.xz`, its checksum in `SHA256SUMS` and the update bundle.
+
+1. Download the image. To check it, compare the output of `shasum -a 256 <file>` (Mac, Linux) or
+   `certutil -hashfile <file> SHA256` (Windows) with the line in `SHA256SUMS`.
+2. Write the `.img.xz` to the stick with balenaEtcher, which unpacks it on the way.
+3. Unplug the stick and plug it in again. It shows a drive called `ALUDRA`. The image installs
+   nothing until you create an empty file `aludra-install.txt` there. Windows hides the ending of
+   file names: if it already shows "Text Document" as the type, name the file only `aludra-install`.
+4. Go on with [Install on the tablet](#install-on-the-tablet).
+
+The drive has only 64 MB, so photos go on a micro-SD card. The image holds the sealed system. Its
+installer erases a tablet that already holds Aludra only if the stick carries a backup of it or the
+file `aludra-no-backup.txt` ([updates.md](updates.md)). To move such a tablet to a newer version,
+[update it](updates.md) instead of installing it again.
+
+## Or build the image yourself
+
+![The six steps: build the image, write the USB stick, add your Wi-Fi (optional), plug the stick into the tablet, wait about 6 minutes, the frame is ready and you pair your phone](images/install.webp)
 
 ```sh
 git clone https://github.com/aalmi/Aludra.git

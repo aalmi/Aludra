@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" role="img" aria-label="Download the latest Aludra release">
+  <rect x="1" y="1" width="898" height="148" rx="20" fill="#161a22" stroke="#2b3240" stroke-width="2"/>
+  <g transform="translate(34 27) scale(1.0)" fill="none" stroke="#e8b84a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 33.2V26.6a4 4 0 0 1 4 -4H22.6M73.4 22.6H80a4 4 0 0 1 4 4V33.2M84 62.8V69.4a4 4 0 0 1 -4 4H73.4M22.6 73.4H16a4 4 0 0 1 -4 -4V62.8" transform="translate(-6 -6)"/>
+    <path d="M48.0 28.4L50.1 43.0L59.4 36.6L53.0 45.9L67.6 48.0L53.0 50.1L59.4 59.4L50.1 53.0L48.0 67.6L45.9 53.0L36.6 59.4L43.0 50.1L28.4 48.0L43.0 45.9L36.6 36.6L45.9 43.0Z" transform="translate(-6 -6)"/>
+  </g>
+  <text x="150" y="68" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#f4f1ea">Download the latest release</text>
+  <text x="150" y="105" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#aab2c2">Install image, update bundle and checksums</text>
+  <g transform="translate(786 45)">
+    <circle cx="30" cy="30" r="30" fill="#e8b84a"/>
+    <path d="M30 14V37M20 28L30 38L40 28M19 46H41" fill="none" stroke="#161a22" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

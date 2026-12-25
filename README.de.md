@@ -11,6 +11,8 @@ ohne Abo.
 
 <sub>Aufnahme der echten Anzeige mit Beispieldaten. Kein echtes Foto, kein echter Ort, keine echte Person.</sub>
 
+[![Das neueste Release herunterladen: Installationsimage, Update-Bündel und Prüfsummen](branding/download-banner-de.svg)](https://github.com/aalmi/Aludra/releases/latest)
+
 ## Funktionen
 
 - Eine Diashow, die zu jedem Foto Ort und Datum zeigt, gelesen aus dem Foto selbst.
@@ -39,8 +41,8 @@ ohne Abo.
 - Ein versiegeltes System mit zwei Plätzen (A/B): Signierte Updates (RAUC) werden auf den Platz
   geschrieben, der nicht läuft, und das Tablet startet das vorige System wieder, wenn das neue nicht
   hochkommt. `aludra-backup` sichert Fotos und Einstellungen auf den Stick, bevor dessen Installer
-  ein älteres System ersetzt. Gebaut und in einer virtuellen Maschine getestet, erstes Beta
-  veröffentlicht ([docs/updates.md](docs/updates.md), englisch).
+  ein älteres System ersetzt. In einer virtuellen Maschine getestet, ein Update per USB-Stick
+  auch am Tablet selbst ([docs/updates.md](docs/updates.md), englisch).
 - Ein eigener Bau mit eigenen Schlüsseln und Updates kann auch auf einem Tablet laufen
   ([docs/own-software.md](docs/own-software.md), englisch).
 
@@ -85,27 +87,85 @@ Flash-Programm wie Odin Aludra dort installieren, und der Prozessor ist ARM. War
 [docs/getting-started.md](docs/getting-started.md#other-hardware) (englisch). Ein anderes x86-Tablet braucht eine eigene Gerätedatei in
 `service/devices/`: [docs/getting-started.md](docs/getting-started.md#tested-on) (englisch).
 
-## Schnellstart
+## Installieren
 
-Das erste Beta, [0.1.0~beta1](https://github.com/aalmi/Aludra/releases/tag/v0.1.0-beta1), ist
-veröffentlicht. Die Dateien sind signiert und haben Prüfsummen (`SHA256SUMS`), dazu kommen das
-Update-Bündel, die Paketliste und der Quelltext der Debian-Pakete. Das Installationsimage dort ist
-für virtuelle Maschinen und zum Prüfen des Baus gedacht. Für einen Stick baust du das Image vorerst
-selbst, du brauchst also Docker, git und einen Mac, um den USB-Stick zu schreiben.
+Die neueste Version liegt immer auf der Seite des
+[neuesten Release](https://github.com/aalmi/Aludra/releases/latest). Werkzeuge zum Bauen brauchst du
+nicht.
+
+**Das brauchst du:** das Tablet mit Netzteil, einen USB-Stick mit 16 GB oder mehr, einen
+USB-OTG-Adapter fürs Tablet und einen Rechner (Mac, Windows oder Linux) mit
+[balenaEtcher](https://etcher.balena.io).
+
+**Die Installation löscht den Stick und das ganze Tablet, auch Windows.** Läuft auf dem Tablet schon
+Aludra? Dann [aktualisiere](#aktualisieren) es stattdessen. Der Installer weigert sich, es zu löschen.
+
+1. **Herunterladen:** `aludra-install-<Version>.img.xz` vom
+   [neuesten Release](https://github.com/aalmi/Aludra/releases/latest). Entpacken musst du die Datei
+   nicht.
+2. **Stick schreiben:** balenaEtcher öffnen, die Datei wählen, den Stick wählen, auf *Flash* klicken.
+3. **Installation erlauben:** Zieh den Stick ab und steck ihn neu an. Es erscheint ein kleines
+   Laufwerk namens `ALUDRA`. Leg darauf eine leere Textdatei mit dem Namen `aludra-install.txt` an.
+   Ohne diese Datei installiert der Stick nichts. Zeigt Windows als Typ schon „Textdokument“, nenne
+   sie nur `aludra-install`.
+4. **Tablet vom Stick starten:** Auf einem Tablet mit Windows über *Einstellungen → Wiederherstellung
+   → Erweiterter Start → Ein Gerät verwenden*. Secure Boot muss aus sein
+   ([mehr zu diesem Schritt](docs/getting-started.md#install-on-the-tablet), englisch).
+5. **Etwa 6 Minuten warten.** Sagt der Bildschirm, dass es fertig ist, schaltet sich das Tablet aus.
+   Zieh den Stick ab und schalte das Tablet ein. Aludra fragt nach Sprache und Land. Danach
+   richtest du in den Einstellungen das WLAN ein und koppelst dein Handy.
+
+Fotos kommen auf eine Micro-SD-Karte, oder du lädst sie mit dem Handy hoch. Der Installer lief auf
+dem Winpad X9 von einem selbst gebauten Stick. Der Weg mit dem heruntergeladenen Image und
+balenaEtcher wurde noch auf keinem Tablet ausprobiert,
+[sag uns](https://github.com/aalmi/Aludra/issues) also gern, wie es lief. Mehr dazu:
+[docs/getting-started.md](docs/getting-started.md) (englisch).
+
+## Aktualisieren
+
+Fotos und Einstellungen bleiben erhalten.
+
+**Über WLAN.** Aludra sucht einmal am Tag nach einer neuen Version und installiert sie nachts, wenn
+das Netzteil steckt. Sofort suchen: *Einstellungen › Allgemein › Softwareupdate* öffnen und auf
+*Jetzt suchen* tippen.
+
+**Mit USB-Stick oder SD-Karte:**
+
+1. Lade `aludra-<Version>.raucb` vom
+   [neuesten Release](https://github.com/aalmi/Aludra/releases/latest) herunter.
+2. Kopiere die Datei auf eine SD-Karte oder einen USB-Stick (FAT32 oder exFAT), nicht in einen
+   Ordner. Der Stick, von dem du installiert hast, ist dafür zu klein.
+3. Steck sie ins Tablet. Das Tablet liest nur ein Laufwerk, nimm also vorher eine andere Karte
+   heraus.
+4. Öffne *Einstellungen › Allgemein › Softwareupdate* und tippe auf *Von der SD-Karte installieren*.
+   Der Knopf heißt auch beim Stick so.
+5. Ist das Update geladen, zieh den Stick ab, schließ das Netzteil an, tippe auf *Jetzt* und dann auf
+   *Installieren*. Der Akku braucht mindestens 50 %.
+
+**Ein selbst gebautes System** findet über WLAN nichts, wenn es ohne Update-Adresse gebaut wurde.
+Aktualisiere es einmal wie oben mit der Datei des Release, danach geht es auch über WLAN. Ein System,
+das ohne das Wort `sealed` gebaut wurde, nimmt keine Updates an und muss neu installiert werden.
+Mehr: [docs/updates.md](docs/updates.md) (englisch).
+
+## Selbst bauen
+
+Für eigene Änderungen und eigene Schlüssel. Du brauchst Docker, git und einen Mac, um den Stick zu
+schreiben.
 
 ```sh
 git clone https://github.com/aalmi/Aludra.git
 cd Aludra
-build/run.sh
+build/run.sh sealed
 diskutil list external
-sudo ./write-stick.sh diskN install
+sudo ./write-stick.sh diskN sealed install
 ```
 
-![Die sechs Schritte: Image bauen, USB-Stick schreiben, WLAN ergänzen (optional), Stick ins Tablet stecken, etwa 6 Minuten warten, der Rahmen ist fertig und du koppelst dein Handy](docs/images/install.webp)
-
 `diskN` ist der Name deines USB-Sticks in der Liste (zum Beispiel `disk4`, auf jedem Mac anders).
-Prüfe die Größe, bevor du ihn eintippst. **Die Installation löscht das Tablet vollständig, auch Windows.** Alle Schritte, Optionen und die
-Dateien auf der Karte: [docs/getting-started.md](docs/getting-started.md) (englisch).
+Prüfe die Größe, bevor du ihn eintippst. Alle Optionen:
+[docs/getting-started.md](docs/getting-started.md) und
+[docs/own-software.md](docs/own-software.md) (englisch).
+
+![Die sechs Schritte: Image bauen, USB-Stick schreiben, WLAN ergänzen (optional), Stick ins Tablet stecken, etwa 6 Minuten warten, der Rahmen ist fertig und du koppelst dein Handy](docs/images/install.webp)
 
 ## Dokumentation
 
@@ -113,7 +173,7 @@ Die Dokumente sind englisch.
 
 | Seite | Inhalt |
 |---|---|
-| [docs/getting-started.md](docs/getting-started.md) | bauen, Stick schreiben, installieren, getestete Geräte |
+| [docs/getting-started.md](docs/getting-started.md) | herunterladen oder bauen, Stick schreiben, installieren, getestete Geräte |
 | [docs/architecture.md](docs/architecture.md) | Dienst, Anzeige, Handy-Seite, die API |
 | [docs/plugins.md](docs/plugins.md) | ein Plugin schreiben |
 | [docs/translations.md](docs/translations.md) | Sprachen und wie man eine hinzufügt |

@@ -9,6 +9,8 @@ The project is called **Aludra**, after the star η Canis Majoris: a picture fra
 - `logo-tile.svg`: the logo in white on a black tile, for home-screen and app icons.
 - `logo-tile-180.png`: that tile at 180 × 180, the icon an iPhone puts on its home screen. Drawn by
   `start_logo.py --tile`. `remote/page/apple-touch-icon.png` is a copy.
+- `download-banner.svg`, `download-banner-de.svg`: the banner at the top of `README.md` and
+  `README.de.md`. It links to the latest release and names no version, so it does not age.
 - `logo-boot.svg`: reference for the boot screen: white on black, the four corners draw themselves, the star
   appears, then the bar fills. On the device logo and bar stand from the first moment and the bar fills with
   the start (drawing the corners would make the logo that is already there vanish first).

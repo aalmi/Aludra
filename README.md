@@ -10,6 +10,8 @@ the time, the weather and a few more things you choose. No cloud, no account, no
 
 <sub>Recording of the real display with example data. No real photo, place or person.</sub>
 
+[![Download the latest release: install image, update bundle and checksums](branding/download-banner.svg)](https://github.com/aalmi/Aludra/releases/latest)
+
 ## Features
 
 - A slideshow that shows where and when each photo was taken, read from the photo itself.
@@ -36,7 +38,7 @@ the time, the weather and a few more things you choose. No cloud, no account, no
 - A sealed system with two slots (A/B): signed updates (RAUC) are written to the slot that is not
   running, and the tablet starts the previous system again if the new one does not come up.
   `aludra-backup` saves photos and settings to the stick before its installer replaces an older
-  system. Built and tested in a virtual machine, first Beta released
+  system. Tested in a virtual machine, and an update from a USB stick on the tablet itself
   ([docs/updates.md](docs/updates.md)).
 - Your own build, with your own keys and updates, can run on a tablet too
   ([docs/own-software.md](docs/own-software.md)).
@@ -81,33 +83,83 @@ Aludra on them, and their processor is ARM. Why only x86 and what a port to othe
 take: [docs/getting-started.md](docs/getting-started.md#other-hardware). Another x86 tablet needs a device file of its own in `service/devices/`:
 [docs/getting-started.md](docs/getting-started.md#tested-on).
 
-## Quick start
+## Install
 
-The first Beta, [0.1.0~beta1](https://github.com/aalmi/Aludra/releases/tag/v0.1.0-beta1), is out.
-Its files are signed and come with checksums (`SHA256SUMS`), the update bundle, the package list and
-the source of the Debian packages. The whole-disk install image in it is meant for virtual machines
-and for checking the build. For a stick you still build the image yourself for now, so you need
-Docker, git and a Mac to write the USB stick.
+The newest version is always on the
+[latest release](https://github.com/aalmi/Aludra/releases/latest) page. You need no build tools.
+
+**What you need:** the tablet with its charger, a USB stick of 16 GB or more, a USB OTG adapter for
+the tablet, and a Mac, Windows or Linux computer with [balenaEtcher](https://etcher.balena.io).
+
+**Installing erases the stick and the whole tablet, Windows included.** Does the tablet already run
+Aludra? Then [update](#update) it instead. The installer refuses to erase it.
+
+1. **Download** `aludra-install-<version>.img.xz` from the
+   [latest release](https://github.com/aalmi/Aludra/releases/latest). You do not have to unpack it.
+2. **Write the stick.** Open balenaEtcher, choose the file, choose the stick, click *Flash*.
+3. **Allow the installation.** Unplug the stick and plug it in again. A small drive called `ALUDRA`
+   appears. Create an empty text file named `aludra-install.txt` on it. Without this file the stick
+   installs nothing. If Windows already shows the type "Text Document", name it only
+   `aludra-install`.
+4. **Start the tablet from the stick.** On a tablet with Windows: *Settings → Recovery → Advanced
+   startup → Use a device*. Secure Boot has to be off
+   ([more about this step](docs/getting-started.md#install-on-the-tablet)).
+5. **Wait about 6 minutes.** When the screen says that it is done, the tablet switches off. Take out
+   the stick and switch the tablet on. Aludra asks for language and country. Then set up the Wi-Fi
+   in the settings and pair your phone.
+
+Put your photos on a micro-SD card or upload them with your phone. The installer has run on the
+Winpad X9 from a stick we built ourselves. The way with the downloaded image and balenaEtcher has
+not been tried on a tablet yet, so please [tell us](https://github.com/aalmi/Aludra/issues) how it
+went. More details: [docs/getting-started.md](docs/getting-started.md).
+
+## Update
+
+Photos and settings stay.
+
+**Over Wi-Fi.** Aludra looks for a new version once a day and installs it at night while the charger
+is plugged in. To look right away, open *Settings › General › Software update* and tap *Check now*.
+
+**With a USB stick or SD card:**
+
+1. Download `aludra-<version>.raucb` from the
+   [latest release](https://github.com/aalmi/Aludra/releases/latest).
+2. Copy it onto an SD card or a USB stick (FAT32 or exFAT), not into a folder. The stick you
+   installed from is too small for it.
+3. Put it into the tablet. The tablet reads only one drive, so take out any other card first.
+4. Open *Settings › General › Software update* and tap *Install from SD card*. The button has this
+   name for a stick too.
+5. When the update is loaded, take out the stick, connect the charger, tap *Now* and then *Install*.
+   The battery needs at least 50 %.
+
+**A system you built yourself** finds nothing over Wi-Fi if it was built without an update address.
+Update it once with the release file as above, after that Wi-Fi works too. A system built without the
+word `sealed` takes no updates and has to be installed again. More:
+[docs/updates.md](docs/updates.md).
+
+## Build it yourself
+
+For your own changes and your own keys. You need Docker, git and a Mac to write the stick.
 
 ```sh
 git clone https://github.com/aalmi/Aludra.git
 cd Aludra
-build/run.sh
+build/run.sh sealed
 diskutil list external
-sudo ./write-stick.sh diskN install
+sudo ./write-stick.sh diskN sealed install
 ```
 
-![The six steps: build the image, write the USB stick, add your Wi-Fi (optional), plug the stick into the tablet, wait about 6 minutes, the frame is ready and you pair your phone](docs/images/install.webp)
-
 `diskN` is the name of your USB stick in the list (for example `disk4`, different on every Mac).
-Check the size before you type it. **Installing erases the tablet completely, Windows included.** All steps, options and the files
-on the card: [docs/getting-started.md](docs/getting-started.md).
+Check the size before you type it. All options: [docs/getting-started.md](docs/getting-started.md)
+and [docs/own-software.md](docs/own-software.md).
+
+![The six steps: build the image, write the USB stick, add your Wi-Fi (optional), plug the stick into the tablet, wait about 6 minutes, the frame is ready and you pair your phone](docs/images/install.webp)
 
 ## Documentation
 
 | Page | What |
 |---|---|
-| [docs/getting-started.md](docs/getting-started.md) | build, write the stick, install, tested devices |
+| [docs/getting-started.md](docs/getting-started.md) | download or build, write the stick, install, tested devices |
 | [docs/architecture.md](docs/architecture.md) | service, display, phone page, the API |
 | [docs/plugins.md](docs/plugins.md) | write a plugin |
 | [docs/translations.md](docs/translations.md) | languages and how to add one |

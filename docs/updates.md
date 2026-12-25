@@ -4,11 +4,11 @@ The sealed system is a second disk layout: two read-only system partitions, each
 by block. A signed update is written to the one that is not running. If the new system does not
 come up healthy, the tablet starts the previous one again.
 
-Where this stands today: all of it is built and tested in a virtual machine, but there is no
-published release yet, the repository does not carry the project's root certificate yet, and
-`build/run.sh` still builds the older layout with one system partition unless you ask for
-`sealed`. A tablet with the older layout takes no updates and is updated by a new installation
-from the stick.
+Where this stands today: the [releases](https://github.com/aalmi/Aludra/releases/latest) carry the
+sealed system and signed updates. All of it is tested in a virtual machine, and an update from a
+USB stick has run on the Winpad X9. `build/run.sh` still builds the older layout with one system
+partition unless you ask for `sealed`. A tablet with the older layout takes no updates and is
+updated by a new installation from the stick.
 
 ## Layout on the device
 

@@ -23,7 +23,7 @@ starts any stick you give it. This page goes through it.
 ## 1. Build your own system
 
 Check out the source of the release you want to start from (the notes of each release name its
-tag) and follow [getting-started.md](getting-started.md#build-the-image), with these additions:
+tag) and follow [getting-started.md](getting-started.md#or-build-the-image-yourself), with these additions:
 
 - **Access.** Put your SSH public key into `build/authorized_keys`. Then the SSH server runs and
   takes that key for root. `ROOT_PW=…` sets a password for root on the console as well. The key
