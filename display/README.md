@@ -33,7 +33,8 @@ qml/Frame/           module `Frame`, the only thing plugins import besides QtQui
 tests/               mock service, test harness and tests (logic/, gpu/, real/, units/); FrameTest/ is the
                      module the tests of the plugins import (PluginTestCase)
 tools/               container, build, check, check of one plugin, comparison with the reference
-                     pictures, measuring the large views on the device (measure_views.py)
+                     pictures, measuring the large views (measure_views.py) and the photos with
+                     their slow zoom (measure_photos.py) on the device
 ../plugins/<id>/     display parts of the plugins: Card.qml, Detail.qml, <Name>Look/Words/Model.qml,
                      and in tests/ what the checks here need of a plugin: example data and views
 ```
