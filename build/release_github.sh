@@ -4,7 +4,8 @@
 # Keeps non-trivial shell logic out of the workflow YAML so shellcheck and tests cover it.
 # Subcommands:
 #   fetch-channels <dir>
-#   upload-channels <dir>
+#   upload-channels <dir> [file...]
+#   released-packages <dir>
 #   sign-in-container <system> <roothash> <version> <factory-keys> <out-bundle>
 #   verify-channel-bundle <factory-keys> <bundle-url>
 #   check-released-line <new-tag> <main-commit>
@@ -34,9 +35,13 @@ fetch_channels() {
 }
 
 upload_channels() {
-    local dir=$1
+    local dir=$1 wanted=" ${*:2} "
     local files=() name
-    for name in stable.json beta.json channel-state.json packages.txt; do
+    # One after the other, the state first: with it a stop holds, wherever the rest breaks off,
+    # and the same run started again does what is missing.
+    for name in channel-state.json stopped-packages.txt stable.json beta.json packages.txt; do
+        # Named files only, if any are named: an upload takes the old file away first.
+        [[ $wanted = "  " || $wanted = *" $name "* ]] || continue
         [ ! -f "$dir/$name" ] || files+=("$dir/$name")
     done
     [ ${#files[@]} -gt 0 ] || fail "no channel files to upload in $dir"
@@ -45,7 +50,19 @@ upload_channels() {
             --title "Update-Kanaele" \
             --notes "Maschinenlesbare Kanalzeiger (stable.json, beta.json) fuer Aludra."
     fi
-    gh release upload "$CHANNELS_TAG" --clobber "${files[@]}"
+    for name in "${files[@]}"; do
+        gh release upload "$CHANNELS_TAG" --clobber "$name"
+    done
+}
+
+# After a stop: packages.txt is again the list of the release beta.json names, taken from its
+# assets. The daily run compares that list with the Debian security archive.
+released_packages() {
+    local dir=$1 tag
+    tag=$(python3 -c 'import json, sys
+print(json.load(open(sys.argv[1]))["url"].split("/")[-2])' "$dir/beta.json")
+    gh release download "$tag" --pattern packages.txt --dir "$dir" --clobber
+    [ -s "$dir/packages.txt" ] || fail "the release $tag holds no packages.txt"
 }
 
 sign_in_container() {
@@ -158,7 +175,8 @@ cmd=${1:-}
 shift || true
 case "$cmd" in
     fetch-channels) [ $# = 1 ] || fail "fetch-channels <dir>"; fetch_channels "$1" ;;
-    upload-channels) [ $# = 1 ] || fail "upload-channels <dir>"; upload_channels "$1" ;;
+    upload-channels) [ $# -ge 1 ] || fail "upload-channels <dir> [file...]"; upload_channels "$@" ;;
+    released-packages) [ $# = 1 ] || fail "released-packages <dir>"; released_packages "$1" ;;
     sign-in-container) [ $# = 5 ] || fail "sign-in-container <sys> <hash> <ver> <keys> <out>"; sign_in_container "$@" ;;
     verify-channel-bundle) [ $# = 2 ] || fail "verify-channel-bundle <keys> <url>"; verify_channel_bundle "$@" ;;
     check-released-line) [ $# = 2 ] || fail "check-released-line <new-tag> <main-commit>"; check_released_line "$@" ;;

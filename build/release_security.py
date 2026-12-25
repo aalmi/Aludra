@@ -209,11 +209,18 @@ def find_urgent_cves(updates: list[dict[str, str]], tracker: dict[str, Any]) -> 
 
 
 def next_security_version(channels_dir: Path, now: float) -> str:
-    """Choose the next monotonic `<base>-sec<YYYYMMDD>` version above Beta and Stabil."""
+    """Choose the next monotonic `<base>-sec<YYYYMMDD>` version above Beta and Stabil.
+
+    Above a stopped one of the same release too: its tag exists, and a device may already run it.
+    """
     beta = release_channels.read_json(channels_dir / "beta.json")
     stable = release_channels.read_json(channels_dir / "stable.json")
     current = versions.highest(str(stable.get("version", "")), str(beta.get("version", "")))
     base = release_channels.release_of(current) if current else "1.0"
+    state = release_channels.read_json(channels_dir / release_channels.STATE_FILE)
+    stopped = str(state.get("stopped_security_version", ""))
+    if stopped and release_channels.release_of(stopped) == base:
+        current = versions.highest(current, stopped)
     stamp = datetime.datetime.fromtimestamp(int(now), tz=datetime.timezone.utc).strftime("%Y%m%d")
     candidate = f"{base}-sec{stamp}"
     suffix = 2
@@ -242,6 +249,26 @@ def _decide_build(
     return False, "weekly_cadence"
 
 
+def _only_stopped(updates: list[dict[str, str]], state: dict[str, Any], channels_dir: Path) -> bool:
+    """Tell whether the publisher stopped a security update that held all of these already.
+
+    Otherwise the daily run would build the stopped update again, an urgent one the next day.
+    A new release that was stopped holds back nothing: stable still needs its security updates.
+    """
+    stopped = str(state.get("stopped_security_version", ""))
+    beta = release_channels.read_json(channels_dir / "beta.json")
+    release = release_channels.release_of(str(beta.get("version", "")))
+    listed = channels_dir / release_channels.STOPPED_PACKAGES_FILE
+    if not stopped or release_channels.release_of(stopped) != release or not listed.is_file():
+        return False
+    held = parse_packages_txt(listed.read_text(encoding="utf-8"))
+    return all(
+        item["package"] not in held
+        or compare_debian(item["available"], held[item["package"]][0]) <= 0
+        for item in updates
+    )
+
+
 def _urgent_for(updates: list[dict[str, str]], tracker_path: Path | None) -> list[str]:
     if not updates:
         return []
@@ -262,6 +289,8 @@ def assess(
     urgent = _urgent_for(updates, opts.tracker_path)
     state = release_channels.read_json(channels_dir / release_channels.STATE_FILE)
     build, reason = _decide_build(updates, urgent, state, moment, opts.force)
+    if build and not opts.force and _only_stopped(updates, state, channels_dir):
+        build, reason = False, "stopped"
     promote_ready, promote_reason, _ = release_channels.promote_due(
         channels_dir, auto_security=True, now=moment
     )

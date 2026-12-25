@@ -320,6 +320,46 @@ class ReleaseGithubHelperTest(ScriptCase):
             gh_calls,
         )
 
+    def test_after_a_stop_the_package_list_is_the_one_of_the_release(self) -> None:
+        channels = self.work / "channels"
+        channels.mkdir()
+        url = "https://github.com/example/aludra/releases/download/v1.3/aludra-1.3.raucb"
+        (channels / "beta.json").write_text(json.dumps({"version": "1.3", "url": url}) + "\n")
+        script = self.project / "build/release_github.sh"
+        missing = self.run_bash(script, "released-packages", str(channels))
+        self.check("without a list it fails", missing != 0, self.output)
+        (channels / "packages.txt").write_text("# pkg\n")
+        status = self.run_bash(script, "released-packages", str(channels))
+        wanted = ["release", "download", "v1.3", "--pattern", "packages.txt"]
+        calls = self.called("gh")
+        self.check("it comes from the release beta names", status == 0, self.output)
+        self.check("by its tag", any(call[:5] == wanted for call in calls), calls)
+        stop = split_jobs(SECURITY_WF.read_text(encoding="utf-8"))[1]["stop-beta"]
+        steps = re.findall(r"^ +\S+ (?:-B )?build/release_\w+\.\w+ ([\w-]+)", stop, re.MULTILINE)
+        wanted_steps = ["fetch-channels", "stop", "upload-channels"]
+        wanted_steps += ["released-packages", "upload-channels"]
+        self.check("the stop goes out before the list is fetched", steps == wanted_steps, steps)
+
+    def test_the_state_goes_up_first_and_every_file_by_itself(self) -> None:
+        channels = self.work / "channels"
+        channels.mkdir()
+        order = ["channel-state.json", "stopped-packages.txt", "stable.json", "beta.json"]
+        order.append("packages.txt")
+        for name in order:
+            (channels / name).write_text("{}\n")
+        status = self.run_bash(
+            self.project / "build/release_github.sh", "upload-channels", str(channels)
+        )
+        sent = [call[4:] for call in self.called("gh") if call[:2] == ["release", "upload"]]
+        self.check("upload succeeds", status == 0, self.output)
+        self.check("in this order", sent == [[str(channels / name)] for name in order], sent)
+        before = len(self.called("gh"))
+        self.run_bash(
+            self.project / "build/release_github.sh", "upload-channels", str(channels), "beta.json"
+        )
+        named = [call[4:] for call in self.called("gh")[before:] if call[1] == "upload"]
+        self.check("only what is named", named == [[str(channels / "beta.json")]], named)
+
     def test_publish_release_compresses_install_image_and_creates_release(self) -> None:
         assets = self.work / "assets"
         assets.mkdir()
