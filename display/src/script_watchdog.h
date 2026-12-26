@@ -72,6 +72,11 @@ class ScriptWatchdog : public QObject, public QQmlParserStatus
     // parts from. Empty: every file counts for itself.
     Q_PROPERTY(QUrl buildingBlocks READ buildingBlocks WRITE setBuildingBlocks NOTIFY
                    buildingBlocksChanged)
+    // The directory of the frame's own QML (ending in "/"), and the file or directory whose part
+    // is being created right now (empty: none). A part is created piece by piece from the event
+    // loop, in events of the window or of Qt itself: such an event stands for that part.
+    Q_PROPERTY(QUrl frameFiles READ frameFiles WRITE setFrameFiles NOTIFY frameFilesChanged)
+    Q_PROPERTY(QString creating READ creating WRITE setCreating NOTIFY creatingChanged)
     // The file aborts are written down in. Empty: none. A property, so that it is set before
     // anything is asked of the service (a binding comes before every Component.onCompleted).
     Q_PROPERTY(QString recordFile READ recordFile WRITE setRecordFile NOTIFY recordFileChanged)
@@ -91,6 +96,10 @@ public:
     Q_INVOKABLE void runAs(const QString &file, const QJSValue &work);
     // The file that is named when JavaScript is aborted while an event of `object` is handled.
     Q_INVOKABLE QString fileOf(QObject *object) const;
+    QUrl frameFiles() const { return QUrl(m_frameFiles); }
+    void setFrameFiles(const QUrl &directory);
+    QString creating() const { return m_creating; }
+    void setCreating(const QString &file);
     QString recordFile() const { return m_recordFile; }
     void setRecordFile(const QString &path);
     // What was aborted and not forgotten since the device started, by an earlier display too,
@@ -105,6 +114,8 @@ public:
 signals:
     void limitMsChanged();
     void buildingBlocksChanged();
+    void frameFilesChanged();
+    void creatingChanged();
     void recordFileChanged();
     // JavaScript was aborted. `file` is the address of the QML file it belongs to (empty: not
     // known).
@@ -116,8 +127,8 @@ protected:
 private:
     qint64 windowMs() const;
     void watch();
-    void suspect(const QString &file);
-    QString suspected();
+    QString named() const;
+    void suspectNamed();
     void answer(quint64 probe);
     void resume();
     void stop();
@@ -138,12 +149,17 @@ private:
     QObject *m_lastReceiver = nullptr;
     QString m_workingFor;
     QString m_buildingBlocks;
+    QString m_frameFiles;
+    QString m_creating;
     QString m_recordFile;
     AbortRecord m_record;
     // The file to name should the delivery that runs now be aborted: worked out before, as the
     // thread cannot look at objects while the window's thread uses them.
     std::mutex m_suspectMutex;
     QString m_suspect;
+    // The suspect at the moment of the abort. Written before m_interrupting is set and read
+    // while it is.
+    QString m_aborted;
     std::mutex m_mutex;
     std::condition_variable m_stopping;
     bool m_stopped = false;

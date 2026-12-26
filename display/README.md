@@ -221,8 +221,13 @@ it otherwise: it runs in the display's process and reaches the service as the di
   work outside JavaScript, and waiting without computing (the service restarts a silent display). Aborted but not counted against a plugin (so no plugin is switched
   off): a loop in a binding of the part that reads the frame's values directly (`Style`,
   `Device`) and runs when those change, one at a step of `Pace` at the rate of the display
-  (`stepMs` 0, driven by the window, not by a timer of the block), and in some cases one while the
-  part is created (`Component.onCompleted`). Tested in C++ (`tests/units/tst_script_watchdog.cpp`):
+  (`stepMs` 0, driven by the window, not by a timer of the block), and one while a card is created
+  at the same time as another (each card has been created once alone before that, `placementOf`,
+  and that counts). While a part is created, Qt handles events of its own or of the window:
+  `PluginSlot` says whose part it is (`PluginCatalog.creating`), and such an event stands for that
+  plugin. Of several at a time the large view is meant. This is a suspicion: one of the loops above
+  that belongs to another plugin and runs at just that moment is put down to the plugin whose part
+  is being created. Tested in C++ (`tests/units/tst_script_watchdog.cpp`):
   a QML test waits from JavaScript, and an abort would end that waiting JavaScript too. What the
   frame makes of an abort and which file is named is `tests/logic/tst_plugins.qml` and
   `tst_plugin_blocking.qml`.
@@ -271,7 +276,7 @@ copy. Without the volume (as on GitHub) everything is compiled.
 | `tests/gpu/` | the shaders really draw (rounded pictures, the sphere with its map, light and stand-in, the moon, the soft shadow of captions with its contrast on a white photo) | headless Wayland (cage), software GL |
 | `tests/real/` | the display and its settings against the real service in test mode with mock sources | offscreen, software |
 | `tests/stop_signals.py` | the real program ends with status 0 on SIGTERM and on SIGINT | offscreen, software |
-| `tests/crash_restart.py` | the real program, crashed each time its watchdog aborts a widget: the third start no longer loads that widget, reports it and drops the record | offscreen, software |
+| `tests/crash_restart.py` | the real program, crashed each time its watchdog aborts a widget (one that never ends when it is handed data, one whose large view is never finished being created): the third start no longer loads that widget, reports it and drops the record | offscreen, software |
 
 The tests run in the display's own test program (`tests/main.cpp`, Qt Quick Test) so that the
 guards for network and files are the real ones. `tests/mock_service.py` stands in for the service

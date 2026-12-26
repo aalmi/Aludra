@@ -29,6 +29,9 @@ Item {
     // The part is handed what the contract names (follows `loaded`, set through `run`).
     property bool handed: false
     readonly property bool failed: loader.status === Loader.Error
+    // The entry whose part is being created (noteMaking). Null: none.
+    property var makingFor: null
+    property bool makingLarge: false
     // The part says that it has nothing to show right now (optional property `empty`).
     readonly property bool partEmpty: loaded && member("empty") === true
     readonly property bool available: entry !== null && showsPart && !failed && !partEmpty
@@ -98,6 +101,21 @@ Item {
             work();
     }
 
+    // Tells the catalog whose part is being created here: a loop in it is then put down to its
+    // plugin, though Qt creates it piece by piece on its own (PluginCatalog.creating).
+    function noteMaking() {
+        const next = loader.status === Loader.Loading ? entry : null;
+        const large = next !== null && part === next.detail;
+        if (next === makingFor && large === makingLarge)
+            return;
+        if (typeof makingFor?.making === "function")
+            makingFor.making(root, false, false);
+        makingFor = next;
+        makingLarge = large;
+        if (typeof next?.making === "function")
+            next.making(root, large, true);
+    }
+
     // Takes over a value that changed outside. Its binding below hands it to the part at once.
     function give(name: string, value: var) {
         run(() => {
@@ -114,7 +132,12 @@ Item {
     }
 
     // Whichever of the two is set first: the state of the plugin is looked up once both are there.
-    onEntryChanged: refresh()
+    onEntryChanged: {
+        refresh();
+        noteMaking();
+    }
+    // Another part of the same kind can follow while the one before is still being created.
+    onPartChanged: noteMaking()
     onServiceStateChanged: refresh()
     onActiveChanged: give("givenActive", active)
     onControlsChanged: give("givenControls", controls)
@@ -136,6 +159,10 @@ Item {
         root.handed = root.loaded;
     })
     Component.onCompleted: refresh()
+    Component.onDestruction: {
+        if (typeof makingFor?.making === "function")
+            makingFor.making(root, false, false);
+    }
     onFailedChanged: {
         if (failed)
             console.warn("plugin " + (entry?.id ?? "?") + ": display part switched off (it did not load)");
@@ -156,6 +183,7 @@ Item {
         asynchronous: true
         active: root.entry !== null && root.showsPart
         sourceComponent: root.part
+        onStatusChanged: root.noteMaking()
     }
 
     Binding {

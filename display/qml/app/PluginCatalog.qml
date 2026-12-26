@@ -16,8 +16,9 @@ Item {
     // Names the plugin whose JavaScript blocked the display (runFor). Null: nobody watches.
     property ScriptWatchdog watchdog: null
     // Usable plugins in the order of the user: {id, name, slot, card, detail (or null), session,
-    // run}. Replaced only when the list changes. `run(work)` runs work of the frame that runs
-    // code of the plugin (new data handed to its part), see runFor.
+    // run, making}. Replaced only when the list changes. `run(work)` runs work of the frame that
+    // runs code of the plugin (new data handed to its part), see runFor. `making(slot, large,
+    // making)` says that a part of it is being created, see noteMaking.
     property var entries: []
     // True once every listed plugin has been compiled or left out.
     property bool settled: false
@@ -39,6 +40,17 @@ Item {
     // A strike longer ago than this is forgotten: two slow moments weeks apart (more to compute
     // than usual) do not switch off a plugin that otherwise behaves.
     property double strikeMemoryMs: 6 * 3600 * 1000
+    // The parts being created in the bar and the large area: {slot, path, large}.
+    property var makings: []
+    // The plugin a loop is put down to that runs while its part is created. Large views first: a
+    // card has been created once before under its own name (placementOf). Several of a kind:
+    // nobody knows which, so none. It is a suspicion: a loop of another plugin at that very moment
+    // counts against it too, if no event of that plugin set it off. Hence two within the time.
+    readonly property string creating: {
+        const large = makings.filter(making => making.large);
+        const suspects = large.length > 0 ? large : makings;
+        return suspects.length === 1 ? fileUrl(suspects[0].path) + "/" : "";
+    }
     // The listed plugins that are switched on, as the service state names them.
     property var wanted: []
     property string signature: ""
@@ -164,6 +176,18 @@ Item {
             watchdog.runAs(fileUrl(path) + "/", work);
     }
 
+    // `slot` (a PluginSlot) starts creating a part of the plugin at `path`, or is done with it.
+    function noteMaking(slot: Item, path: string, large: bool, making: bool) {
+        const others = makings.filter(other => other.slot !== slot);
+        makings = !making ? others : others.concat([
+            {
+                "slot": slot,
+                "path": path,
+                "large": large
+            }
+        ]);
+    }
+
     // The JavaScript running in `file` was aborted because it blocked the display. A plugin is
     // switched off the second time within `strikeMemoryMs`: once may be a slow moment of the device.
     function noteInterrupted(file: string) {
@@ -255,7 +279,8 @@ Item {
                     "card": records[plugin.id].card,
                     "detail": records[plugin.id].detail,
                     "session": records[plugin.id].session,
-                    "run": work => root.runFor(plugin.path, work)
+                    "run": work => root.runFor(plugin.path, work),
+                    "making": (slot, large, making) => root.noteMaking(slot, plugin.path, large, making)
                 }));
         settled = true;
         releasing.restart();

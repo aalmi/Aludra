@@ -186,6 +186,8 @@ Item {
         id: watchdog
 
         buildingBlocks: Qt.resolvedUrl("../Frame/")
+        frameFiles: Qt.resolvedUrl("../")
+        creating: catalog.creating
         recordFile: root.abortsFile
         onInterrupted: file => catalog.noteInterrupted(file)
     }

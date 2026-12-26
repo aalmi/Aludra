@@ -181,6 +181,35 @@ private slots:
         QVERIFY(root->property("after").toInt() >= 1);
     }
 
+    void whatRunsWhileAPartIsCreatedIsNamedAfterIt_data()
+    {
+        QTest::addColumn<QUrl>("frameFiles");
+        QTest::addColumn<QString>("creating");
+        QTest::addColumn<QString>("named");
+        const QUrl directory = partFile.resolved(QUrl(u"."_s));
+        const QString file = partFile.toString();
+        QTest::newRow("an event of the frame") << directory << otherPart << otherPart;
+        QTest::newRow("an event of another plugin") << QUrl() << otherPart << file;
+        QTest::newRow("nothing is being created") << directory << QString() << file;
+    }
+
+    // Qt creates a part piece by piece in events of the frame or of its own.
+    void whatRunsWhileAPartIsCreatedIsNamedAfterIt()
+    {
+        QFETCH(QUrl, frameFiles);
+        QFETCH(QString, creating);
+        QQmlEngine engine;
+        const std::unique_ptr<QObject> root = create(engine, endless);
+        QVERIFY(root != nullptr);
+        frame::ScriptWatchdog *watchdog = watchdogOf(root.get());
+        watchdog->setFrameFiles(frameFiles);
+        watchdog->setCreating(creating);
+        QSignalSpy aborted(watchdog, &frame::ScriptWatchdog::interrupted);
+        runUntil(engine, watchdog, [&] { return aborted.count() >= 1; }, patienceMs);
+        QVERIFY(aborted.count() >= 1);
+        QTEST(aborted.at(0).at(0).toString(), "named");
+    }
+
     // An abort can crash the display: who is at fault has to be on record for the next one.
     void whoIsAbortedIsOnRecordForTheNextDisplay()
     {

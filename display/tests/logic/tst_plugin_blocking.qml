@@ -98,6 +98,47 @@ Harness {
             compare(later.turned, false, "the frame's code went on after the abort");
         }
 
+        // The slot says whose part is being created, and that it is done (the loop itself is
+        // tests/crash_restart.py).
+        function test_a_part_being_created_is_known() {
+            hand({});
+            compare(catalog.makings, []);
+            const entry = slot.entry;
+            slot.part = null;
+            slot.part = entry.card;
+            compare(catalog.creating, "file://" + harness.serviceState.plugin("blocking").path + "/");
+            tryVerify(() => slot.handed);
+            compare(catalog.creating, "");
+            // Another part follows while this one is still being created.
+            slot.part = null;
+            slot.part = entry.card;
+            verify(!catalog.makings[0].large);
+            slot.entry = Object.assign({}, entry, {
+                "card": null,
+                "detail": entry.card
+            });
+            verify(catalog.makings[0].large);
+            slot.entry = entry;
+            // Gone in the middle of it.
+            slot.part = null;
+            slot.part = entry.card;
+            slot.entry = null;
+            compare(catalog.makings, []);
+        }
+
+        function test_of_several_parts_the_only_large_view_is_meant() {
+            const [one, two, three] = [slot, harness.stage, harness.surface];
+            catalog.noteMaking(one, "/plugins/a b", false, true);
+            compare(catalog.creating, "file:///plugins/a%20b/");
+            catalog.noteMaking(two, "/plugins/two", false, true);
+            compare(catalog.creating, "", "one of two cards: nobody knows which");
+            catalog.noteMaking(three, "/plugins/three", true, true);
+            compare(catalog.creating, "file:///plugins/three/");
+            for (const maker of [one, two, three])
+                catalog.noteMaking(maker, "", false, false);
+            compare(catalog.creating, "");
+        }
+
         // The timer that steps a `Pace` is declared in the frame's file. The handlers it sets off
         // are the part's.
         function test_a_building_block_stands_for_the_part_that_uses_it() {

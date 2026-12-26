@@ -71,6 +71,24 @@ void ScriptWatchdog::setBuildingBlocks(const QUrl &directory)
     emit buildingBlocksChanged();
 }
 
+void ScriptWatchdog::setFrameFiles(const QUrl &directory)
+{
+    if (directory.toString() == m_frameFiles)
+        return;
+    m_frameFiles = directory.toString();
+    suspectNamed();
+    emit frameFilesChanged();
+}
+
+void ScriptWatchdog::setCreating(const QString &file)
+{
+    if (file == m_creating)
+        return;
+    m_creating = file;
+    suspectNamed();
+    emit creatingChanged();
+}
+
 void ScriptWatchdog::setRecordFile(const QString &path)
 {
     if (path == m_recordFile)
@@ -89,26 +107,32 @@ void ScriptWatchdog::runAs(const QString &file, const QJSValue &work)
 {
     const QString outer = m_workingFor;
     m_workingFor = file;
-    suspect(file);
+    suspectNamed();
     QJSValue(work).call();
     // Aborted: only the work was at fault. Lifted here, the frame's code that called it goes on
     // (the next part handed the same data, the rest of the state taken over).
     if (m_interrupting.load())
         resume();
     m_workingFor = outer;
-    suspect(outer.isEmpty() ? fileOf(m_receiver.data()) : outer);
+    suspectNamed();
 }
 
-void ScriptWatchdog::suspect(const QString &file)
+// Whose JavaScript runs now, as far as the window's thread can tell.
+QString ScriptWatchdog::named() const
 {
+    if (!m_workingFor.isEmpty())
+        return m_workingFor;
+    const QString file = fileOf(m_receiver.data());
+    const bool nobodys = file.isEmpty()
+        || (!m_frameFiles.isEmpty() && file.startsWith(m_frameFiles));
+    return nobodys && !m_creating.isEmpty() ? m_creating : file;
+}
+
+void ScriptWatchdog::suspectNamed()
+{
+    const QString file = named();
     const std::lock_guard locker(m_suspectMutex);
     m_suspect = file;
-}
-
-QString ScriptWatchdog::suspected()
-{
-    const std::lock_guard locker(m_suspectMutex);
-    return m_suspect;
 }
 
 QVariantList ScriptWatchdog::recorded() const
@@ -156,7 +180,7 @@ bool ScriptWatchdog::eventFilter(QObject *receiver, QEvent *event)
             m_lastReceiver = receiver;
             m_receiver = receiver;
             if (m_workingFor.isEmpty())
-                suspect(fileOf(receiver));
+                suspectNamed();
         }
     }
     return QObject::eventFilter(receiver, event);
@@ -190,8 +214,12 @@ void ScriptWatchdog::watch()
         if (windowMs() - sentAt <= m_limitMs.load())
             continue;
         // First of all: the display may not survive the abort.
-        if (const QString file = suspected(); !file.isEmpty())
-            m_record.add(file);
+        {
+            const std::lock_guard suspectLocker(m_suspectMutex);
+            m_aborted = m_suspect;
+        }
+        if (!m_aborted.isEmpty())
+            m_record.add(m_aborted);
         // The delivery ended while that was written: what runs now is no loop. The entry stays,
         // that delivery did compute for over the limit.
         if (m_probeSentAt.load() != sentAt)
@@ -215,7 +243,7 @@ void ScriptWatchdog::resume()
 {
     m_engine->setInterrupted(false);
     m_probeSentAt.store(0);
-    const QString file = m_workingFor.isEmpty() ? fileOf(m_receiver.data()) : m_workingFor;
+    const QString file = m_aborted;
     m_workingFor.clear();
     m_interrupting.store(false);
     qCWarning(watchdog).noquote() << "one delivery of the event loop computed for over"

@@ -6,7 +6,9 @@
 Aborting JavaScript can crash Qt, but only now and then. So the real program is killed here at
 the moment its watchdog has written down whom it aborts, as a crash would end it, and started
 again, as systemd does. Two such crashes are enough: the third display has to leave the widget
-out (tests/plugins/blocking, an endless loop), report it to the service and drop the record.
+out, report it to the service and drop the record. Once with a card that never ends when it is
+handed its data (tests/plugins/blocking), and once with a large view that is never finished being
+created (tests/plugins/stuck) and stands in the large area for good.
 The mock service stands in for the service (ALUDRA_SERVICE). Exits with 1 if something is wrong.
 """
 
@@ -26,14 +28,19 @@ from display.tests.stop_signals import Output, environment
 
 ABORTED = "JavaScript aborted"
 CRASHES = 2
-SCENARIO = {"plugins": {"blocking": {"data": {"block": True}}}}
+SCENARIOS: dict[str, dict[str, Any]] = {
+    "blocking": {"plugins": {"blocking": {"data": {"block": True}}}},
+    "stuck": {
+        "state": {"layout": {"main": "stuck"}},
+        "plugins": {"stuck": {"has_detail": True, "data": {}}},
+    },
+}
 # From the start until the abort: all widgets are compiled, then 5 s of processor time are used
 # up. On a crowded machine that takes many times as long.
 LIMIT_S = 200.0
 # A widget that is loaded after all blocks for the limit of the watchdog (5 s) and two looks.
 QUIET_S = 9.0
 STEP_S = 0.02
-REPORT = {"failed": {"plugin": "blocking", "reason": "blocked"}}
 
 
 def ask(path: str, body: Any = None) -> Any:
@@ -74,13 +81,13 @@ def start(program: Path, record: Path) -> tuple[subprocess.Popen[str], Output]:
     return process, Output(cast(IO[str], process.stderr))
 
 
-def crash(program: Path, record: Path) -> str:
+def crash(program: Path, record: Path, widget: str) -> str:
     """Let the widget block once and end the display right then. Return what went wrong, or "".
 
     The service takes no report meanwhile: should the display live on for a moment, it cannot
     settle the matter itself, and the next one learns of it from the record alone.
     """
-    ask("/mock/scenario", {**SCENARIO, "refuse": ["/api/v2/display"]})
+    ask("/mock/scenario", {**SCENARIOS[widget], "refuse": ["/api/v2/display"]})
     before = lines(record)
     process, _output = start(program, record)
     noted = within(LIMIT_S, lambda: lines(record) > before)
@@ -89,12 +96,13 @@ def crash(program: Path, record: Path) -> str:
     return "" if noted else f"no abort on record within {LIMIT_S:g} s"
 
 
-def left_out(program: Path, record: Path) -> str:
+def left_out(program: Path, record: Path, widget: str) -> str:
     """Start the display after the crashes. Return what is wrong with it, or ""."""
-    ask("/mock/scenario", SCENARIO)
+    ask("/mock/scenario", SCENARIOS[widget])
+    report = {"failed": {"plugin": widget, "reason": "blocked"}}
     process, output = start(program, record)
     try:
-        if not within(LIMIT_S, lambda: REPORT in ask("/mock/reports")):
+        if not within(LIMIT_S, lambda: report in ask("/mock/reports")):
             return f"the widget was not reported within {LIMIT_S:g} s"
         if output.wait_for(ABORTED, QUIET_S):
             return "the widget was loaded and blocked the display again"
@@ -106,17 +114,25 @@ def left_out(program: Path, record: Path) -> str:
         process.wait()
 
 
-def main() -> int:
-    """Crash the display twice and look at the third start. Return 1 if something is wrong."""
-    program = Path(sys.argv[1])
+def check(program: Path, widget: str) -> str:
+    """Crash the display twice and look at the third start. Return what is wrong, or ""."""
     with tempfile.TemporaryDirectory() as directory:
         record = Path(directory) / "aborts"
         problem = ""
         for _ in range(CRASHES):
-            problem = problem or crash(program, record)
-        problem = problem or left_out(program, record)
-    print(problem or "left out after two crashes", flush=True)
-    return int(bool(problem))
+            problem = problem or crash(program, record, widget)
+        return problem or left_out(program, record, widget)
+
+
+def main() -> int:
+    """Check every widget. Return 1 if something is wrong with one."""
+    program = Path(sys.argv[1])
+    failed = 0
+    for widget in SCENARIOS:
+        problem = check(program, widget)
+        print(f"{widget}: {problem or 'left out after two crashes'}", flush=True)
+        failed |= bool(problem)
+    return failed
 
 
 if __name__ == "__main__":
