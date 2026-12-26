@@ -3,10 +3,31 @@
 Every release gets an entry here: the version, what changes for users, what was checked on the
 device (with date, device and commit) and what is known to be open.
 
+## 0.1.0 Beta 3
+
+Repairs since Beta 2, no new features. The check on the device is still to be done.
+
+### Widgets
+
+- The widget bar could stay empty after a start until some widget got new data. It is there after
+  every start now.
+- A widget whose code never ends could crash the display again and again: the display forgot with
+  every crash which widget it was. It remembers that now, also when the widget hangs while its
+  large view is only being built. The second time within six hours the widget is switched off and
+  shown as faulty, and everything else goes on. Switched off and on again, it gets a new chance.
+- On a busy device a harmless widget is no longer taken for one that hangs.
+- Known to be open: in a few rare cases the display cannot tell which widget hangs, for example in
+  an animation that follows the screen. Such a widget is stopped, but not switched off.
+
+### Updates
+
+- A security update that was stopped is not built again until Debian has newer fixes.
+
 ## 0.1.0 Beta 2
 
 New since Beta 1. It is covered by the tests and by reference pictures of the tablet and the phone
-page. The check on the device is still to be done.
+page. Installed on the Winpad X9 from a USB stick on 25 December 2026 (`ad5c299`), where it has
+run since. The full check list has not been gone through.
 
 ### Photos on the whole screen
 
